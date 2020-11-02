@@ -1,3 +1,10 @@
+llvm-toolchain-10 (1:10.0.1-9) UNRELEASED; urgency=medium
+
+  [ Adrian Bunk ]
+  * Fix the fuzzer build on i386.
+
+ -- Adrian Bunk <bunk@debian.org>  Thu, 05 Nov 2020 17:48:04 +0200
+
 llvm-toolchain-10 (1:10.0.1-8) unstable; urgency=medium
 
   * Don't use gold on ppc64el. It fails to build in that case
