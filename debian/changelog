@@ -1,8 +1,15 @@
-llvm-toolchain-10 (1:10.0.1-9) unstable; urgency=medium
+llvm-toolchain-10 (1:10.0.1-9) UNRELEASED; urgency=medium
+
 
   * Only enable libomp-10-doc on supported archs
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Mon, 01 Mar 2021 10:47:07 +0100
+  [ Adrian Bunk ]
+  * Fix the fuzzer build on i386.
+
+  [ Alexander Volkov ]
+  * Fix description of libclang-cpp10-dev package.
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Mon, 01 Mar 2021 10:47:44 +0100
 
 llvm-toolchain-10 (1:10.0.1-8) unstable; urgency=medium
 
