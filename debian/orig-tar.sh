@@ -42,9 +42,9 @@ reset_repo ()
     git clean -qfd
     git checkout .
     git remote update > /dev/null
-    git reset --hard origin/master > /dev/null
+    git reset --hard origin/main > /dev/null
     git clean -qfd
-    git checkout master > /dev/null
+    git checkout main > /dev/null
     git pull
     cd -
 }
