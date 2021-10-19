@@ -221,3 +221,7 @@ cling/0056-cxxmodules-Don-t-complain-when-modulemap-for-implici.patch
 cling/0057-Enable-ROOT-s-builtin_llvm-Off.patch
 cling/0058-Preserve-AnonStructIds-of-mangling-ctx.patch
 cling/0059-Allow-interfaces-to-operate-on-in-memory-buffers-wit.patch
+cling/0101-Enable-unicode-output-on-terminals.patch
+cling/0102-Fix-the-compilation.patch
+cling/0103-Make-datamember-protected.patch
+cling/0104-Work-around-inconsistency-of-std-llvm-is_trivially_c.patch
