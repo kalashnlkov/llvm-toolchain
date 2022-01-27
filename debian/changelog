@@ -1,4 +1,4 @@
-llvm-toolchain-11 (1:11.1.0-5) UNRELEASED; urgency=medium
+llvm-toolchain-11 (1:11.1.0-5) unstable; urgency=medium
 
   * relax the llvm-11-linker-tools dep for apt.llvm.org
   * Fix some lintian warnings
