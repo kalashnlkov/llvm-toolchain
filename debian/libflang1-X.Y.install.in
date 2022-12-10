@@ -1,0 +1,3 @@
+usr/lib/llvm-14/lib/cmake/flang/
+usr/lib/llvm-14/lib/libFIR*.a
+usr/lib/llvm-14/lib/libFortran*.a
