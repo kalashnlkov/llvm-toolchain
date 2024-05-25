@@ -1,3 +1,13 @@
+llvm-toolchain-15 (1:15.0.7-16) UNRELEASED; urgency=medium
+
+  [ Samuel Thibault ]
+  * Fix wasi-libc build-deps on i386 !linux-i386
+
+  [ Gianfranco Costamagna ]
+  * Improve non-linux builds.
+
+ -- Gianfranco Costamagna <locutusofborg@debian.org>  Sat, 04 May 2024 07:23:02 +0200
+
 llvm-toolchain-15 (1:15.0.7-15) unstable; urgency=medium
 
   * Add noble/oracular as supported release
