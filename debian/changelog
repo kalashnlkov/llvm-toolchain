@@ -4,7 +4,11 @@ llvm-toolchain-16 (1:16.0.6-28) UNRELEASED; urgency=medium
   * Install liborc_rt-x86_64.a on x32
   * Disable LLVM testsuite on x32
 
- -- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>  Fri, 31 May 2024 12:28:17 +0200
+  [ Matthias Klose ]
+  * ld.lld: When no package-metadata option is given, fall-back
+    to the envvar ELF_PACKAGE_METADATA.
+
+ -- Matthias Klose <doko@debian.org>  Tue, 06 Aug 2024 16:43:00 +0200
 
 llvm-toolchain-16 (1:16.0.6-27) unstable; urgency=medium
 

@@ -157,3 +157,4 @@ D142688-loong64.diff
 remove-unused-imp-module.diff
 libsanitizer-timebits.diff
 asan-allocator.diff
+env-lld-package-metadata.diff
