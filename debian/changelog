@@ -7,6 +7,7 @@ llvm-toolchain-16 (1:16.0.6-28) UNRELEASED; urgency=medium
   [ Matthias Klose ]
   * ld.lld: When no package-metadata option is given, fall-back
     to the envvar ELF_PACKAGE_METADATA.
+  * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
 
  -- Matthias Klose <doko@debian.org>  Tue, 06 Aug 2024 16:43:00 +0200
 
