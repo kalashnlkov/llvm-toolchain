@@ -1,8 +1,13 @@
 llvm-toolchain-20 (1:20.1.7-1~exp1) experimental; urgency=medium
 
+  [ Sylvestre Ledru ]
   * New upstream release
   * Remove "Provides: libunwind-dev"
     (Closes: #1100483)
+
+  [ Andres Salomon ]
+  * Remove libcxx-soname.diff, and revert changes that modified SONAMEs in
+    libc++1-20, libc++abi1-20, and libuwind-20.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 13 Jun 2025 08:48:54 +0200
 
