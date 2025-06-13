@@ -1,6 +1,8 @@
 llvm-toolchain-20 (1:20.1.7-1~exp1) experimental; urgency=medium
 
   * New upstream release
+  * Remove "Provides: libunwind-dev"
+    (Closes: #1100483)
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 13 Jun 2025 08:48:54 +0200
 

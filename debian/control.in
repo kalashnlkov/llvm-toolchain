@@ -867,7 +867,7 @@ Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
 Depends:
  ${misc:Depends},
  libunwind-@LLVM_VERSION@ (= ${binary:Version})
-Provides: libunwind-dev, libunwind-x.y-dev
+Provides: libunwind-x.y-dev
 Conflicts: libunwind-dev, libunwind-x.y-dev
 Replaces: libunwind-dev, libunwind-x.y-dev
 Description: production-quality unwinder
