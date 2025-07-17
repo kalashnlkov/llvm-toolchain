@@ -12,10 +12,10 @@ which could then break something else.
 
 This probably should have upstream bug but I couldn't find any existing report.
 
-Index: llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/GDBRemoteCommunication.cpp
+Index: llvm-toolchain-snapshot_22~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/GDBRemoteCommunication.cpp
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779.orig/lldb/source/Plugins/Process/gdb-remote/GDBRemoteCommunication.cpp
-+++ llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/GDBRemoteCommunication.cpp
+--- llvm-toolchain-snapshot_22~++20250630094904+57f7e14b5779.orig/lldb/source/Plugins/Process/gdb-remote/GDBRemoteCommunication.cpp
++++ llvm-toolchain-snapshot_22~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/GDBRemoteCommunication.cpp
 @@ -27,6 +27,7 @@
  #include "llvm/Config/llvm-config.h" // for LLVM_ENABLE_ZLIB
  #include "llvm/Support/Error.h"
@@ -24,10 +24,10 @@ Index: llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779/lldb/source/Plug
  #include <climits>
  #include <cstring>
  #include <sys/stat.h>
-Index: llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/ProcessGDBRemote.cpp
+Index: llvm-toolchain-snapshot_22~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/ProcessGDBRemote.cpp
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779.orig/lldb/source/Plugins/Process/gdb-remote/ProcessGDBRemote.cpp
-+++ llvm-toolchain-snapshot_21~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/ProcessGDBRemote.cpp
+--- llvm-toolchain-snapshot_22~++20250630094904+57f7e14b5779.orig/lldb/source/Plugins/Process/gdb-remote/ProcessGDBRemote.cpp
++++ llvm-toolchain-snapshot_22~++20250630094904+57f7e14b5779/lldb/source/Plugins/Process/gdb-remote/ProcessGDBRemote.cpp
 @@ -98,7 +98,7 @@
  #elif defined(_WIN32)
  #define DEBUGSERVER_BASENAME "lldb-server.exe"

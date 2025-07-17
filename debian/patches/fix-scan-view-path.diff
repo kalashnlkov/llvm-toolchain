@@ -1,12 +1,12 @@
-Index: llvm-toolchain-snapshot_21~++20250422102230+f541a3aad8e7/clang/tools/scan-view/bin/scan-view
+Index: llvm-toolchain-snapshot_22~++20250422202230+f541a3aad8e7/clang/tools/scan-view/bin/scan-view
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250422102230+f541a3aad8e7.orig/clang/tools/scan-view/bin/scan-view
-+++ llvm-toolchain-snapshot_21~++20250422102230+f541a3aad8e7/clang/tools/scan-view/bin/scan-view
+--- llvm-toolchain-snapshot_22~++20250422202230+f541a3aad8e7.orig/clang/tools/scan-view/bin/scan-view
++++ llvm-toolchain-snapshot_22~++20250422202230+f541a3aad8e7/clang/tools/scan-view/bin/scan-view
 @@ -27,6 +27,7 @@ kDefaultPort = 8181
  kMaxPortsToTry = 100
  
  ###
-+BASE_DIR = '/usr/share/clang/scan-view-21'
++BASE_DIR = '/usr/share/clang/scan-view-22'
  
  
  def url_is_up(url):
