@@ -7,3 +7,4 @@ usr/bin/lldb-server-@LLVM_VERSION@*
 usr/bin/lldb-argdumper-@LLVM_VERSION@
 usr/bin/lldb-dap-@LLVM_VERSION@
 usr/bin/lldb-instr-@LLVM_VERSION@
+usr/bin/lldb-rpc-gen-@LLVM_VERSION@
