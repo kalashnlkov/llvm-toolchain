@@ -5,6 +5,13 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 31 Jul 2025 08:03:32 +0200
 
+llvm-toolchain-snapshot (1:22~++20250730065027+fc5976118d52-1~exp1) experimental; urgency=medium
+
+  * prepare version 22
+  * Install llvm-ir2vec in llvm-22
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 30 Jul 2025 18:53:10 +0200
+
 llvm-toolchain-snapshot (1:21~++20250612091244+3f0cf742ac4e-1~exp1) experimental; urgency=medium
 
   [ Sylvestre Ledru ]
