@@ -9,6 +9,7 @@ llvm-toolchain-snapshot (1:22~++20250730065027+fc5976118d52-1~exp1) experimental
 
   * prepare version 22
   * Install llvm-ir2vec in llvm-22
+  * Refresh libomp5 symbol
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 30 Jul 2025 18:53:10 +0200
 
