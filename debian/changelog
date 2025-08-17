@@ -1,4 +1,4 @@
-llvm-toolchain-20 (1:20.1.7-1~exp1) experimental; urgency=medium
+llvm-toolchain-20 (1:20.1.8-1~exp1) experimental; urgency=medium
 
   [ Sylvestre Ledru ]
   * New upstream release
@@ -12,7 +12,7 @@ llvm-toolchain-20 (1:20.1.7-1~exp1) experimental; urgency=medium
     package names (eg, libc++1-20 -> libc++1). Upstream guarantees a stable
     ABI.
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 13 Jun 2025 08:48:54 +0200
+ -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 17 Jul 2025 14:26:41 +0200
 
 llvm-toolchain-20 (1:20.1.6-1~exp1) experimental; urgency=medium
 
