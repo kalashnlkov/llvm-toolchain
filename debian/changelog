@@ -2,6 +2,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental
 
   * prepare version 22
   * Install llvm-ir2vec in llvm-22
+  * install llvm-offload-wrapper in llvm-22
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 31 Jul 2025 08:03:32 +0200
 
