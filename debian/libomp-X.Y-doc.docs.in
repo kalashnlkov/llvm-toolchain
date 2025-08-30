@@ -1,3 +1,1 @@
 openmp/runtime/doc/doxygen/generated/html/
-usr/lib/llvm-@LLVM_VERSION@/lib/cmake/openmp/omptest/
-usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/include/omptest/
