@@ -1285,8 +1285,7 @@ endif
 	done
 	# Create the following directory regardless as libomp-XX-doc
 	# is Architecture: all
-	mkdir -p openmp/runtime/doc/doxygen/generated/html/ $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/openmp/omptest/ $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/include/omptest/
-
+	mkdir -p openmp/runtime/doc/doxygen/generated/html/
 
 	if test "$(OPENMP_ENABLE)" = yes; then \
 		cd openmp/runtime && doxygen doc/doxygen/config; cd -; \
