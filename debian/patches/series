@@ -137,3 +137,4 @@ bolt-disable-proc-check.diff
 #cmake-issue-126358.diff
 lower-flang-py-dep.diff
 revert-issue-139220.diff
+disable-omptest.diff
