@@ -38,7 +38,8 @@ llvm-toolchain-snapshot (1:21~++20250612091244+3f0cf742ac4e-1~exp1) experimental
     79cb6f05da37520949c006e26c5cef1826090d9d
 
   [ Matthias Klose ]
-  * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
+  * On ppc64el configure with -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON for
+  * upcoming distros. Closes: #1113934.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 12 Jun 2025 09:14:29 +0200
 
