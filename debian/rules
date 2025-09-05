@@ -832,6 +832,7 @@ stamps/preconfigure:
 			echo "Could not find wasi-libc on the system"; \
 			echo "Please check that the package is available on the system"; \
 			echo "it might be that the 'hello' package is installed by another constraint"; \
+			echo "try to install pbuilder-hookdir/D22wasi-libc ?"; \
 			exit 1; \
 		fi; \
 	fi
