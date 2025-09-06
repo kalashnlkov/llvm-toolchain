@@ -397,8 +397,11 @@ LLD_ARCHS := amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m6
 ifneq (,$(filter $(DEB_HOST_ARCH),$(LLD_ARCHS)))
     ifeq ($(shell dpkg-query -W -f='${Status}\n' lld >/dev/null 2>&1 ; echo $$?),0)
 # we have lld on the system
-        STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=lld
-        USE_LLD=true
+# Disable LLD with GCC 15 to workaround https://github.com/llvm/llvm-project/issues/156667
+        ifneq ($(GCC_VERSION),15)
+            STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=lld
+            USE_LLD=true
+        endif
     endif
 endif
 
