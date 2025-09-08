@@ -1,8 +1,8 @@
-Index: llvm-toolchain-snapshot_21~++20250422120724+c1940cd0deef/mlir/lib/ExecutionEngine/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/mlir/lib/ExecutionEngine/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250422120724+c1940cd0deef.orig/mlir/lib/ExecutionEngine/CMakeLists.txt
-+++ llvm-toolchain-snapshot_21~++20250422120724+c1940cd0deef/mlir/lib/ExecutionEngine/CMakeLists.txt
-@@ -64,7 +64,7 @@ endif(LLVM_USE_PERF)
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/mlir/lib/ExecutionEngine/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/mlir/lib/ExecutionEngine/CMakeLists.txt
+@@ -65,7 +65,7 @@ endif(LLVM_USE_PERF)
  add_mlir_library(MLIRExecutionEngine
    ExecutionEngine.cpp
  

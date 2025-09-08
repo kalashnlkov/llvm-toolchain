@@ -1,8 +1,8 @@
-Index: llvm-toolchain-snapshot_21~++20250422120724+c1940cd0deef/clang/tools/libclang/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/clang/tools/libclang/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250422120724+c1940cd0deef.orig/clang/tools/libclang/CMakeLists.txt
-+++ llvm-toolchain-snapshot_21~++20250422120724+c1940cd0deef/clang/tools/libclang/CMakeLists.txt
-@@ -204,7 +204,7 @@ if(ENABLE_SHARED)
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/clang/tools/libclang/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/clang/tools/libclang/CMakeLists.txt
+@@ -205,7 +205,7 @@ if(ENABLE_SHARED)
      endif()
      # Ensure that libclang.so gets rebuilt when the linker script changes.
      set_target_properties(libclang PROPERTIES

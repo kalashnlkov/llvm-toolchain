@@ -1,8 +1,8 @@
-Index: llvm-toolchain-snapshot_21~++20250715030935+8226fbee4b62/compiler-rt/lib/builtins/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/compiler-rt/lib/builtins/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250715030935+8226fbee4b62.orig/compiler-rt/lib/builtins/CMakeLists.txt
-+++ llvm-toolchain-snapshot_21~++20250715030935+8226fbee4b62/compiler-rt/lib/builtins/CMakeLists.txt
-@@ -1039,6 +1039,12 @@ if (COMPILER_RT_BUILD_CRT)
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/compiler-rt/lib/builtins/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/compiler-rt/lib/builtins/CMakeLists.txt
+@@ -1045,6 +1045,12 @@ if (COMPILER_RT_BUILD_CRT)
      append_list_if(COMPILER_RT_ENABLE_CET -fcf-protection=full CRT_CFLAGS)
    endif()
  

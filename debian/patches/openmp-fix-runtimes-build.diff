@@ -1,10 +1,10 @@
 include required runtimes as dependencies to openmp targets to make sure
 they are built first when included as part of a runtimes build since openmp
 can depend on them
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/llvm/runtimes/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/llvm/runtimes/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/llvm/runtimes/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/llvm/runtimes/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/llvm/runtimes/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/llvm/runtimes/CMakeLists.txt
 @@ -270,6 +270,7 @@ function(runtime_default_target)
                                        -DLLVM_ENABLE_PROJECTS_USED=${LLVM_ENABLE_PROJECTS_USED}
                                        -DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=${LLVM_ENABLE_PER_TARGET_RUNTIME_DIR}
@@ -13,7 +13,7 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/llvm/runtimes/CM
                                        -DCMAKE_C_COMPILER_WORKS=ON
                                        -DCMAKE_CXX_COMPILER_WORKS=ON
                                        -DCMAKE_Fortran_COMPILER_WORKS=ON
-@@ -641,7 +642,7 @@ if(build_runtimes)
+@@ -649,7 +650,7 @@ if(build_runtimes)
      # build directory cannot find the C++ headers in certain configurations.
      # I need to build a mechanism for runtime projects to provide CMake code
      # that executes at LLVM configuration time to handle this case.
@@ -22,11 +22,11 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/llvm/runtimes/CM
      # We need to add the runtimes as a dependency because compiler-rt can be
      # built as part of runtimes and we need the profile runtime for PGO
      add_dependencies(clang-bootstrap-deps runtimes)
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/openmp/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/CMakeLists.txt
-@@ -133,6 +133,28 @@ else()
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/openmp/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/CMakeLists.txt
+@@ -141,6 +141,28 @@ else()
    get_clang_resource_dir(LIBOMP_HEADERS_INSTALL_PATH SUBDIR include)
  endif()
  
@@ -52,23 +52,23 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/CMakeList
 +  endif()
 +endmacro()
 +
- # Build host runtime library, after LIBOMPTARGET variables are set since they are needed
- # to enable time profiling support in the OpenMP runtime.
- add_subdirectory(runtime)
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/plugins-nextgen/cuda/CMakeLists.txt
+ # Use the current compiler target to determine the appropriate runtime to build.
+ if("${LLVM_DEFAULT_TARGET_TRIPLE}" MATCHES "^amdgcn|^nvptx" OR
+    "${CMAKE_CXX_COMPILER_TARGET}" MATCHES "^amdgcn|^nvptx")
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/offload/plugins-nextgen/cuda/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/offload/plugins-nextgen/cuda/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/plugins-nextgen/cuda/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/offload/plugins-nextgen/cuda/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/offload/plugins-nextgen/cuda/CMakeLists.txt
 @@ -26,3 +26,5 @@ else()
    message(STATUS "Not generating NVIDIA tests, no supported devices detected."
                     " Use 'LIBOMPTARGET_FORCE_NVIDIA_TESTS' to override.")
  endif()
 +
 +add_runtimes_build_depends_if_needed(omptarget.rtl.cuda)
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/runtime/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/openmp/runtime/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/openmp/runtime/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/runtime/CMakeLists.txt
 @@ -336,6 +336,10 @@ if(LIBOMP_STATS)
    set(LIBOMP_USE_STDCPPLIB TRUE)
  endif()
@@ -80,11 +80,11 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/C
  # Shared library can be switched to a static library
  set(LIBOMP_ENABLE_SHARED TRUE CACHE BOOL
    "Shared library instead of static library?")
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/src/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/runtime/src/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/openmp/runtime/src/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/src/CMakeLists.txt
-@@ -157,6 +157,7 @@ set_source_files_properties(${LIBOMP_ASM
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/openmp/runtime/src/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/runtime/src/CMakeLists.txt
+@@ -158,6 +158,7 @@ set_source_files_properties(${LIBOMP_ASM
  if(NOT ${LIBOMP_USE_STDCPPLIB})
    set(LIBOMP_LINKER_LANGUAGE C)
    set(CMAKE_CXX_IMPLICIT_LINK_LIBRARIES)
@@ -92,7 +92,7 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/s
  else()
    set(LIBOMP_LINKER_LANGUAGE CXX)
  endif()
-@@ -235,6 +236,8 @@ else()
+@@ -237,6 +238,8 @@ else()
    )
  endif()
  
@@ -101,10 +101,10 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/runtime/s
  # Get the library's location within the build tree for the unit tester
  if(NOT WIN32)
    get_target_property(LIBOMP_LIBRARY_DIR omp LIBRARY_OUTPUT_DIRECTORY)
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/tools/archer/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/tools/archer/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/openmp/tools/archer/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/tools/archer/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/openmp/tools/archer/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/tools/archer/CMakeLists.txt
 @@ -30,6 +30,9 @@ if(LIBOMP_OMPT_SUPPORT AND LIBOMP_ARCHER
      add_dependencies(archer_static cxxabi_shared)
    endif()
@@ -115,10 +115,10 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/openmp/tools/arc
    install(TARGETS archer archer_static
      LIBRARY DESTINATION ${OPENMP_INSTALL_LIBDIR}
      ARCHIVE DESTINATION ${OPENMP_INSTALL_LIBDIR})
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/plugins-nextgen/host/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/offload/plugins-nextgen/host/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/offload/plugins-nextgen/host/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/plugins-nextgen/host/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/offload/plugins-nextgen/host/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/offload/plugins-nextgen/host/CMakeLists.txt
 @@ -27,6 +27,8 @@ else()
    target_include_directories(omptarget.rtl.host PRIVATE dynamic_ffi)
  endif()
@@ -128,10 +128,10 @@ Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/plugins-
  target_include_directories(omptarget.rtl.host PRIVATE
                             ${LIBOMPTARGET_INCLUDE_DIR})
  
-Index: llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/libomptarget/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/offload/libomptarget/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed.orig/offload/libomptarget/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250822102557+b9987503d2ed/offload/libomptarget/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/offload/libomptarget/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/offload/libomptarget/CMakeLists.txt
 @@ -40,6 +40,9 @@ add_llvm_library(omptarget
    NO_INSTALL_RPATH
    BUILDTREE_ONLY
