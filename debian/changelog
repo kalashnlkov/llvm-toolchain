@@ -3,10 +3,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Install lldb-mcp-22 in lldb-22
   * Disable the build of omptest
   * Ship yaml2macho-core in lldb-X.Y
-  * temp: disable the usage of lld when building with gcc 15
-    see https://github.com/llvm/llvm-project/issues/156667
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 06 Sep 2025 10:20:14 +0200
+ -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
 llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental; urgency=medium
 
