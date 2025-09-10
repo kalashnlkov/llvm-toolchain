@@ -1,7 +1,7 @@
-Index: llvm-toolchain-snapshot_21~++20250531102322+061ef3c6e227/llvm/lib/Target/Mips/MipsSubtarget.cpp
+Index: llvm-toolchain-snapshot_22~++20250910103431+bc65352ab5ee/llvm/lib/Target/Mips/MipsSubtarget.cpp
 ===================================================================
---- llvm-toolchain-snapshot_21~++20250531102322+061ef3c6e227.orig/llvm/lib/Target/Mips/MipsSubtarget.cpp
-+++ llvm-toolchain-snapshot_21~++20250531102322+061ef3c6e227/llvm/lib/Target/Mips/MipsSubtarget.cpp
+--- llvm-toolchain-snapshot_22~++20250910103431+bc65352ab5ee.orig/llvm/lib/Target/Mips/MipsSubtarget.cpp
++++ llvm-toolchain-snapshot_22~++20250910103431+bc65352ab5ee/llvm/lib/Target/Mips/MipsSubtarget.cpp
 @@ -81,7 +81,7 @@ MipsSubtarget::MipsSubtarget(const Tripl
        InMips16HardFloat(Mips16HardFloat), InMicroMipsMode(false), HasDSP(false),
        HasDSPR2(false), HasDSPR3(false),
@@ -21,15 +21,23 @@ Index: llvm-toolchain-snapshot_21~++20250531102322+061ef3c6e227/llvm/lib/Target/
    // MIPS-I has not been tested.
    if (MipsArchVersion == Mips1 && !MIPS1WarningPrinted) {
      errs() << "warning: MIPS-I support is experimental\n";
-@@ -246,6 +249,7 @@ MipsSubtarget &
- MipsSubtarget::initializeSubtargetDependencies(StringRef CPU, StringRef FS,
+@@ -247,6 +250,7 @@ MipsSubtarget::initializeSubtargetDepend
                                                 const TargetMachine &TM) {
-   StringRef CPUName = MIPS_MC::selectMipsCPU(TM.getTargetTriple(), CPU);
+   const Triple &TT = TM.getTargetTriple();
+   StringRef CPUName = MIPS_MC::selectMipsCPU(TT, CPU);
 +  SubtargetFeatures Features(FS);
  
+   std::string FullFS;
+   if (getABI().ArePtrs64bit()) {
+@@ -257,6 +261,7 @@ MipsSubtarget::initializeSubtargetDepend
+     FullFS = FS.str();
+   }
+ 
++
    // Parse features string.
-   ParseSubtargetFeatures(CPUName, /*TuneCPU*/ CPUName, FS);
-@@ -268,6 +272,13 @@ MipsSubtarget::initializeSubtargetDepend
+   ParseSubtargetFeatures(CPUName, /*TuneCPU=*/CPUName, FullFS);
+   // Initialize scheduling itinerary for the specified CPU.
+@@ -278,6 +283,13 @@ MipsSubtarget::initializeSubtargetDepend
      reportFatalUsageError("64-bit code requested on a subtarget that doesn't "
                            "support it!");
  
