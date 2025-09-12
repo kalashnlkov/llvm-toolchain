@@ -2039,7 +2039,72 @@ EOF
     assert_failure "Execution of signal handler with dynamic libunwind failed"
 }
 
+@test "Test pthread_cancel with libunwind compatibility" {
+    # This test verifies pthread_cancel works without segfaults with all combinations
+    # including libunwind (previously caused segfaults, now should be fixed)
+    # See: https://github.com/llvm/llvm-project/issues/46321
+    cat > "${BATS_TMPDIR}/pthread_cancel_test.cpp" <<EOF
+#include <pthread.h>
+#include <thread>
+#include <chrono>
+
+int main() {
+    std::thread systhr([]() {
+        std::this_thread::sleep_for(std::chrono::seconds(10000));
+    });
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    pthread_cancel(systhr.native_handle());
+
+    systhr.join();
+    return 0;
+}
+EOF
+
+    # Test with libc++ and default settings - should work
+    run clang++-$VERSION -stdlib=libc++ -o "${BATS_TMPDIR}/pthread_test1" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libc++ failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test1"
+    assert_success "Execution with libc++ should not segfault"
+
+    # Test with libc++ and compiler-rt - should work
+    run clang++-$VERSION -stdlib=libc++ --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test2" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libc++ and compiler-rt failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test2"
+    assert_success "Execution with libc++ and compiler-rt should not segfault"
+
+    # Test with libstdc++ and default settings - should work
+    run clang++-$VERSION -o "${BATS_TMPDIR}/pthread_test3" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libstdc++ failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test3"
+    assert_success "Execution with libstdc++ should not segfault"
+
+    # Test with libstdc++ and compiler-rt - should work
+    run clang++-$VERSION --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test4" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libstdc++ and compiler-rt failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test4"
+    assert_success "Execution with libstdc++ and compiler-rt should not segfault"
+
+    # Test with libc++, compiler-rt and libunwind - should work (bug fixed)
+    run clang++-$VERSION -stdlib=libc++ -unwindlib=libunwind --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test5" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libc++, compiler-rt and libunwind failed"
+    
+    run timeout 5s "${BATS_TMPDIR}/pthread_test5"
+    assert_success "Execution with libc++, compiler-rt and libunwind should not segfault"
+
+    # Test with libstdc++, compiler-rt and libunwind - should work (bug fixed)
+    run clang++-$VERSION -unwindlib=libunwind --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test6" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libstdc++, compiler-rt and libunwind failed"
+    
+    run timeout 5s "${BATS_TMPDIR}/pthread_test6"
+    assert_success "Execution with libstdc++, compiler-rt and libunwind should not segfault"
+}
+
 teardown() {
-    rm -f clangd.json *.o foo* crash-* *profraw hello* a.out polly_test.c
+    rm -f clangd.json *.o foo* crash-* *profraw hello* a.out polly_test.c pthread_test*
     rm -rf scan-build output
 }
