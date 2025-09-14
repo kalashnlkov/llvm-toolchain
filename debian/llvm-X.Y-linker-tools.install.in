@@ -1,5 +1,5 @@
 #!/usr/bin/dh-exec
 
-usr/lib/llvm-@LLVM_VERSION@/lib/libLTO.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@
-[@POLLY_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/LLVMPolly.so
-[@BINUTILS_GOLD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/LLVMgold.so
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/libLTO.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@
+[@POLLY_ARCHS@] usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/LLVMPolly.so
+[@BINUTILS_GOLD_ARCHS@] usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/LLVMgold.so

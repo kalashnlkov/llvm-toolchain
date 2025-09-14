@@ -1,7 +1,7 @@
-usr/lib/llvm-@LLVM_VERSION@/bin/lldb*
-usr/lib/llvm-@LLVM_VERSION@/bin/lldb-server*
-usr/lib/llvm-@LLVM_VERSION@/bin/lldb-argdumper
-usr/lib/llvm-@LLVM_VERSION@/bin/yaml2macho-core
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/lldb*
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/lldb-server*
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/lldb-argdumper
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/yaml2macho-core
 
 usr/bin/lldb-@LLVM_VERSION@*
 usr/bin/lldb-server-@LLVM_VERSION@*

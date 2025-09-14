@@ -1022,7 +1022,7 @@ endif
 	LD_LIBRARY_PATH=$$LD_LIBRARY_PATH \
 	$(PRE_PROCESS_CONF) $(CMAKE_BIN) -S llvm/ -B $(TARGET_BUILD) \
 	-G Ninja \
-	-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm-$(LLVM_VERSION) \
+	-DCMAKE_INSTALL_PREFIX=/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION) \
 	-DLLVM_VERSION_SUFFIX= \
 	-DCMAKE_SUPPRESS_REGENERATION=ON \
 	-DCMAKE_BUILD_TYPE=Release \
@@ -1206,7 +1206,7 @@ build-mingw/compiler-rt-%: stamps/debian-full-build
 		-DCMAKE_SHARED_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
 		-DCMAKE_MODULE_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
 		-DCMAKE_EXE_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
-		-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION) \
+		-DCMAKE_INSTALL_PREFIX=/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION) \
 		-DCMAKE_INSTALL_DATADIR=lib \
 		-DCMAKE_INSTALL_INCLUDEDIR=include \
 		-DLLVM_CMAKE_DIR=$(STAGE_2_BIN_DIR)/../ \
@@ -1301,7 +1301,7 @@ build-wasm/libcxx-%-wasi: build-wasm/compiler-rt-%
 		-DCMAKE_SHARED_LINKER_FLAGS="$(LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
 		-DCMAKE_MODULE_LINKER_FLAGS="$(LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
 		-DCMAKE_EXE_LINKER_FLAGS="$(LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
-		-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm-$(LLVM_VERSION) \
+		-DCMAKE_INSTALL_PREFIX=/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION) \
 		-DCMAKE_INSTALL_INCLUDEDIR=include/$(cpu)-wasi \
 		-DLLVM_LIBDIR_SUFFIX=/$(cpu)-wasi \
 		-DLLVM_CONFIG=$(STAGE_2_BIN_DIR)/llvm-config \
@@ -1450,7 +1450,7 @@ endif
 
 	# Not used on Linux.
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/argdumper
-	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/clang/clang-format-bbedit.applescript
+	rm -f $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/share/clang/clang-format-bbedit.applescript
 	# Remove bat files https://bugs.llvm.org/show_bug.cgi?id=30755
 	rm -f $(DEB_INST)/usr/share/clang/scan-build-$(LLVM_VERSION)/libexec/*.bat $(DEB_INST)/usr/share/clang/scan-build-$(LLVM_VERSION)/bin/*.bat
 
@@ -1458,11 +1458,11 @@ endif
 	# Remove an example - introduced in https://reviews.llvm.org/D61446
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libBye.a
 
-	cp $(TARGET_BUILD_STAGE2)/bin/clang-query $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin
+	cp $(TARGET_BUILD_STAGE2)/bin/clang-query $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/bin
 
 	# Only run on executable, not script
 	for i in \
-	  `chrpath -k $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/* 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
+	  `chrpath -k $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/bin/* 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
 	do \
 	  [ -h $$i ] && continue; \
 	  chrpath -d $$i; \
@@ -1473,7 +1473,7 @@ ifeq (,$(filter $(DEB_HOST_ARCH), powerpc))
 ifneq (,$(filter $(DEB_HOST_ARCH_OS),linux))
 	# To fix custom-library-search-path
 	for i in \
-	  `chrpath -k $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
+	  `chrpath -k $(DEB_INST)/usr/lib/(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
 	do \
 	  [ -h $$i ] && continue; \
 	  chrpath -d $$i; \
@@ -1489,7 +1489,7 @@ endif
 
 	: # libomp
 	if test "$(OPENMP_ENABLE)" = yes; then \
-		cd debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib; \
+		cd debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib; \
 		ln -s libomp.so.$(SONAME_OPENMP) libomp.so; \
 	fi
 
@@ -1523,12 +1523,12 @@ endif
 	echo "The *.txt files, if available, contain helper to override some of the errors messages." > $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/README.txt
 	echo "Please visit https://github.com/google/sanitizers/wiki/AddressSanitizer for help" >> $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/README.txt
 # Path changed. Make a copy of it
-	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/README.txt $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/share/README.txt
+	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/README.txt $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)/share/README.txt
 
 # Remove things that CMake  install but which aren't packaged yet,
 # or are packaged from the source or build tree.
-	mv $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/clang-$(LLVM_VERSION) \
-	   $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/clang
+	mv $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/bin/clang-$(LLVM_VERSION) \
+	   $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/bin/clang
 
 # Probably useless
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/python*/*-packages/six.py
@@ -1567,7 +1567,7 @@ endif
 	mkdir -p $(DEB_INST)/usr/bin/
 	cd $(DEB_INST)/usr/bin/; \
 	rm -f *; \
-	for f in ../lib/llvm-$(LLVM_VERSION)/bin/*; do \
+	for f in ../lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/bin/*; do \
 		ln -s $$f `basename $$f`-$(LLVM_VERSION); \
 		echo "Link $$f to `basename $$f`-$(LLVM_VERSION)"; \
 	done
@@ -1601,46 +1601,46 @@ endif
 	cp -fR $(CURDIR)/clang/tools/scan-view clang/tools/scan-view-$(LLVM_VERSION)
 
 # Remove some license files
-	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/include/llvm/Support/LICENSE.TXT
+	rm -f $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/include/llvm/Support/LICENSE.TXT
 
 # Disable CMake's LLVMExports package validation checks for target files that we may remove.
 	sed -i \
 	  -e '/_\(cmake_import_check_targets\|IMPORT_CHECK_TARGETS\) \(Polly\|sancov\|llvm-omp-device-info\|omptarget\|omp\)/ {s|^|#|}' \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake
 
 # the obscure libLLVM.so.1 file ...
 	sed -i \
 	  -e '/_\(cmake_import_check_targets\|IMPORT_CHECK_TARGETS\) LLVM/ {s|^|#|}' \
 	  -e '/_\(cmake_import_check_targets\|IMPORT_CHECK_TARGETS\)_.*\/libLLVM\.so\.1.*/ {s|^|#|}' \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake
 
 # Also disable mlir-* checks in the cmake
 	sed -i \
 	  -e '/_\(cmake_import_check_targets\|IMPORT_CHECK_TARGETS\) \(mlir-\|MLIR\)/ {s|^|#|}' \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake
 
 	sed -i \
 	  -e '/_\(cmake_import_check_files_for\|IMPORT_CHECK_FILES_FOR\)_.*\/bin\/.*/ {s|^|#|}' \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/clang/ClangTargets-*.cmake
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake \
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/clang/ClangTargets-*.cmake
 
 	sed -i \
 	  -e '/_\(cmake_import_check_files_for\|IMPORT_CHECK_FILES_FOR\)_\(mlir\|Polly\|MLIR\|omp\|omptarget\)/ {s|^|#|}' \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake \
-	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/clang/ClangTargets-*.cmake
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake \
+	  $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/clang/ClangTargets-*.cmake
 
 	: # Fix the python lldb installation
 	: # The link to the binary extension is managed in python3-lldb-X.Y.links.in
 	: # this binary is installed in lldb-X.Y, not depending on python3-lldb-X.Y
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/lldb-argdumper
+	rm -vf $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/lldb-argdumper
 
 # Manage the polly files. Sometimes, we build them. Sometimes not.
 	if test "$(POLLY_ENABLE)" = yes; then \
 		mkdir -p $(CURDIR)/debian/libclang-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/lib/ $(CURDIR)/debian/libpolly-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/include/polly/; \
-		mv -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libPolly* \
+		mv -f $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libPolly* \
 		$(CURDIR)/debian/libpolly-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/lib/; \
 		rm -rf $(CURDIR)/debian/libpolly-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/include/polly; \
-		mv -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/include/polly/ \
+		mv -f $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/include/polly/ \
 		$(CURDIR)/debian/libpolly-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/include/; \
 	fi
 
@@ -1657,10 +1657,10 @@ endif
 # Rename OCaml bindings
 	if test "$(OCAML_ENABLE)" = yes; then \
 		mkdir -p "$(DEB_INST)$(OCAML_STDLIB_DIR)"; \
-		mkdir -p "$(DEB_INST)usr/lib/llvm-$(LLVM_VERSION)/docs/ocaml/html/html"; \
-		mkdir -p "$(DEB_INST)usr/lib/llvm-$(LLVM_VERSION)/share/doc/llvm/ocaml-html/"; \
-		if test -d "$(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/ocaml"; then \
-			mv -f "$(DEB_INST)usr/lib/llvm-$(LLVM_VERSION)/lib/ocaml" \
+		mkdir -p "$(DEB_INST)usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/docs/ocaml/html/html"; \
+		mkdir -p "$(DEB_INST)usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/share/doc/llvm/ocaml-html/"; \
+		if test -d "$(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/ocaml"; then \
+			mv -f "$(DEB_INST)usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/ocaml" \
 			"$(DEB_INST)$(OCAML_STDLIB_DIR)/llvm-$(LLVM_VERSION)"; \
 		fi; \
 	fi
@@ -1689,7 +1689,7 @@ endif
 
 # Add autocompletion for the versioned clang binary, Debian #1109370
 	echo 'complete -F _clang clang-$(LLVM_VERSION)' \
-		>> $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/clang/bash-autocomplete.sh
+		>> $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/share/clang/bash-autocomplete.sh
 
 # Delete the target build directory to save some space on the build systems
 # All the files have been installed in $(CURDIR)/debian/tmp/ already
@@ -1702,9 +1702,9 @@ override_dh_python3:
 ifneq (,$(filter python3-lldb-$(LLVM_VERSION), $(packages)))
 	-find debian \( -name '_lldb*.so' -o -name 'liblldb*.so*' \) -ls
 	: # need the extension be present before calling dh_python3
-	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
-	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/liblldb-$(LLVM_VERSION).so.1 \
-		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	cp $(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/liblldb-$(LLVM_VERSION).so.1 \
+		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
 		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
 	-ls debian/python3-lldb-$(LLVM_VERSION).p*.debhelper
@@ -1754,7 +1754,7 @@ endif
 
 override_dh_shlibdeps:
 # Ignore asan libraries. They would trigger dependencies to multiarch libraries
-	dh_shlibdeps -l$(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/ -Xlibclang_rt.asan -Xlibclang_rt.asan -Xlibclang_rt.asan-*.so -Xlibclang_rt.asan-*.so
+	dh_shlibdeps -l$(DEB_INST)/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/ -Xlibclang_rt.asan -Xlibclang_rt.asan -Xlibclang_rt.asan-*.so -Xlibclang_rt.asan-*.so
 
 override_dh_installman:
 	if test -f lld/docs/ld.lld.1; then \
@@ -1804,25 +1804,25 @@ endif
 
 override_dh_install:
 	: # fix libLLVM.so.1 install, install it under the SONAME
-	-ls -l debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM*.so*
-	test -f debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1
+	-ls -l debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM*.so*
+	test -f debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1
 
-	if [ -f debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 ] && [ ! -h debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 ]; then \
-	  soname=$$(objdump -p debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 | awk '/ *SONAME / {print $$2}'); \
-	  rm -f debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/$$soname; \
-	  mv debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/$$soname; \
-	  ln -sf $$soname debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM-$(LLVM_VERSION).so; \
-	  ln -sf $$soname debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/libLLVM.so; \
+	if [ -f debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 ] && [ ! -h debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 ]; then \
+	  soname=$$(objdump -p debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 | awk '/ *SONAME / {print $$2}'); \
+	  rm -f debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/$$soname; \
+	  mv debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM.so.1 debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/$$soname; \
+	  ln -sf $$soname debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM-$(LLVM_VERSION).so; \
+	  ln -sf $$soname debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/libLLVM.so; \
 	fi
 
 ifeq (${POLLY_ENABLE},yes)
 # only for arch:any builds
 ifneq (,$(filter libpolly-$(LLVM_VERSION)-dev, $(packages)))
-	dh_install -p libpolly-$(LLVM_VERSION)-dev usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly
+	dh_install -p libpolly-$(LLVM_VERSION)-dev usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/polly
 # On old Debian & Ubuntu, removing the files is necessary
-	rm -rf debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
+	rm -rf debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 else
-	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
+	rm -rf $(CURDIR)/debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
 endif
 

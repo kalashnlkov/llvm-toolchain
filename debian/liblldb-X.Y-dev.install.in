@@ -1,3 +1,2 @@
-/usr/lib/llvm-@LLVM_VERSION@/include/lldb
-#/usr/lib/llvm-@LLVM_VERSION@/lib/liblldb*a
-/usr/lib/llvm-@LLVM_VERSION@/lib/liblldb*so
+/usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/include/lldb
+/usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/liblldb*so

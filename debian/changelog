@@ -1,3 +1,10 @@
+llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4.1) UNRELEASED; urgency=medium
+
+  * Non-maintainer upload.
+  * Move /usr/lib/llvm* to a multi-arch
+
+ --  Bo YU <vimer@debian.org>  Sun, 02 Nov 2025 18:24:17 +0800
+
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4) UNRELEASED; urgency=medium
 
   * Add support to disable the OCAML build for specific releases.

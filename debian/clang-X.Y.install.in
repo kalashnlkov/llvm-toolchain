@@ -1,12 +1,12 @@
-usr/lib/llvm-@LLVM_VERSION@/bin/clang
-usr/lib/llvm-@LLVM_VERSION@/bin/clang++
-usr/lib/llvm-@LLVM_VERSION@/bin/clang-cpp
-usr/lib/llvm-@LLVM_VERSION@/bin/clang-scan-deps
-usr/lib/llvm-@LLVM_VERSION@/bin/clang-cl
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/clang
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/clang++
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/clang-cpp
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/clang-scan-deps
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/bin/clang-cl
 
 #usr/share/man/man1/clang.1     usr/share/man/man1/
-usr/lib/llvm-@LLVM_VERSION@/lib/cmake/clang/*.cmake
-usr/lib/llvm-@LLVM_VERSION@/share/clang/bash-autocomplete.sh
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/cmake/clang/*.cmake
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/share/clang/bash-autocomplete.sh
 
 usr/bin/clang-@LLVM_VERSION@
 usr/bin/clang++-@LLVM_VERSION@
