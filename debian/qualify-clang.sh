@@ -73,6 +73,34 @@ setup() {
     assert_output ''
 }
 
+# https://bugs.debian.org/1100981, https://bugs.debian.org/1111182
+@test "Packages with files in usr/lib/llvm-$VERSION must not be M-A: same" {
+    for package in $(sed -ne 's/^Package: //p' debian/control); do
+        # skip Architecture: all (or more generally, not $DEB_HOST_ARCH)
+        if [ -z "$(dpkg-query -W -f '${Architecture}\n' "$package" | grep -F "$DEB_HOST_ARCH")" ]; then
+            #echo "# $package not installed for $DEB_HOST_ARCH" >&3
+            continue
+        fi
+
+        # skip packages that are Architecture: any but not Multi-Arch: same
+        if [ "$(dpkg-query -W -f '${Multi-Arch}' "$package:$DEB_HOST_ARCH")" != same ]; then
+            #echo "# $package not Multi-Arch: same" >&3
+            continue
+        fi
+
+        case "$package" in
+            ("libclang-common-${VERSION}-dev")
+                #echo "# $package only contains shareable headers" >&3
+                continue
+                ;;
+        esac
+
+        #echo "# $package..." >&3
+        run -1 bats_pipe dpkg -L "$package:$DEB_HOST_ARCH" \| grep "usr/lib/llvm-$VERSION"
+        assert_output ''
+    done
+}
+
 @test "llvm-config does not export -W warnings" {
     run llvm-config-$VERSION --cxxflags
     refute_output -p " -W"
