@@ -341,6 +341,7 @@ Description: Clang examples
 Package: libllvm19
 Provides: ${t64:Provides}
 Architecture: any
+Multi-Arch: same
 Section: libs
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Pre-Depends: ${misc:Pre-Depends}
