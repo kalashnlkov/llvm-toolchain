@@ -4,6 +4,7 @@ setup() {
 
     load '/usr/lib/bats/bats-support/load' # this is required by bats-assert!
     load '/usr/lib/bats/bats-assert/load'
+    bats_require_minimum_version 1.5.0
 
     # Common setup
     VERSION=$(dpkg-parsechangelog | sed -rne "s,^Version: 1:([0-9]+).*,\1,p")
@@ -62,6 +63,14 @@ setup() {
 @test "Ensure libLLVM.so.VERSION.1 exists in libllvm$VERSION" {
     NBLINES=$(dpkg -L libllvm$VERSION | grep -c "libLLVM.so.$VERSION.1")
     [ "$NBLINES" -gt 0 ]
+}
+
+# https://bugs.debian.org/1115227
+@test "Library package required by Mesa must be Multi-Arch: same" {
+    run dpkg-query -W -f '${Multi-Arch}' "libllvm$VERSION:$DEB_HOST_ARCH"
+    assert_output 'same'
+    run -1 bats_pipe dpkg -L "libllvm$VERSION:$DEB_HOST_ARCH" \| grep "usr/lib/llvm-$VERSION"
+    assert_output ''
 }
 
 @test "llvm-config does not export -W warnings" {
