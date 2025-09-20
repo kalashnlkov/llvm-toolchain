@@ -677,7 +677,6 @@ Description: Offload Library - Development Package
  applications that utilize the offload runtime.
 
 Package: liboffload-20
-Multi-Arch: same
 Architecture: amd64 arm64 loong64 ppc64 ppc64el hurd-amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, liboffload-x.y
