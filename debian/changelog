@@ -3,6 +3,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Install lldb-mcp-22 in lldb-22
   * Disable the build of omptest
   * Ship yaml2macho-core in lldb-X.Y
+  * Ship lldb-tblgen-22 in lldb-X.Y
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
