@@ -87,6 +87,7 @@ remove-apple-clang-manpage.diff
 
 # Hurd port
 hurd/hurd-pathmax.diff
+hurd/47211c4b96e99a3344a71570a99b991c5f5c1c01.patch
 
 930008-arm.diff
 bootstrap-fix-include-next.diff
