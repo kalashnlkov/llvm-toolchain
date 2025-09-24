@@ -677,7 +677,6 @@ Description: Offload Library - Development Package
  applications that utilize the offload runtime.
 
 Package: liboffload-@LLVM_VERSION@
-Multi-Arch: same
 Architecture: @OFFLOAD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, liboffload-x.y
