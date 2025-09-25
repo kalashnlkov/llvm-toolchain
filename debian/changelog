@@ -1,3 +1,10 @@
+llvm-toolchain-21 (1:21.1.2-2) unstable; urgency=medium
+
+  * Bootstrap with llvm-spirv-19 instead of 21
+    (experimental and unstable build machines are different)
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 25 Sep 2025 14:51:34 +0200
+
 llvm-toolchain-21 (1:21.1.2-1) unstable; urgency=medium
 
   * Bump llvm-spirv dep to 21
