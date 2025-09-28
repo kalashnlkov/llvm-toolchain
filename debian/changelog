@@ -1,7 +1,12 @@
 llvm-toolchain-21 (1:21.1.2-3) UNRELEASED; urgency=medium
 
+  [ Sylvestre Ledru ]
   * Also install xray on other archs in libclang-common-X.Y-dev
     (change made in 20)
+
+  [ Samuel Thibault ]
+  * debian/patches/hurd/47211c4b96e99a3344a71570a99b991c5f5c1c01.patch: Fix
+    build on hurd.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 26 Sep 2025 18:23:56 +0200
 
