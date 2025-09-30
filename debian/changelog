@@ -1,4 +1,4 @@
-llvm-toolchain-21 (1:21.1.2-3) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.2-3) unstable; urgency=medium
 
   [ Sylvestre Ledru ]
   * Also install xray on other archs in libclang-common-X.Y-dev
