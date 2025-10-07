@@ -1,3 +1,10 @@
+llvm-toolchain-21 (1:21.1.2-4) UNRELEASED; urgency=medium
+
+  * Cherry-pick 149665 to fix an armhf time64_t failure
+    Thanks to Gianfranco Costamagna for the patch
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 07 Oct 2025 11:55:16 +0200
+
 llvm-toolchain-21 (1:21.1.2-3) unstable; urgency=medium
 
   [ Sylvestre Ledru ]
