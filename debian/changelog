@@ -5,6 +5,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Ship yaml2macho-core in lldb-X.Y
   * Ship lldb-tblgen-22 in lldb-X.Y
   * Rename libclc/check_external_calls.sh => libclc/check_external_funcs.sh
+  * Ship llvm-offload-binary-22 in llvm-X.Y
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
