@@ -29,6 +29,86 @@ llvm-toolchain-snapshot (1:22~++20250730065027+fc5976118d52-1~exp1) experimental
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 30 Jul 2025 18:53:10 +0200
 
+llvm-toolchain-21 (1:21.1.3-1) unstable; urgency=medium
+
+  * new upstream release
+  * refresh the list of the symbols in libclang & libomp (Closes: #1117600)
+  * Do not test gold usage anymore. lld or mold are now much better
+    (Closes: #1117385)
+  * Reame qualify-clang.sh to debian-llvm-testsuite.sh as it is now doing
+    much more
+  * adjust debian-llvm-testsuite.sh to use lld instead of gold
+    and debian/tests/integration-test-suite-test
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 12 Oct 2025 17:16:05 +0200
+
+llvm-toolchain-21 (1:21.1.2-4) unstable; urgency=medium
+
+  [ Sylvestre Ledru ]
+  * Cherry-pick 149665 to fix an armhf time64_t failure
+    Thanks to Gianfranco Costamagna for the patch
+
+  [ Matthias Klose ]
+  * d/libclang-rt-X.Y-dev.install.in: liborc_rt* is not available on powerpc.
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 07 Oct 2025 11:55:16 +0200
+
+llvm-toolchain-21 (1:21.1.2-3) unstable; urgency=medium
+
+  [ Sylvestre Ledru ]
+  * Also install xray on other archs in libclang-common-X.Y-dev
+    (change made in 20)
+
+  [ Samuel Thibault ]
+  * debian/patches/hurd/47211c4b96e99a3344a71570a99b991c5f5c1c01.patch: Fix
+    build on hurd.
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 26 Sep 2025 18:23:56 +0200
+
+llvm-toolchain-21 (1:21.1.2-2) unstable; urgency=medium
+
+  * Bootstrap with llvm-spirv-19 instead of 21
+    (experimental and unstable build machines are different)
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 25 Sep 2025 14:51:34 +0200
+
+llvm-toolchain-21 (1:21.1.2-1) unstable; urgency=medium
+
+  * Bump llvm-spirv dep to 21
+  * New upstream release
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 24 Sep 2025 08:09:15 +0200
+
+llvm-toolchain-21 (1:21.1.1-1) unstable; urgency=medium
+
+  * New upstream release
+  * never use libunwind for libc++abi
+    Thanks to Norbert Lange for the fix
+  * Build compiler builtin for s390x
+
+  [ Andres Salomon ]
+  * Fix incorrect major version dependency in libc++-21-dev.
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 20 Sep 2025 09:12:54 +0200
+
+llvm-toolchain-21 (1:21.1.0-1) unstable; urgency=medium
+
+  * New upstream release
+  * I am not going to upload -20 in unstable to avoid the maintenance burden
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 27 Aug 2025 10:47:13 +0200
+
+llvm-toolchain-21 (1:21.1.0~+rc2-1~exp1) experimental; urgency=medium
+
+  * Creation of the 21 branch
+  * upload of the rc2 version
+  * Try to use llvm-spirv-20
+
+  [ Jianfeng Liu ]
+  * Add CFLAGS/CXXFLAGS -mcmodel=medium on loong64 (Closes: #1107858)
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 29 Jul 2025 17:24:17 +0200
+
 llvm-toolchain-snapshot (1:21~++20250612091244+3f0cf742ac4e-1~exp1) experimental; urgency=medium
 
   [ Sylvestre Ledru ]
@@ -51,7 +131,8 @@ llvm-toolchain-snapshot (1:21~++20250612091244+3f0cf742ac4e-1~exp1) experimental
     79cb6f05da37520949c006e26c5cef1826090d9d
 
   [ Matthias Klose ]
-  * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
+  * On ppc64el configure with -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON for
+  * upcoming distros. Closes: #1113934.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 12 Jun 2025 09:14:29 +0200
 

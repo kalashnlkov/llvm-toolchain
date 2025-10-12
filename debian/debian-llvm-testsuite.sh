@@ -1871,14 +1871,14 @@ EOF
     echo "int foo(void) { return 0; }" > "${BATS_TMPDIR}/thinlto_1.c"
     echo "int foo(void); int main() { return foo(); }" > "${BATS_TMPDIR}/thinlto_2.c"
 
-    run clang-$VERSION -flto=thin -O2 "${BATS_TMPDIR}/thinlto_1.c" "${BATS_TMPDIR}/thinlto_2.c" -o "${BATS_TMPDIR}/thinlto_test"
+    run clang-$VERSION -flto=thin -fuse-ld=lld -O2 "${BATS_TMPDIR}/thinlto_1.c" "${BATS_TMPDIR}/thinlto_2.c" -o "${BATS_TMPDIR}/thinlto_test"
     assert_success
 
     run "${BATS_TMPDIR}/thinlto_test"
     assert_success
 }
 
-@test "Test compilation and execution with LTO and Gold linker" {
+@test "Test compilation and execution with LTO and lld linker" {
     cat > "${BATS_TMPDIR}/foo.c" <<EOF
 #include <stdio.h>
 int main() {
@@ -1893,19 +1893,19 @@ int main() {
 EOF
 
     # Test 1: Compile with LTO and execute
-    run clang-$VERSION -flto "${BATS_TMPDIR}/foo.c" -opaque-pointers -o "${BATS_TMPDIR}/foo_lto"
+    run clang-$VERSION -flto -fuse-ld=lld "${BATS_TMPDIR}/foo.c" -opaque-pointers -o "${BATS_TMPDIR}/foo_lto"
     assert_success "Compilation with LTO failed"
     run "${BATS_TMPDIR}/foo_lto"
     assert_success "Execution of LTO binary failed"
 
-    # Test 2: Compile with Gold linker and execute
-    run clang-$VERSION -fuse-ld=gold "${BATS_TMPDIR}/foo.c" -o "${BATS_TMPDIR}/foo_gold"
-    assert_success "Compilation with Gold linker failed"
-    run "${BATS_TMPDIR}/foo_gold"
-    assert_success "Execution of binary linked with Gold linker failed"
+    # Test 2: Compile with lld linker and execute
+    run clang-$VERSION -fuse-ld=lld "${BATS_TMPDIR}/foo.c" -o "${BATS_TMPDIR}/foo_lld"
+    assert_success "Compilation with lld linker failed"
+    run "${BATS_TMPDIR}/foo_lld"
+    assert_success "Execution of binary linked with lld linker failed"
 }
 
-@test "Test LTO file generation and Gold linker compatibility (Bug 919020)" {
+@test "Test LTO file generation and lld linker compatibility (Bug 919020)" {
 
     echo "int foo(void) { return 0; }" > "${BATS_TMPDIR}/foo.c"
 
@@ -1919,7 +1919,7 @@ EOF
 
     # Check if the symbol `foo` is present in the LTO object
     run llvm-nm-$VERSION "${BATS_TMPDIR}/foo.o"
-    assert_output -p "T foo" "Symbol 'foo' not found in LTO object file, indicating Gold linker issue"
+    assert_output -p "T foo" "Symbol 'foo' not found in LTO object file, indicating lld linker issue"
 }
 
 @test "Test LLVM Exegesis execution validation" {
@@ -2076,7 +2076,72 @@ EOF
     assert_failure "Execution of signal handler with dynamic libunwind failed"
 }
 
+@test "Test pthread_cancel with libunwind compatibility" {
+    # This test verifies pthread_cancel works without segfaults with all combinations
+    # including libunwind (previously caused segfaults, now should be fixed)
+    # See: https://github.com/llvm/llvm-project/issues/46321
+    cat > "${BATS_TMPDIR}/pthread_cancel_test.cpp" <<EOF
+#include <pthread.h>
+#include <thread>
+#include <chrono>
+
+int main() {
+    std::thread systhr([]() {
+        std::this_thread::sleep_for(std::chrono::seconds(10000));
+    });
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    pthread_cancel(systhr.native_handle());
+
+    systhr.join();
+    return 0;
+}
+EOF
+
+    # Test with libc++ and default settings - should work
+    run clang++-$VERSION -stdlib=libc++ -o "${BATS_TMPDIR}/pthread_test1" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libc++ failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test1"
+    assert_success "Execution with libc++ should not segfault"
+
+    # Test with libc++ and compiler-rt - should work
+    run clang++-$VERSION -stdlib=libc++ --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test2" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libc++ and compiler-rt failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test2"
+    assert_success "Execution with libc++ and compiler-rt should not segfault"
+
+    # Test with libstdc++ and default settings - should work
+    run clang++-$VERSION -o "${BATS_TMPDIR}/pthread_test3" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libstdc++ failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test3"
+    assert_success "Execution with libstdc++ should not segfault"
+
+    # Test with libstdc++ and compiler-rt - should work
+    run clang++-$VERSION --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test4" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libstdc++ and compiler-rt failed"
+
+    run timeout 5s "${BATS_TMPDIR}/pthread_test4"
+    assert_success "Execution with libstdc++ and compiler-rt should not segfault"
+
+    # Test with libc++, compiler-rt and libunwind - should work (bug fixed)
+    run clang++-$VERSION -stdlib=libc++ -unwindlib=libunwind --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test5" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libc++, compiler-rt and libunwind failed"
+    
+    run timeout 5s "${BATS_TMPDIR}/pthread_test5"
+    assert_success "Execution with libc++, compiler-rt and libunwind should not segfault"
+
+    # Test with libstdc++, compiler-rt and libunwind - should work (bug fixed)
+    run clang++-$VERSION -unwindlib=libunwind --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test6" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
+    assert_success "Compilation with libstdc++, compiler-rt and libunwind failed"
+    
+    run timeout 5s "${BATS_TMPDIR}/pthread_test6"
+    assert_success "Execution with libstdc++, compiler-rt and libunwind should not segfault"
+}
+
 teardown() {
-    rm -f clangd.json *.o foo* crash-* *profraw hello* a.out polly_test.c
+    rm -f clangd.json *.o foo* crash-* *profraw hello* a.out polly_test.c pthread_test*
     rm -rf scan-build output
 }
