@@ -142,7 +142,6 @@ libomp.so.5 #PACKAGE# #MINVER#
  GOMP_teams_reg@VERSION 1:12
  GOMP_workshare_task_reduction_unregister@VERSION 1:13
 # do not make the VERSION symbol a symver!
- (optional)VERSION@VERSION 0.20130412
  ___kmp_allocate@VERSION 0.20130412
  ___kmp_free@VERSION 0.20130412
  __kmp_acquire_drdpa_lock@VERSION 0.20130715
@@ -694,6 +693,7 @@ libomp.so.5 #PACKAGE# #MINVER#
  kmp_malloc@VERSION 0.20130412
  kmp_malloc_@VERSION 0.20130412
  kmp_max_mem_alloc@VERSION 1:9
+ kmp_max_mem_space@VERSION 1:21
  (arch=!armhf !mips64el)kmp_mutex_impl_info@VERSION 1:7
  kmp_realloc@VERSION 0.20130412
  kmp_realloc_@VERSION 0.20130412
@@ -780,8 +780,28 @@ libomp.so.5 #PACKAGE# #MINVER#
  omp_get_default_allocator_@VERSION 1:8
  omp_get_default_device@VERSION 4.0
  omp_get_default_device_@VERSION 4.0
+ omp_get_device_allocator@VERSION 1:21
+ omp_get_device_allocator_@VERSION 1:21
+ omp_get_device_and_host_allocator@VERSION 1:21
+ omp_get_device_and_host_allocator_@VERSION 1:21
+ omp_get_device_and_host_memspace@VERSION 1:21
+ omp_get_device_and_host_memspace_@VERSION 1:21
+ omp_get_device_memspace@VERSION 1:21
+ omp_get_device_memspace_@VERSION 1:21
  omp_get_device_num@VERSION 1:8
  omp_get_device_num_@VERSION 1:8
+ omp_get_devices_all_allocator@VERSION 1:21
+ omp_get_devices_all_allocator_@VERSION 1:21
+ omp_get_devices_all_memspace@VERSION 1:21
+ omp_get_devices_all_memspace_@VERSION 1:21
+ omp_get_devices_allocator@VERSION 1:21
+ omp_get_devices_allocator_@VERSION 1:21
+ omp_get_devices_and_host_allocator@VERSION 1:21
+ omp_get_devices_and_host_allocator_@VERSION 1:21
+ omp_get_devices_and_host_memspace@VERSION 1:21
+ omp_get_devices_and_host_memspace_@VERSION 1:21
+ omp_get_devices_memspace@VERSION 1:21
+ omp_get_devices_memspace_@VERSION 1:21
  omp_get_dynamic@VERSION 0.20130412
  omp_get_dynamic_@VERSION 0.20130412
  omp_get_initial_device@VERSION 1:8
@@ -808,6 +828,8 @@ libomp.so.5 #PACKAGE# #MINVER#
  omp_get_max_teams_@VERSION 1:13
  omp_get_max_threads@VERSION 0.20130412
  omp_get_max_threads_@VERSION 0.20130412
+ omp_get_memspace_num_resources@VERSION 1:21
+ omp_get_memspace_num_resources_@VERSION 1:21
  omp_get_nested@VERSION 0.20130412
  omp_get_nested_@VERSION 0.20130412
  omp_get_num_devices@VERSION 1:8
@@ -836,6 +858,8 @@ libomp.so.5 #PACKAGE# #MINVER#
  omp_get_proc_bind_@VERSION 0.20130412
  omp_get_schedule@VERSION 0.20130412
  omp_get_schedule_@VERSION 0.20130412
+ omp_get_submemspace@VERSION 1:21
+ omp_get_submemspace_@VERSION 1:21
  omp_get_supported_active_levels@VERSION 1:9
  omp_get_supported_active_levels_@VERSION 1:9
  omp_get_team_num@VERSION 0.20130715
@@ -877,6 +901,7 @@ libomp.so.5 #PACKAGE# #MINVER#
  omp_low_lat_mem_alloc@VERSION 1:8
  omp_low_lat_mem_space@VERSION 1:9
  omp_null_allocator@VERSION 1:9
+ omp_null_mem_space@VERSION 1:21
  omp_pause_resource@VERSION 1:9
  omp_pause_resource_@VERSION 1:9
  omp_pause_resource_all@VERSION 1:9
