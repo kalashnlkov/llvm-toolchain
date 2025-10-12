@@ -5,6 +5,7 @@ llvm-toolchain-21 (1:21.1.2-5) unstable; urgency=medium
     (Closes: #1117385)
   * Reame qualify-clang.sh to debian-llvm-testsuite.sh as it is now doing
     much more
+  * adjust debian-llvm-testsuite.sh to use lld instead of gold
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 12 Oct 2025 17:16:05 +0200
 

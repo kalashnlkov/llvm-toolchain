@@ -1871,14 +1871,14 @@ EOF
     echo "int foo(void) { return 0; }" > "${BATS_TMPDIR}/thinlto_1.c"
     echo "int foo(void); int main() { return foo(); }" > "${BATS_TMPDIR}/thinlto_2.c"
 
-    run clang-$VERSION -flto=thin -O2 "${BATS_TMPDIR}/thinlto_1.c" "${BATS_TMPDIR}/thinlto_2.c" -o "${BATS_TMPDIR}/thinlto_test"
+    run clang-$VERSION -flto=thin -fuse-ld=lld -O2 "${BATS_TMPDIR}/thinlto_1.c" "${BATS_TMPDIR}/thinlto_2.c" -o "${BATS_TMPDIR}/thinlto_test"
     assert_success
 
     run "${BATS_TMPDIR}/thinlto_test"
     assert_success
 }
 
-@test "Test compilation and execution with LTO and Gold linker" {
+@test "Test compilation and execution with LTO and lld linker" {
     cat > "${BATS_TMPDIR}/foo.c" <<EOF
 #include <stdio.h>
 int main() {
@@ -1893,19 +1893,19 @@ int main() {
 EOF
 
     # Test 1: Compile with LTO and execute
-    run clang-$VERSION -flto "${BATS_TMPDIR}/foo.c" -opaque-pointers -o "${BATS_TMPDIR}/foo_lto"
+    run clang-$VERSION -flto -fuse-ld=lld "${BATS_TMPDIR}/foo.c" -opaque-pointers -o "${BATS_TMPDIR}/foo_lto"
     assert_success "Compilation with LTO failed"
     run "${BATS_TMPDIR}/foo_lto"
     assert_success "Execution of LTO binary failed"
 
-    # Test 2: Compile with Gold linker and execute
-    run clang-$VERSION -fuse-ld=gold "${BATS_TMPDIR}/foo.c" -o "${BATS_TMPDIR}/foo_gold"
-    assert_success "Compilation with Gold linker failed"
-    run "${BATS_TMPDIR}/foo_gold"
-    assert_success "Execution of binary linked with Gold linker failed"
+    # Test 2: Compile with lld linker and execute
+    run clang-$VERSION -fuse-ld=lld "${BATS_TMPDIR}/foo.c" -o "${BATS_TMPDIR}/foo_lld"
+    assert_success "Compilation with lld linker failed"
+    run "${BATS_TMPDIR}/foo_lld"
+    assert_success "Execution of binary linked with lld linker failed"
 }
 
-@test "Test LTO file generation and Gold linker compatibility (Bug 919020)" {
+@test "Test LTO file generation and lld linker compatibility (Bug 919020)" {
 
     echo "int foo(void) { return 0; }" > "${BATS_TMPDIR}/foo.c"
 
@@ -1919,7 +1919,7 @@ EOF
 
     # Check if the symbol `foo` is present in the LTO object
     run llvm-nm-$VERSION "${BATS_TMPDIR}/foo.o"
-    assert_output -p "T foo" "Symbol 'foo' not found in LTO object file, indicating Gold linker issue"
+    assert_output -p "T foo" "Symbol 'foo' not found in LTO object file, indicating lld linker issue"
 }
 
 @test "Test LLVM Exegesis execution validation" {
