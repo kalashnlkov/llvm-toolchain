@@ -1,4 +1,10 @@
-llvm-toolchain-21 (1:21.1.2-4) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.2-5) unstable; urgency=medium
+
+  * refresh the list of the symbols in libclang & libomp (Closes: #1117600)
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 12 Oct 2025 17:16:05 +0200
+
+llvm-toolchain-21 (1:21.1.2-4) unstable; urgency=medium
 
   [ Sylvestre Ledru ]
   * Cherry-pick 149665 to fix an armhf time64_t failure
