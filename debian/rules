@@ -426,7 +426,7 @@ LIBC_ARCHS := amd64 arm64 armhf
 
 ifneq (,$(filter libllvmlibc-$(LLVM_VERSION)-dev, $(packages)))
     LLVM_LIBC_ENABLE=yes
-    LLVM_LIBC_DISABLE_DISTRO := bionic
+    LLVM_LIBC_DISABLE_DISTRO := bionic focal bullseye
     ifeq (,$(filter $(DISTRO), $(LLVM_LIBC_DISABLE_DISTRO)))
         # Enable libc only for architectures listed in LIBC_ARCHS
         ifneq (,$(filter $(DEB_HOST_ARCH), $(LIBC_ARCHS)))

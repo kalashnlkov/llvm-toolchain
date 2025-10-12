@@ -7,6 +7,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Ship lldb-tblgen-22 in lldb-X.Y
   * Rename libclc/check_external_calls.sh => libclc/check_external_funcs.sh
   * Ship llvm-offload-binary-22 in llvm-X.Y
+  * Disable libc on focal & bullseye
+    https://github.com/llvm/llvm-project/issues/163091
 
   [ Matthias Klose ]
   * d/libclang-rt-X.Y-dev.install.in: liborc_rt* is not available on powerpc.
