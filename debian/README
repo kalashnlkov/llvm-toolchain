@@ -80,7 +80,7 @@ For a stable release, the syntax is:
 Additional maintainer scripts
 =============================
 
-The script qualify-clang.sh that is found at the git debian/ directory
+The script debian-llvm-testsuite.sh that is found at the git debian/ directory
 should be used to quickly test a newly built package. It runs a short
 set of sanity-check tests and regression tests.
 It is executed in autopkgtest.

@@ -3,7 +3,8 @@ llvm-toolchain-21 (1:21.1.2-5) unstable; urgency=medium
   * refresh the list of the symbols in libclang & libomp (Closes: #1117600)
   * Do not test gold usage anymore. lld or mold are now much better
     (Closes: #1117385)
-  * Reame qualify-clang.sh to debian-llvm-testsuite.sh
+  * Reame qualify-clang.sh to debian-llvm-testsuite.sh as it is now doing
+    much more
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 12 Oct 2025 17:16:05 +0200
 
