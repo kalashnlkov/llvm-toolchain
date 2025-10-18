@@ -69,6 +69,10 @@ endif
 # set this macro to anything else than "yes" to avoid generating alternative
 # build dependencies on hello in the control file.
 BD_ALT_HELLO = yes
+ifeq ($(DERIVATIVE),Ubuntu)
+BD_ALT_HELLO = no
+endif
+
 ifeq ($(BD_ALT_HELLO),yes)
   BD_ALT_HELLO_SUBST = 's/@BEGIN_OPTIONAL_HELLO@//g;s/@END_OPTIONAL_HELLO@//g'
 else
