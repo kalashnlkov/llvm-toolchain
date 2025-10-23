@@ -4,6 +4,8 @@ llvm-toolchain-21 (1:21.1.4-3) UNRELEASED; urgency=medium
   * Set the baseline for Ubuntu/s390x 26.04 LTS and later to z15.
   * d/rules: Remove unused macro LLDB_ENABLE.
   * Turn off offloading on ppc64 and hurd-amd64. Unsupported.
+  * d/rules: Don't turn off COMPILER_RT_USE_BUILTINS_LIBRARY and
+    LIBCXX_USE_COMPILER_RT on s390x. Closes: #1114980.
 
  -- Matthias Klose <doko@debian.org>  Thu, 23 Oct 2025 10:50:08 +0200
 
