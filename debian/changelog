@@ -23,6 +23,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     LIBCXX_USE_COMPILER_RT on s390x. Closes: #1114980.
   * Diffentiate between LLD_ARCHS and LLD_BUILD_ARCHS. On some architectures
     lld is not usable for the bootstrap.
+  * Try to turn off compiler-rt on hurd-amd64.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
