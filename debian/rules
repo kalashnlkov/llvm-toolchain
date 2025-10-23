@@ -558,7 +558,6 @@ else
         COVERITY_ENABLE=0
 endif
 
-LLDB_ENABLE=no
 # hurd has threading issues
 LLDB_ARCHS := amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 ifneq (,$(filter $(DEB_HOST_ARCH),$(LLDB_ARCHS)))
