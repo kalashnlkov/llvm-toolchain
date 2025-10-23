@@ -236,7 +236,11 @@ endif
 # Change the default CPU for s390x
 ZARCH=z196
 ifeq ($(DERIVATIVE),Ubuntu)
-ZARCH=z13
+  ifneq (,$(filter $(DISTRO), xenial bionic focal jammy noble plucky questing))
+    ZARCH=z13
+  else
+    ZARCH=z15
+  endif
 endif
 STAGE_2_CMAKE_EXTRA += -DCLANG_SYSTEMZ_DEFAULT_ARCH=$(ZARCH)
 
