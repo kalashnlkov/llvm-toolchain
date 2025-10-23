@@ -21,6 +21,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Turn off offloading on ppc64 and hurd-amd64. Unsupported.
   * d/rules: Don't turn off COMPILER_RT_USE_BUILTINS_LIBRARY and
     LIBCXX_USE_COMPILER_RT on s390x. Closes: #1114980.
+  * Diffentiate between LLD_ARCHS and LLD_BUILD_ARCHS. On some architectures
+    lld is not usable for the bootstrap.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
