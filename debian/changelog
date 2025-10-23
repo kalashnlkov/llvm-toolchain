@@ -9,6 +9,7 @@ llvm-toolchain-21 (1:21.1.4-3) UNRELEASED; urgency=medium
   * Diffentiate between LLD_ARCHS and LLD_BUILD_ARCHS. On some architectures
     lld is not usable for the bootstrap.
   * Try to turn off compiler-rt on hurd-amd64.
+  * d/libclang1-X.Y.symbols.in: Add LLVM_21 symbol version.
 
  -- Matthias Klose <doko@debian.org>  Thu, 23 Oct 2025 10:50:08 +0200
 
