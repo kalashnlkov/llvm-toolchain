@@ -659,7 +659,7 @@ Description: LLVM OpenMP runtime - Documentation
 
 Package: liboffload-21-dev
 Section: libdevel
-Architecture: amd64 arm64 loong64 ppc64 ppc64el hurd-amd64
+Architecture: amd64 arm64 loong64 ppc64el
 Depends: liboffload-21 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Provides: liboffload-x.y-dev
 Conflicts: liboffload-x.y-dev
@@ -673,7 +673,7 @@ Description: Offload Library - Development Package
  applications that utilize the offload runtime.
 
 Package: liboffload-21
-Architecture: amd64 arm64 loong64 ppc64 ppc64el hurd-amd64
+Architecture: amd64 arm64 loong64 ppc64el
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, liboffload-x.y
 Conflicts: liboffload-x.y
