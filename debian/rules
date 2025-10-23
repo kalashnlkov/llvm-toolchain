@@ -394,22 +394,24 @@ ifeq ($(LLVM_SPIRV_INSTALLED),yes)
 endif
 
 USE_LLD=false
-LLD_ARCHS := amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
+LLD_ARCHS := amd64 arm64 armel armhf i386 ppc64el s390x riscv64 loong64
+
+# don't use gold anymore, but the BFD linker instead on these archs
+BINUTILS_ARCHS := m68k mipsel mips64el powerpc ppc64 sparc sparc64 x32 hurd-i386 hurd-amd64
+
 ifneq (,$(filter $(DEB_HOST_ARCH),$(LLD_ARCHS)))
     ifeq ($(shell dpkg-query -W -f='${Status}\n' lld >/dev/null 2>&1 ; echo $$?),0)
-# we have lld on the system
+        # we have lld on the system
         STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=lld
         USE_LLD=true
     endif
-endif
-
-BINUTILS_GOLD_ARCHS := amd64 arm64 armhf i386 ppc64 ppc64el x32 s390x hurd-i386 hurd-amd64
-ifneq (,$(filter $(DEB_HOST_ARCH),$(BINUTILS_GOLD_ARCHS)))
+else ifneq (,$(filter $(DEB_HOST_ARCH),$(BINUTILS_ARCHS)))
     ifeq ($(USE_LLD),false)
         # Only when we don't have lld
-        STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=gold
         STAGE_ALL_CMAKE_EXTRA += -DLLVM_BINUTILS_INCDIR=/usr/include/
     endif
+else
+    $(error unknown linker for architecture $(DEB_HOST_ARCH))
 endif
 
 ifneq (,$(filter bolt-$(LLVM_VERSION), $(packages)))
@@ -776,7 +778,6 @@ stamps/preconfigure:
 			-e "s|@OFFLOAD_ARCHS@|$(OFFLOAD_ARCHS)|g" \
 			-e "s|@FLANG_ARCHS@|$(FLANG_ARCHS)|g" \
 			-e "s|@LIBC_ARCHS@|$(LIBC_ARCHS)|g" \
-			-e "s|@BINUTILS_GOLD_ARCHS@|$(BINUTILS_GOLD_ARCHS)|g" \
 			-e "s|@LLD_ARCHS@|$(LLD_ARCHS)|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
