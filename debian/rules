@@ -496,7 +496,7 @@ else
 endif
 
 # Enable offloading (or not)
-OFFLOAD_ARCHS = amd64 arm64 loong64 ppc64 ppc64el hurd-amd64
+OFFLOAD_ARCHS = amd64 arm64 loong64 ppc64el
 OFFLOAD_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
   OFFLOAD_ENABLE=no

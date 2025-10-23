@@ -18,6 +18,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Stop using gold, and use the GNU BFD linker where lld is not working.
   * Set the baseline for Ubuntu/s390x 26.04 LTS and later to z15.
   * d/rules: Remove unused macro LLDB_ENABLE.
+  * Turn off offloading on ppc64 and hurd-amd64. Unsupported.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
