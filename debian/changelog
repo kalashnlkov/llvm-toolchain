@@ -27,8 +27,9 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * d/libclang1-X.Y.symbols.in: Add LLVM_21 symbol version, remove specific
     symbols covered by the added symbol version.
   * Fix usage-wrapper usage on hurd-amd64.
+  * Introduce The Ubuntu Resolute distro, remove obsolete plucky patch.
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
+ -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
 llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental; urgency=medium
 
