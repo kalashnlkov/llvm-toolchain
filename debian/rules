@@ -113,7 +113,7 @@ ifneq (,$(findstring usage-wrapper, $(TIME_COMMAND)))
     ifneq (,$(filter $(DEB_HOST_ARCH), hurd-i386 hurd-amd64))
       TIME_COMMAND = $(TIME_BIN) -v
     endif
-    ifneq (,$(filter $(DEB_HOST_ARCH), m68k sh4 x32))
+    ifneq (,$(filter $(DEB_HOST_ARCH), m68k sh4 x32 hurd-i386 hurd-amd64))
       SUMMARY_ONLY = --summary-only
     endif
   endif
