@@ -26,6 +26,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Try to turn off compiler-rt on hurd-amd64.
   * d/libclang1-X.Y.symbols.in: Add LLVM_21 symbol version, remove specific
     symbols covered by the added symbol version.
+  * Fix usage-wrapper usage on hurd-amd64.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 28 Aug 2025 22:41:52 +0200
 
