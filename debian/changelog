@@ -1,4 +1,4 @@
-llvm-toolchain-21 (1:21.1.4-3) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.4-3) unstable; urgency=medium
 
   * Stop using gold, and use the GNU BFD linker where lld is not working.
   * Set the baseline for Ubuntu/s390x 26.04 LTS and later to z15.
