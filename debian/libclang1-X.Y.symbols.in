@@ -4,14 +4,4 @@ libclang-@LLVM_VERSION@.so.@LLVM_VERSION@ #PACKAGE# #MINVER#
  (symver)LLVM_17 1:17.0.1
  (symver)LLVM_19 1:19.1.6
  (symver)LLVM_20 1:20~
- clang_Cursor_getGCCAssemblyClobber@LLVM_21 1:21~
- clang_Cursor_getGCCAssemblyInput@LLVM_21 1:21~
- clang_Cursor_getGCCAssemblyNumClobbers@LLVM_21 1:21~
- clang_Cursor_getGCCAssemblyNumInputs@LLVM_21 1:21~
- clang_Cursor_getGCCAssemblyNumOutputs@LLVM_21 1:21~
- clang_Cursor_getGCCAssemblyOutput@LLVM_21 1:21~
- clang_Cursor_getGCCAssemblyTemplate@LLVM_21 1:21~
- clang_Cursor_isGCCAssemblyHasGoto@LLVM_21 1:21~
- clang_Cursor_isGCCAssemblyVolatile@LLVM_21 1:21~
- clang_getFullyQualifiedName@LLVM_21 1:21~
- clang_visitCXXMethods@LLVM_21 1:21~
+ (symver)LLVM_21 1:21.1.4
