@@ -1,6 +1,7 @@
 llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
 
   * Introduce The Ubuntu Resolute distro, remove obsolete plucky patch.
+  * d/rules: Add alpha do BINUTILS_ARCHS.
 
  -- Matthias Klose <doko@ubuntu.com>  Fri, 24 Oct 2025 12:36:32 +0200
 
