@@ -139,3 +139,4 @@ bolt-disable-proc-check.diff
 lower-flang-py-dep.diff
 revert-issue-139220.diff
 unbreak-arhmf.patch
+ubuntu-resolute.patch
