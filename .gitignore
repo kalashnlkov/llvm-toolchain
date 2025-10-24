@@ -1,5 +1,6 @@
 .ci
 .clang-format
+.clang-format-ignore
 .clang-tidy
 .git
 .git-blame-ignore-revs
@@ -23,6 +24,7 @@ cmake
 compiler-rt
 cross-project-tests
 flang
+flang-rt
 integration-test-suite
 libc
 libclc
