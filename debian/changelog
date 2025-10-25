@@ -29,6 +29,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Fix usage-wrapper usage on hurd-amd64.
   * Introduce The Ubuntu Resolute distro, remove obsolete plucky patch.
   * d/rules: Add alpha do BINUTILS_ARCHS.
+  * Always build the LLVMgold plugin, independent of the linker used for
+    the build.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
