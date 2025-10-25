@@ -844,7 +844,7 @@ Description: OpenCL C language implementation - development files
 
 Package: libunwind-@LLVM_VERSION@
 Section: libs
-Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
+Architecture: @LIBUNWIND_ARCHS@
 Depends: ${shlibs:Depends},
  ${misc:Depends}
 Provides: ${t64:Provides}, libunwind-x.y
@@ -860,7 +860,7 @@ Description: production-quality unwinder
 
 Package: libunwind-@LLVM_VERSION@-dev
 Section: libdevel
-Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
+Architecture: @LIBUNWIND_ARCHS@
 Depends:
  ${misc:Depends},
  libunwind-@LLVM_VERSION@ (= ${binary:Version})
