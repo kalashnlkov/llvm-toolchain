@@ -490,8 +490,9 @@ else
 endif
 
 # Enable libunwind (or not)
+LIBUNWIND_ARCHS := amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 LIBUNWIND_ENABLE=yes
-ifneq (,$(filter $(DEB_HOST_ARCH), s390x armel m68k mipsel mips64el hurd-i386 hurd-amd64 powerpc sparc sparc64 x32))
+ifeq (,$(filter $(DEB_HOST_ARCH), $(LIBUNWIND_ARCHS)))
   LIBUNWIND_ENABLE=no
 # do not use compiler-rt builtins for libcxx (libcxxabi) when libunwind is
 # disabled since the gnu implementation in libgcc_s will then be required
@@ -802,6 +803,7 @@ stamps/preconfigure:
 			-e "s|@LLD_ARCHS@|$(sort $(LLD_ARCHS))|g" \
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
 			-e "s|@POLLY_ARCHS@|$(sort $(foreach a,$(POLLY_NO_ARCHS),!$(a)))|g" \
+			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
