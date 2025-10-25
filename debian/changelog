@@ -2,6 +2,9 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
 
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
     cross compilers.
+  * Build using lld on some architecture, use the BFD linker elsewhere.
+  * Always build the LLVMgold plugin, independent of the linker used for
+    the build.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:48:58 +0200
 

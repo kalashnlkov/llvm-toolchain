@@ -10,7 +10,7 @@ Build-Depends: debhelper (>= 10.0), cmake, ninja-build,
     libffi-dev,
     lsb-release, patchutils, diffstat, xz-utils, python3-dev,
     libedit-dev, libncurses-dev, swig, python3-sphinx (>= 1.3.6),
-    binutils-dev, binutils-gold [amd64 arm64 armel armhf i386 powerpc ppc64 ppc64el sparc sparc64 s390x x32 hurd-amd64 hurd-i386],
+    binutils-dev, lld [@LLD_BUILD_ARCHS@],
     libxml2-dev,
     libjsoncpp-dev, pkg-config,
     libipt-dev [amd64 i386],
@@ -525,8 +525,7 @@ Description: Modular compiler and toolchain technologies, examples
 # ------------- lld -------------
 
 Package: lld-@LLVM_VERSION@
-Architecture: amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
-# ia64 hurd powerpc have been removed
+Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
 Description: LLVM-based linker
@@ -535,8 +534,7 @@ Description: LLVM-based linker
  Project.
 
 Package: liblld-@LLVM_VERSION@
-Architecture: amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
-# ia64 hurd powerpc have been removed
+Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
 Section: libs
@@ -549,8 +547,7 @@ Description: LLVM-based linker, library
 
 Package: liblld-@LLVM_VERSION@-dev
 Section: libdevel
-Architecture: amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
-# ia64 hurd powerpc have been removed
+Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, lld-@LLVM_VERSION@ (= ${binary:Version}),
  liblld-@LLVM_VERSION@ (= ${binary:Version}), libzstd-dev, zlib1g-dev
 Pre-Depends: ${misc:Pre-Depends}
