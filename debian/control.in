@@ -684,7 +684,7 @@ Section: libdevel
 Architecture: any
 Depends: libc++1-@LLVM_VERSION@ (= ${binary:Version}), ${misc:Depends},
  libc++abi-@LLVM_VERSION@-dev (= ${binary:Version}),
- libunwind-@LLVM_VERSION@-dev [amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64]
+ libunwind-@LLVM_VERSION@-dev [@LIBUNWIND_ARCHS@]
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
 Replaces: libc++-x.y-dev
@@ -820,7 +820,7 @@ Description: OpenCL C language implementation - development files
 
 Package: libunwind-@LLVM_VERSION@
 Section: libs
-Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
+Architecture: @LIBUNWIND_ARCHS@
 Depends: ${shlibs:Depends},
  ${misc:Depends}
 Provides: ${t64:Provides}, libunwind-x.y
@@ -836,7 +836,7 @@ Description: production-quality unwinder
 
 Package: libunwind-@LLVM_VERSION@-dev
 Section: libdevel
-Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
+Architecture: @LIBUNWIND_ARCHS@
 Depends:
  ${misc:Depends},
  libunwind-@LLVM_VERSION@ (= ${binary:Version})

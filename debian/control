@@ -684,7 +684,7 @@ Section: libdevel
 Architecture: any
 Depends: libc++1-19 (= ${binary:Version}), ${misc:Depends},
  libc++abi-19-dev (= ${binary:Version}),
- libunwind-19-dev [amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64]
+ libunwind-19-dev [amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64]
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
 Replaces: libc++-x.y-dev
@@ -820,7 +820,7 @@ Description: OpenCL C language implementation - development files
 
 Package: libunwind-19
 Section: libs
-Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
+Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 Depends: ${shlibs:Depends},
  ${misc:Depends}
 Provides: ${t64:Provides}, libunwind-x.y
@@ -836,7 +836,7 @@ Description: production-quality unwinder
 
 Package: libunwind-19-dev
 Section: libdevel
-Architecture: amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64
+Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 Depends:
  ${misc:Depends},
  libunwind-19 (= ${binary:Version})
