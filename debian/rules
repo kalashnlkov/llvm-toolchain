@@ -118,6 +118,13 @@ DH_VERSION := $(shell dpkg -s debhelper | grep '^Version' | awk '{print $$2}')
 
 include /usr/share/dpkg/architecture.mk
 
+# list of archs to build for in Debian. This also includes architectures which
+# have support in LLVM, but currently ftbfs, e.g. armel, m68k
+# Excluded are alpha, hppa, sh4 to avoid build attempts
+ANY_ARCHS := amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k \
+	mipsel mips64el powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
+#ANY_ARCHS := any
+
 MULTILIB_ARCHS := amd64 i386 mips64 mips64el mipsel powerpc ppc64 s390x sparc sparc64 x32
 ifeq ($(DERIVATIVE),Ubuntu)
   ifeq (,$(filter $(DISTRO), bionic focal jammy noble))
@@ -781,6 +788,7 @@ stamps/preconfigure:
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
 			-e "s|@POLLY_ARCHS@|$(sort $(foreach a,$(POLLY_NO_ARCHS),!$(a)))|g" \
 			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
+			-e "s|@ANY_ARCHS@|$(sort $(ANY_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
