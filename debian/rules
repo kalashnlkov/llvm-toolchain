@@ -404,6 +404,7 @@ endif
 LLD_ARCHS := amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
 # some lld archs are unusable for the bootstrap
 LLD_BUILD_ARCHS := $(filter-out m68k mipsel mips64el ppc64 sparc sparc64 x32, $(LLD_ARCHS))
+LLD_INSTALLED := $(shell dpkg-query -W -f='$${Status}\n' lld >/dev/null 2>&1 ; echo yes)
 
 # don't use gold anymore, but the BFD linker instead on these archs
 BINUTILS_ARCHS := alpha m68k mipsel mips64el powerpc ppc64 sparc sparc64 x32 hurd-i386 hurd-amd64
@@ -412,7 +413,7 @@ BINUTILS_ARCHS := alpha m68k mipsel mips64el powerpc ppc64 sparc sparc64 x32 hur
 BINUTILS_GOLD_ARCHS := amd64 arm64 armel armhf i386 powerpc ppc64 ppc64el s390x sparc64 x32 hurd-amd64 hurd-i386
 
 ifneq (,$(filter $(DEB_HOST_ARCH),$(LLD_BUILD_ARCHS)))
-    ifeq ($(shell dpkg-query -W -f='${Status}\n' lld >/dev/null 2>&1 ; echo $$?),0)
+    ifeq ($(LLD_INSTALLED),yes)
         # we have lld on the system
         STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=lld
         USE_LLD=yes
