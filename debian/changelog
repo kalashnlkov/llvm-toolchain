@@ -2,6 +2,10 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
 
   * Introduce The Ubuntu Resolute distro, remove obsolete plucky patch.
   * d/rules: Add alpha do BINUTILS_ARCHS.
+  * The gold plugin built, at least on powerpc, even without a build dependency
+    on binutils-gold.  If we can built that plugin everywhere, we should do
+    that, but it is only built on powerpc for now for unknown reasons.
+    Just explicity remove it before calling dh_install.
 
  -- Matthias Klose <doko@ubuntu.com>  Fri, 24 Oct 2025 12:36:32 +0200
 

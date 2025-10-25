@@ -1627,6 +1627,17 @@ else
 	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
 endif
+
+	: # FIXME: why is the gold plugin built, at least on powerpc, without
+	: # a build dependency on binutils-gold?
+	: # If we can built that plugin everywhere, we should do that, but
+	: # it is only built on powerpc for now for unknown reasons.
+	: # Remove it for now:
+	if [ -f debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/LLVMgold.so ]; then \
+	  echo "FIXME: Remove LLVMgold.so, built unexpectedly:"; \
+	  rm -vf debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/LLVMgold.so; \
+	fi
+
 	dh_install --fail-missing ${skip_packages}
 # Move the libc++ abi files from libc++ to libc++-abi for the wasm32 packages
 # These packages are arch: all, so only do so when the packages are built
