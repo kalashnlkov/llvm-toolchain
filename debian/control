@@ -44,7 +44,7 @@ Vcs-Browser: https://salsa.debian.org/pkg-llvm-team/llvm-toolchain/tree/21
 # ------------- clang -------------
 
 Package: clang-21
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
  ${dep:devlibs-objc},
  libllvm21 (= ${binary:Version}),
@@ -64,7 +64,7 @@ Description: C, C++ and Objective-C compiler
  provides most of the support of C++20.
 
 Package: clang-tools-21
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-21 (= ${binary:Version}),
  python3
 Description: clang-based tools for C/C++ developments
@@ -78,7 +78,7 @@ Description: clang-based tools for C/C++ developments
  This package contains some clang-based tools like scan-build, clang-cl, etc.
 
 Package: clang-format-21
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  libllvm21 (= ${binary:Version})
 Description: Tool to format C/C++/Obj-C code
@@ -94,7 +94,7 @@ Description: Tool to format C/C++/Obj-C code
  This package also provides vim and emacs plugins.
 
 Package: clang-tidy-21
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  libllvm21 (= ${binary:Version}),
  libclang-common-21-dev (= ${binary:Version}),
@@ -106,7 +106,7 @@ Description: clang-based C++ linter tool
  for writing new checks.
 
 Package: clangd-21
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends},
  libllvm21 (= ${binary:Version}),
  libclang-common-21-dev (= ${binary:Version}),
@@ -138,7 +138,7 @@ Description: C, C++ and Objective-C compiler - Documentation
 Package: libclang1-21
 Provides: ${t64:Provides}
 Section: libs
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Pre-Depends: ${misc:Pre-Depends}
 Description: C interface to the Clang library
@@ -158,7 +158,7 @@ Description: C interface to the Clang library
  Clang-based development tools.
 
 Package: libclang-21-dev
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
  ${dep:devlibs-objc}, libclang1-21 (= ${binary:Version}),
@@ -175,7 +175,7 @@ Description: Clang library - Development package
  libclang1-21.
 
 Package: libclang-common-21-dev
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Multi-Arch: same
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends},
@@ -193,7 +193,7 @@ Description: Clang library - Common development package
 # ------------- compiler-rt -------------
 
 Package: libclang-rt-21-dev
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Compiler-rt - development package
@@ -226,7 +226,7 @@ Description: Compiler-rt - wasm64 builtins
 # ------------- polly -------------
 
 Package: libpolly-21-dev
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: High-level loop and data-locality optimizer
@@ -238,7 +238,7 @@ Description: High-level loop and data-locality optimizer
 Package: libclang-cpp21
 Provides: ${t64:Provides}
 Section: libs
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm21 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
 Description: C++ interface to the Clang library
@@ -258,7 +258,7 @@ Description: C++ interface to the Clang library
  Clang-based development tools.
 
 Package: libclang-cpp21-dev
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
  libclang-cpp21 (= ${binary:Version})
@@ -306,7 +306,7 @@ Description: Library for coverage-guided fuzz testing
 
 Package: python3-clang-21
 Section: python
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3, libclang-21-dev
 Replaces: python-clang-x.y,
 Conflicts: python-clang-x.y
@@ -340,7 +340,7 @@ Description: Clang examples
 
 Package: libllvm21
 Provides: ${t64:Provides}
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Section: libs
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Pre-Depends: ${misc:Pre-Depends}
@@ -353,7 +353,7 @@ Description: Modular compiler and toolchain technologies, runtime library
  This package contains the LLVM runtime library.
 
 Package: llvm-21-linker-tools
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Modular compiler and toolchain technologies - Plugins
  LLVM is a collection of libraries and tools that make it easy to build
@@ -363,7 +363,7 @@ Description: Modular compiler and toolchain technologies - Plugins
  This package contains the LLVMgold and LLVMPolly linker plugins.
 
 Package: llvm-21
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Suggests: llvm-21-doc
 Depends: llvm-21-runtime (= ${binary:Version}),
  llvm-21-linker-tools (= ${binary:Version}),
@@ -393,7 +393,7 @@ Description: Modular compiler and toolchain technologies
  generate code for X96, SparcV10, PowerPC or many other architectures.
 
 Package: llvm-21-runtime
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: binfmt-support | systemd
 Description: Modular compiler and toolchain technologies, IR interpreter
@@ -413,7 +413,7 @@ Description: Modular compiler and toolchain technologies, IR interpreter
  format.
 
 Package: llvm-21-dev
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, libffi-dev, ${misc:Depends},
  llvm-21 (= ${binary:Version}), libllvm21 (= ${binary:Version}), libncurses-dev,
  llvm-21-tools (= ${binary:Version}), libclang-cpp21 (= ${binary:Version}),
@@ -435,7 +435,7 @@ Description: Modular compiler and toolchain technologies, libraries and headers
  using llvm.
 
 Package: llvm-21-tools
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  python3-pygments, python3-yaml,
 # Because of yaml-bench
@@ -684,7 +684,7 @@ Description: Offload Library
 
 Package: libc++1-21
 Section: libs
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Suggests: clang
@@ -706,7 +706,7 @@ Description: LLVM C++ Standard library
 
 Package: libc++-21-dev
 Section: libdevel
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: libc++1-21 (= ${binary:Version}), ${misc:Depends},
  libc++abi-21-dev (= ${binary:Version})
 Provides: libc++-x.y-dev
@@ -752,7 +752,7 @@ Description: LLVM C++ Standard library (WASI)
 
 Package: libc++abi1-21
 Section: libs
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, libc++abi-x.y
@@ -769,7 +769,7 @@ Description: LLVM low level support for a standard C++ library
 
 Package: libc++abi-21-dev
 Section: libdevel
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: libc++abi1-21 (= ${binary:Version}), ${misc:Depends}
 Breaks: libc++abi-dev (<= 44)
 Provides: libc++abi-x.y-dev
@@ -878,7 +878,7 @@ Description: production-quality unwinder
 # ------------- mlir -------------
 
 Package: mlir-21-tools
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Multi-Level Intermediate Representation tools
  Novel approach to building reusable and extensible compiler infrastructure.
@@ -890,7 +890,7 @@ Description: Multi-Level Intermediate Representation tools
 
 Package: libmlir-21
 Section: libs
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends: ${shlibs:Depends},
  ${misc:Depends}
 Provides: ${t64:Provides}, libmlir-x.y
@@ -905,7 +905,7 @@ Description: Multi-Level Intermediate Representation library
 
 Package: libmlir-21-dev
 Section: libdevel
-Architecture: any
+Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 mips64el mipsel powerpc ppc64 ppc64el s390x sparc sparc64 x32
 Depends:
  ${misc:Depends},
  libmlir-21 (= ${binary:Version})

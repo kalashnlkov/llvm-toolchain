@@ -9,6 +9,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * d/rules: Fix $ expansion in dpkg-query call.
   * d/rules: Factor out LIBUNWIND_ARCHS macro.
   * libomptarget is not built on ppc64.
+  * Limit architecture of binary packages to the ones supported by LLVM.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
