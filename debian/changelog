@@ -4,6 +4,8 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * d/rules: Add alpha do BINUTILS_ARCHS.
   * Always build the LLVMgold plugin, independent of the linker used for
     the build.
+  * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
+    cross compilers.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
