@@ -36,6 +36,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * d/rules: Fix $ expansion in dpkg-query call.
   * d/rules: Factor out LIBUNWIND_ARCHS macro.
   * libomptarget is not built on ppc64.
+  * Limit architecture of binary packages to the ones supported by LLVM.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
