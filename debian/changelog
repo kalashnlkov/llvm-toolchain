@@ -38,6 +38,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * libomptarget is not built on ppc64.
   * Limit architecture of binary packages to the ones supported by LLVM.
   * d/libomp-X.Y-dev.install.in, d/libomp5-X.Y.install.in: Use OFFLOAD_ARCHS.
+  * d/control*: Remove ${t64:Provides}.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
