@@ -143,3 +143,5 @@ bolt-disable-proc-check.diff
 python3.13-quote.diff
 gcc-15.diff
 powerpc-fix-SIGILL.diff
+ubuntu-questing.patch
+ubuntu-resolute.patch

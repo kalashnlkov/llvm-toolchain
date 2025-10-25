@@ -6,6 +6,7 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * Always build the LLVMgold plugin, independent of the linker used for
     the build.
   * Update libomp symbols file.
+  * Introduce The Ubuntu Questing and Resolute distroa.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:48:58 +0200
 
