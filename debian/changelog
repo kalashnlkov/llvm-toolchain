@@ -10,6 +10,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * d/rules: Factor out LIBUNWIND_ARCHS macro.
   * libomptarget is not built on ppc64.
   * Limit architecture of binary packages to the ones supported by LLVM.
+  * d/libomp-X.Y-dev.install.in, d/libomp5-X.Y.install.in: Use OFFLOAD_ARCHS.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
