@@ -6,6 +6,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
     the build.
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
     cross compilers.
+  * d/rules: Fix $ expansion in dpkg-query call.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
