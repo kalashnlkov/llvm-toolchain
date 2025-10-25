@@ -136,7 +136,6 @@ Description: C, C++ and Objective-C compiler - Documentation
  This package contains the documentation.
 
 Package: libclang1-@LLVM_VERSION@
-Provides: ${t64:Provides}
 Section: libs
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -236,7 +235,6 @@ Description: High-level loop and data-locality optimizer
 # ------------- clang libraries -------------
 
 Package: libclang-cpp@LLVM_VERSION@
-Provides: ${t64:Provides}
 Section: libs
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
@@ -339,7 +337,6 @@ Description: Clang examples
 # ------------- LLVM -------------
 
 Package: libllvm@LLVM_VERSION@
-Provides: ${t64:Provides}
 Architecture: @ANY_ARCHS@
 Section: libs
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -568,7 +565,6 @@ Description: Next generation, high-performance debugger
  Project, such as the Clang expression parser and LLVM disassembler.
 
 Package: liblldb-@LLVM_VERSION@
-Provides: ${t64:Provides}
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -629,7 +625,7 @@ Description: LLVM OpenMP runtime - dev package
 Package: libomp5-@LLVM_VERSION@
 Architecture: @OMP_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Provides: ${t64:Provides}, libomp-x.y
+Provides: libomp-x.y
 Conflicts: libomp-x.y
 Replaces: libomp-x.y
 Description: LLVM OpenMP runtime
@@ -672,7 +668,7 @@ Description: Offload Library - Development Package
 Package: liboffload-@LLVM_VERSION@
 Architecture: @OFFLOAD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Provides: ${t64:Provides}, liboffload-x.y
+Provides: liboffload-x.y
 Conflicts: liboffload-x.y
 Replaces: liboffload-x.y
 Description: Offload Library
@@ -688,7 +684,7 @@ Architecture: @ANY_ARCHS@
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Suggests: clang
-Provides: ${t64:Provides}, libc++-x.y
+Provides: libc++-x.y
 Conflicts: libc++-x.y
 Replaces: libc++-x.y
 Description: LLVM C++ Standard library
@@ -755,7 +751,7 @@ Section: libs
 Architecture: @ANY_ARCHS@
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Provides: ${t64:Provides}, libc++abi-x.y
+Provides: libc++abi-x.y
 Conflicts: libc++abi-x.y
 Replaces: libc++abi-x.y
 Description: LLVM low level support for a standard C++ library
@@ -847,7 +843,7 @@ Section: libs
 Architecture: @LIBUNWIND_ARCHS@
 Depends: ${shlibs:Depends},
  ${misc:Depends}
-Provides: ${t64:Provides}, libunwind-x.y
+Provides: libunwind-x.y
 Conflicts: libunwind-x.y
 Replaces: libunwind-x.y
 Description: production-quality unwinder
@@ -893,7 +889,7 @@ Section: libs
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends},
  ${misc:Depends}
-Provides: ${t64:Provides}, libmlir-x.y
+Provides: libmlir-x.y
 Conflicts: libmlir-x.y
 Replaces: libmlir-x.y
 Description: Multi-Level Intermediate Representation library

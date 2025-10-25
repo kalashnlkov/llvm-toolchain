@@ -12,6 +12,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * Limit architecture of binary packages to the ones supported by LLVM.
   * d/libomp-X.Y-dev.install.in, d/libomp5-X.Y.install.in: Use OFFLOAD_ARCHS.
   * d/rules: Make grep a bit more quiet.
+  * d/control*: Remove ${t64:Provides}.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
