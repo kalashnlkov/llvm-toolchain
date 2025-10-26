@@ -19,6 +19,7 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
     Closes: #1093961.
   * Add command completion for the versioned clang binary. Closes: #1109370.
+  * Bump the debhelper dependency to 11, d/compat was already at 11.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
