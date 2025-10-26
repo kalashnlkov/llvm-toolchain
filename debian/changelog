@@ -32,7 +32,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * Always build the LLVMgold plugin, independent of the linker used for
     the build.
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
-    cross compilers. Except on powerpc and ppc64, where it thinks it has this 
+    cross compilers. Except on powerpc and ppc64, where it thinks it has this
     feature also on the host.
   * d/rules: Fix $ expansion in dpkg-query call.
   * d/rules: Factor out LIBUNWIND_ARCHS macro.
@@ -41,6 +41,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * d/libomp-X.Y-dev.install.in, d/libomp5-X.Y.install.in: Use OFFLOAD_ARCHS.
   * d/control*: Remove ${t64:Provides}.
   * Add patch to useRVA23U64 baseline on riscv64. Not applied by default.
+  * python3-lldb-X.Y: Remove some dangling symlinks and use dh-python
+    to create proper dependencies for the package. Addresses: #1106112.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 

@@ -22,7 +22,7 @@ Build-Depends: debhelper (>= 10.0), cmake, ninja-build,
     ocaml-base [@OCAML_ARCHS@] | ocaml-nox [@OCAML_ARCHS@],
     ocaml-findlib [@OCAML_ARCHS@],
     libctypes-ocaml-dev [@OCAML_ARCHS@],
-    dh-exec, dh-ocaml [@OCAML_ARCHS@],
+    dh-exec, dh-python, dh-ocaml [@OCAML_ARCHS@],
     libpfm4-dev [linux-any], python3-setuptools, @Z3_DEV_DEP@
 # "| hello" is for older buster/bionic distros without spirv support
 # We need to keep the constraints coherent between the two alternatives, otherwise
