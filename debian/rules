@@ -1564,6 +1564,10 @@ endif
 # Remove some mlir example
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libMyExtensionCh*.a
 
+# Add autocompletion for the versioned clang binary, Debian #1109370
+	echo 'complete -F _clang clang-$(LLVM_VERSION)' \
+		>> $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/clang/bash-autocomplete.sh
+
 # Delete the target build directory to save some space on the build systems
 # All the files have been installed in $(CURDIR)/debian/tmp/ already
 	rm -rf $(TARGET_BUILD)

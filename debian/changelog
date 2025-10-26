@@ -7,6 +7,7 @@ llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
   * d/p/protobuf_3.21.patch: Remove obsolete patch. Addresses: #1093963.
   * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
     Addresses: #1093961.
+  * Add command completion for the versioned clang binary. Addresses: #1109370.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 26 Oct 2025 17:12:41 +0100
 
