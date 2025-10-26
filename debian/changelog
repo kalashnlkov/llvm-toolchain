@@ -1,7 +1,7 @@
 llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
 
-  * Introduce the Ubuntu Resolute distro, remove obsolete plucky patch.
-  * d/rules: Add alpha do BINUTILS_ARCHS.
+  * Introduce the Ubuntu Resolute distro, remove obsolete Plucky patch.
+  * d/rules: Add alpha to BINUTILS_ARCHS.
   * Always build the LLVMgold plugin, independent of the linker used for
     the build.
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
