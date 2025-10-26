@@ -14,6 +14,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * d/libomp-X.Y-dev.install.in, d/libomp5-X.Y.install.in: Use OFFLOAD_ARCHS.
   * d/rules: Make grep a bit more quiet.
   * d/control*: Remove ${t64:Provides}.
+  * Add patch to useRVA23U64 baseline on riscv64. Not applied by default.
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
