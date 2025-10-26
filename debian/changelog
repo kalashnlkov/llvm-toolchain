@@ -1,7 +1,8 @@
-llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
+llvm-toolchain-19 (1:19.1.7-8) unstable; urgency=medium
 
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
-    cross compilers.
+    cross compilers. Except on ppc64, where it thinks it has this feature
+    also on the host.
   * Build using lld on some architecture, use the BFD linker elsewhere.
   * Always build the LLVMgold plugin, independent of the linker used for
     the build.
@@ -11,7 +12,7 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * Limit architecture of binary packages to the ones supported by LLVM.
   * d/rules: Make grep a bit more quiet.
 
- -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:48:58 +0200
+ -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 21:32:09 +0200
 
 llvm-toolchain-19 (1:19.1.7-7) unstable; urgency=medium
 
