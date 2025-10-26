@@ -15,6 +15,7 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * d/rules: Make grep a bit more quiet.
   * python3-lldb-X.Y: Remove some dangling symlinks and use dh-python
     to create proper dependencies for the package. Closes: #1106112.
+  * d/p/protobuf_3.21.patch: Remove obsolete patch. Closes: #1093963.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
