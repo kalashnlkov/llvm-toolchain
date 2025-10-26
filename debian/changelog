@@ -8,6 +8,17 @@ llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
   * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
     Addresses: #1093961.
   * Add command completion for the versioned clang binary. Addresses: #1109370.
+  * Rename libunwind1 to llvm-libunwind1, the namespace is already taken
+    by the libunwind source package.
+  * For the new llvm-libunwind1, libc++abi1 and libc++1 packages:
+    - Add symbols files.
+    - Add proper breaks/replaces for the previous packages built from
+      this source.
+    - Relax the dependency from the corresponding -dev packages
+      from = to >=, needed when these new packages will be built from
+      newer LLVM versions.
+    - These should be Multi-Arch: same, but it is not yet possible,
+      because these also exist in /usr/lib/llvm-21/lib ...
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 26 Oct 2025 17:12:41 +0100
 

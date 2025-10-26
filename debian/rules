@@ -1598,6 +1598,11 @@ else
 		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
 	dh_makeshlibs -plibomp$(SONAME_OPENMP)-$(LLVM_VERSION) \
 		'-Vlibomp$(SONAME_OPENMP)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+
+	: # ignore errors for these new packages for now
+	-dh_makeshlibs -pllvm-libunwind1
+	-dh_makeshlibs -plibc++abi1
+	-dh_makeshlibs -plibc++1
 endif
 	dh_makeshlibs --remaining-packages -V
 

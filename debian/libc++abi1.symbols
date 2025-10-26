@@ -1,0 +1,2 @@
+libc++abi.so.1 #PACKAGE# #MINVER#
+# empty for now
