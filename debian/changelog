@@ -4,6 +4,7 @@ llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
   * Add patch to useRVA23U64 baseline on riscv64. Not applied by default.
   * python3-lldb-X.Y: Remove some dangling symlinks and use dh-python
     to create proper dependencies for the package. Addresses: #1106112.
+  * d/p/protobuf_3.21.patch: Remove obsolete patch. Addresses: #1093963.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sun, 26 Oct 2025 17:12:41 +0100
 
