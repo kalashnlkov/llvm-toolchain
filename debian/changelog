@@ -2,8 +2,8 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
 
   [ Matthias Klose ]
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
-    cross compilers. Except on ppc64, where it thinks it has this feature
-    also on the host.
+    cross compilers. Except on powerpc and ppc64, where it thinks it has this
+    feature also on the host.
   * Drop the build dependency on binutils-gold.
   * Build using lld on some architecture, use the BFD linker elsewhere.
   * Always build the LLVMgold plugin, independent of the linker used for
