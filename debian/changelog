@@ -1,5 +1,6 @@
-llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.4-4) unstable; urgency=medium
 
+<<<<<<<
   * Introduce the Ubuntu Resolute distro, remove obsolete plucky patch.
   * d/rules: Add alpha do BINUTILS_ARCHS.
   * Always build the LLVMgold plugin, independent of the linker used for
@@ -15,6 +16,28 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * d/rules: Make grep a bit more quiet.
   * d/control*: Remove ${t64:Provides}.
   * Add patch to useRVA23U64 baseline on riscv64. Not applied by default.
+=======
+  * Introduce the Ubuntu Resolute distro, remove obsolete plucky patch.
+  * d/rules: Add alpha do BINUTILS_ARCHS.
+  * Always build the LLVMgold plugin, independent of the linker used for
+    the build.
+  * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
+    cross compilers. Except on ppc64, where it thinks it has this feature
+    also on the host.
+  * d/rules: Fix $ expansion in dpkg-query call.
+  * d/rules: Factor out LIBUNWIND_ARCHS macro.
+  * libomptarget is not built on ppc64.
+  * Limit architecture of binary packages to the ones supported by LLVM.
+  * d/libomp-X.Y-dev.install.in, d/libomp5-X.Y.install.in: Use OFFLOAD_ARCHS.
+  * d/rules: Make grep a bit more quiet.
+  * d/control*: Remove ${t64:Provides}.
+
+  [ Andres Salomon ]
+  * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
+    package names (eg, libc++1-21 -> libc++1). Upstream guarantees a stable
+    ABI.
+  * Add SONAME to libunwind (-> libunwind1) (closes: #1116211)
+>>>>>>>
 
  -- Matthias Klose <doko@debian.org>  Sat, 25 Oct 2025 12:14:32 +0200
 
@@ -71,12 +94,6 @@ llvm-toolchain-21 (1:21.1.2-4) unstable; urgency=medium
 
   [ Matthias Klose ]
   * d/libclang-rt-X.Y-dev.install.in: liborc_rt* is not available on powerpc.
-
-  [ Andres Salomon ]
-  * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
-    package names (eg, libc++1-21 -> libc++1). Upstream guarantees a stable
-    ABI.
-  * Add SONAME to libunwind (-> libunwind1) (closes: #1116211)
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 07 Oct 2025 11:55:16 +0200
 
