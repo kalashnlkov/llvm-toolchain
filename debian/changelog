@@ -33,6 +33,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
     - These should be Multi-Arch: same, but it is not yet possible,
       because these also exist in /usr/lib/llvm-21/lib ...
   * Bump the debhelper dependency to 11, d/compat was already at 11.
+  * clang-tools: Install hwasan_symbolize on x32.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
