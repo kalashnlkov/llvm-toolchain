@@ -71,6 +71,12 @@ llvm-toolchain-21 (1:21.1.2-4) unstable; urgency=medium
   [ Matthias Klose ]
   * d/libclang-rt-X.Y-dev.install.in: liborc_rt* is not available on powerpc.
 
+  [ Andres Salomon ]
+  * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
+    package names (eg, libc++1-21 -> libc++1). Upstream guarantees a stable
+    ABI.
+  * Add SONAME to libunwind (-> libunwind1) (closes: #1116211)
+
  -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 07 Oct 2025 11:55:16 +0200
 
 llvm-toolchain-21 (1:21.1.2-3) unstable; urgency=medium
