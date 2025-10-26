@@ -145,3 +145,6 @@ gcc-15.diff
 powerpc-fix-SIGILL.diff
 ubuntu-questing.patch
 ubuntu-resolute.patch
+sanitizer-137440.patch
+sanitizer-137403.patch
+sanitizer-149140.patch
