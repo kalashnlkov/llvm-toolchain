@@ -13,6 +13,8 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * d/rules: Factor out LIBUNWIND_ARCHS macro.
   * Limit architecture of binary packages to the ones supported by LLVM.
   * d/rules: Make grep a bit more quiet.
+  * python3-lldb-X.Y: Remove some dangling symlinks and use dh-python
+    to create proper dependencies for the package. Closes: #1106112.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build

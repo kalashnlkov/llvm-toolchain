@@ -1,5 +1,8 @@
 #!/usr/bin/make -f
 
+COMMA = ,
+SPACE = $(EMPTY) $(EMPTY)
+
 # polly & lldb aren't enabled for every platform
 PROJECTS = clang;clang-tools-extra;lld;cross-project-tests;mlir
 # openmp & libunwind aren't enabled for every platform
@@ -11,6 +14,9 @@ DEB_INST		:= $(CURDIR)/debian/tmp/
 GXX_VERSIONED_PACKAGE    := $(shell dpkg-query -W -f '$${Depends}' g++ | grep -o 'g++-[0-9][0-9.]*' | tail -n1 )
 GXX_VERSIONED_EXECUTABLE := $(shell dpkg -L $(GXX_VERSIONED_PACKAGE) | grep '/usr/bin/g++-[0-9][0-9.]*' | xargs ls -d | tail -n1 )
 GCC_VERSION              := $(subst /usr/bin/g++-,,$(GXX_VERSIONED_EXECUTABLE))
+
+PYTHON3 := $(shell py3versions -d)
+PY_EXT_SUFFIX := $(shell python3-config --extension-suffix)
 
 PKG_VERSION := $(shell dpkg-parsechangelog | awk '/^Version:/ {print $$2}')
 LLVM_EPOCH := 1:
@@ -653,14 +659,14 @@ ifeq ($(LD_GOLD_SUPPORTS_NO_SYMBOLIC),yes)
 endif
 endif
 
-DH_OPTIONS=
+DH_OPTIONS = python3
 OCAML_ENABLE= no
 OCAML_ARCHS := amd64 arm64 ppc64el riscv64 s390x
 ifneq (,$(filter $(DEB_HOST_ARCH),$(OCAML_ARCHS)))
 # Enable OCAML for this arch.
 	OCAML_ENABLE=yes
 	OCAML_STDLIB_DIR    ?= $(shell ocamlc -where)
-	DH_OPTIONS=--with ocaml
+	DH_OPTIONS += ocaml
 endif
 
 LIBFUZZER_ENABLE=yes
@@ -721,7 +727,7 @@ endif
 ENABLED_STAGE2_CMAKE_BUILD_TARGETS = check-all;check-llvm;check-clang;check-clang-tools;check-lld;check-libcxx;check-libcxxabi;check-mlir;check-libc;check-sanitizer;llvm-config;test-suite
 
 %:
-	dh $@ $(DH_OPTIONS)
+	dh $@ --with $(if $(strip $(DH_OPTIONS)),$(subst $(SPACE),$(COMMA),$(strip $(DH_OPTIONS))))
 
 # For some reasons, some spaces are added, removing them
 PROJECTS_LIST := $(shell echo "$(PROJECTS)"|sed -e "s| ||g")
@@ -799,6 +805,8 @@ stamps/preconfigure:
 			-e "s|@LLVM_VERSION_MINOR@|$(LLVM_VERSION_MINOR)|g" \
 			-e "s|@LLVM_VERSION_NEXT@|$(LLVM_VERSION_NEXT)|g" \
 			-e "s|@LLVM_VERSION@|$(LLVM_VERSION)|g" \
+			-e "s|@PYTHON3@|$(PYTHON3)|g" \
+			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
 		if grep -q -m 1 '^#! */.*bin/' $$f; then \
@@ -1472,8 +1480,10 @@ endif
 	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake \
 	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/clang/ClangTargets-*.cmake
 
-# Managed in python*-lldb-X.Y.links.in
-	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/python*/*-packages/lldb/_lldb.so
+	: # Fix the python lldb installation
+	: # The link to the binary extension is managed in python3-lldb-X.Y.links.in
+	: # this binary is installed in lldb-X.Y, not depending on python3-lldb-X.Y
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/lldb-argdumper
 
 # Manage the polly files. Sometimes, we build them. Sometimes not.
 	if test "$(POLLY_ENABLE)" = yes; then \
@@ -1532,6 +1542,12 @@ endif
 # All the files have been installed in $(CURDIR)/debian/tmp/ already
 	rm -rf $(TARGET_BUILD)
 
+
+override_dh_python3:
+	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
+		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
+	-find debian/python3-lldb-$(LLVM_VERSION)/DEBIAN
+	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change
