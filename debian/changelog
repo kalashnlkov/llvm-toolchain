@@ -44,6 +44,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * python3-lldb-X.Y: Remove some dangling symlinks and use dh-python
     to create proper dependencies for the package. Addresses: #1106112.
   * d/p/protobuf_3.21.patch: Remove obsolete patch. Addresses: #1093963.
+  * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
+    Addresses: #1093961.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
