@@ -60,6 +60,8 @@ debian/*.links
 debian/*.lintian-overrides
 debian/*.oinfo.debhelper
 debian/*.olist.debhelper
+debian/*.postinst.debhelper
+debian/*.prerm.debhelper
 debian/*.manpages
 debian/*.substvars
 debian/.debhelper
