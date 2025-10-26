@@ -7,7 +7,7 @@ llvm-toolchain-19 (1:19.1.7-8) unstable; urgency=medium
   * Always build the LLVMgold plugin, independent of the linker used for
     the build.
   * Update libomp symbols file.
-  * Introduce The Ubuntu Questing and Resolute distros.
+  * Introduce the Ubuntu Questing and Resolute distros.
   * d/rules: Factor out LIBUNWIND_ARCHS macro.
   * Limit architecture of binary packages to the ones supported by LLVM.
   * d/rules: Make grep a bit more quiet.
