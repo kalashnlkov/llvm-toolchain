@@ -1604,12 +1604,14 @@ override_dh_python3:
 		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
 		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
+	-ls debian/python3-lldb-$(LLVM_VERSION).p*.debhelper
 	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
 	-find debian/python3-lldb-$(LLVM_VERSION)
 	: # remove, symlink created later by dh_link
 	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 
 	dh_python3 -v -p python3-clang-$(LLVM_VERSION)
+	-ls debian/python3-clang-$(LLVM_VERSION).p*.debhelper
 	-cat debian/python3-clang-$(LLVM_VERSION).substvars
 	-find debian/python3-clang-$(LLVM_VERSION)
 
