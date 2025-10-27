@@ -1,4 +1,4 @@
-llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
+llvm-toolchain-19 (1:19.1.7-8) unstable; urgency=medium
 
   [ Matthias Klose ]
   * Define -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON on all architectures for correct
@@ -29,7 +29,7 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
     in glibc-2.42 (termio/termios issues).
 
- -- Matthias Klose <doko@debian.org>  Sun, 26 Oct 2025 13:45:19 +0100
+ -- Matthias Klose <doko@debian.org>  Mon, 27 Oct 2025 17:29:37 +0100
 
 llvm-toolchain-19 (1:19.1.7-7) unstable; urgency=medium
 

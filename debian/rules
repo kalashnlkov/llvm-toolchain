@@ -1564,17 +1564,19 @@ endif
 override_dh_python3:
 	-find debian \( -name '_lldb*.so' -o -name 'liblldb*.so*' \) -ls
 	: # need the extension be present before calling dh_python3
-        rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/liblldb-$(LLVM_VERSION).so.1 \
 		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
 		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
+	-ls debian/python3-lldb-$(LLVM_VERSION).p*.debhelper
 	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
 	-find debian/python3-lldb-$(LLVM_VERSION)
 	: # remove, symlink created later by dh_link
 	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 
 	dh_python3 -v -p python3-clang-$(LLVM_VERSION)
+	-ls debian/python3-clang-$(LLVM_VERSION).p*.debhelper
 	-cat debian/python3-clang-$(LLVM_VERSION).substvars
 	-find debian/python3-clang-$(LLVM_VERSION)
 
