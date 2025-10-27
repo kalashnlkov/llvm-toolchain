@@ -1424,7 +1424,9 @@ endif
 	# Remove an osx file
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libbolt_rt_instr_osx.a
 
+	: # FIXME: prepare_builtins: error while loading shared libraries: libLLVM.so.21.1
 	if test -d libclc/build; then \
+		LD_LIBRARY_PATH=$${LD_LIBRARY_PATH:+$$LD_LIBRARY_PATH:}$(CURDIR)/build-llvm/tools/clang/stage2-bins/lib \
 		DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C libclc/build install; \
 	fi
 
@@ -1573,10 +1575,17 @@ endif
 
 
 override_dh_python3:
+	-find debian \( -name '_lldb*.so' -o -name 'liblldb*.so*' \) -ls
+	: # need the extension be present before calling dh_python3
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/liblldb-$(LLVM_VERSION).so.1 \
+		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
 		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
 	-find debian/python3-lldb-$(LLVM_VERSION)/DEBIAN
 	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
+	: # remove, symlink created later by dh_link
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change
