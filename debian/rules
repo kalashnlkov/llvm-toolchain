@@ -447,7 +447,7 @@ ifneq (,$(filter codecoverage,$(DEB_BUILD_OPTIONS)))
 endif
 
 # Enable polly (or not)
-POLLY_NO_ARCHS = powerpc
+POLLY_NO_ARCHS = hppa # macro must not be empty
 POLLY_ENABLE=yes
 ifneq (,$(filter $(DEB_HOST_ARCH), $(POLLY_NO_ARCHS)))
   POLLY_ENABLE=no
