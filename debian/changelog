@@ -22,6 +22,8 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
   * Bump the debhelper dependency to 11, d/compat was already at 11.
   * Build polly again on powerpc.
   * Make the installation of hwasan_symbolize dependent on the architecture.
+  * Fix stripping RPATH/RUNPATH.
+  * Also call dh_python3 for python3-clang-X.Y.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build

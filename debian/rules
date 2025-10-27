@@ -1332,11 +1332,23 @@ override_dh_auto_install:
 	cp $(TARGET_BUILD_STAGE2)/bin/clang-query $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin
 
 	# Only run on executable, not script
-	chrpath -d `find $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/ -type f -executable -exec file -i '{}' \; | grep 'x-executable; charset=binary'|cut -d: -f1`
+	for i in \
+	  `chrpath -k $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/* 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
+	do \
+	  [ -h $$i ] && continue; \
+	  chrpath -d $$i; \
+	  echo "removed RPATH/RUNPATH: $$i"; \
+	done
 ifeq (,$(filter $(DEB_HOST_ARCH), powerpc))
 ifneq (,$(filter $(DEB_HOST_ARCH_OS),linux))
 	# To fix custom-library-search-path
-	chrpath -d $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so || true
+	for i in \
+	  `chrpath -k $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
+	do \
+	  [ -h $$i ] && continue; \
+	  chrpath -d $$i; \
+	  echo "removed RPATH/RUNPATH: $$i"; \
+	done
 endif
 endif
 
@@ -1400,7 +1412,9 @@ endif
 	# Remove an osx file
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libbolt_rt_instr_osx.a
 
+	: # FIXME: prepare_builtins: error while loading shared libraries: libLLVM.so.19.1
 	if test -d libclc/build; then \
+		LD_LIBRARY_PATH=$${LD_LIBRARY_PATH:+$$LD_LIBRARY_PATH:}$(CURDIR)/build-llvm/tools/clang/stage2-bins/lib \
 		DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C libclc/build install; \
 	fi
 
@@ -1548,10 +1562,21 @@ endif
 
 
 override_dh_python3:
+	-find debian \( -name '_lldb*.so' -o -name 'liblldb*.so*' \) -ls
+	: # need the extension be present before calling dh_python3
+        rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/liblldb-$(LLVM_VERSION).so.1 \
+		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
 	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
 		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
-	-find debian/python3-lldb-$(LLVM_VERSION)/DEBIAN
 	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
+	-find debian/python3-lldb-$(LLVM_VERSION)
+	: # remove, symlink created later by dh_link
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+
+	dh_python3 -v -p python3-clang-$(LLVM_VERSION)
+	-cat debian/python3-clang-$(LLVM_VERSION).substvars
+	-find debian/python3-clang-$(LLVM_VERSION)
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change
