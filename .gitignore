@@ -122,7 +122,7 @@ debian/liboffload-21
 debian/liboffload-21-dev
 debian/libomp-21-dev
 debian/libomp-21-doc
-debian/libomp5-21
+debian/libomp5
 debian/libpolly-21-dev
 debian/libunwind-21-dev
 debian/llvm-libunwind1
