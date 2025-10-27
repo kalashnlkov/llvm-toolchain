@@ -1,4 +1,4 @@
-llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.4-4) unstable; urgency=medium
 
   * Introduce the Ubuntu Resolute distro, remove obsolete Plucky patch.
   * d/rules: Add alpha to BINUTILS_ARCHS.
@@ -39,6 +39,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * Also call dh_python3 for python3-clang-X.Y.
   * d/rules: New macro SMALL_DISK to remove intermediate files during the build.
     Turned on by default for buildd constraints.
+  * d/rules: Fix stripping RPATH/RUNPATH.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
@@ -46,7 +47,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
     ABI.
   * Add SONAME to libunwind (-> libunwind1) (closes: #1116211)
 
- -- Matthias Klose <doko@debian.org>  Sun, 26 Oct 2025 20:14:46 +0100
+ -- Matthias Klose <doko@debian.org>  Mon, 27 Oct 2025 19:55:43 +0100
 
 llvm-toolchain-21 (1:21.1.4-3) unstable; urgency=medium
 
