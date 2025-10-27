@@ -1,3 +1,4 @@
+# SymbolsHelper-Confirmed: 1:21 amd64
 libunwind.so.1 #PACKAGE# #MINVER#
  _Unwind_Backtrace@Base 1:21
  _Unwind_DeleteException@Base 1:21

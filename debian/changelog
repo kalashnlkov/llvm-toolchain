@@ -62,6 +62,7 @@ llvm-toolchain-21 (1:21.1.4-3) unstable; urgency=medium
   * d/libclang1-X.Y.symbols.in: Add LLVM_21 symbol version, remove specific
     symbols covered by the added symbol version.
   * Fix usage-wrapper usage on hurd-amd64.
+  * Update symbols files for libc++1, libc++abi1 and llvm-libunwind1.
 
  -- Matthias Klose <doko@debian.org>  Thu, 23 Oct 2025 10:50:08 +0200
 
