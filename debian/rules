@@ -85,6 +85,10 @@ else
   BD_ALT_HELLO_SUBST = 's/@BEGIN_OPTIONAL_HELLO@.*@END_OPTIONAL_HELLO@//'
 endif
 
+# some object files are removed for space constraints during the build
+# uncomment to keep everything during a build
+SMALL_DISK = yes
+
 # this contains all packages to be built. Note that for at least the clean target,
 # this always includes the binary-indep packages.
 packages := $(shell dh_listpackages)
@@ -1338,8 +1342,10 @@ endif
 endif
 
 override_dh_auto_install:
+ifeq ($(SMALL_DISK),yes)
 	# Clean up temporary files to make sure the install works
 	rm -rf $(find $(TARGET_BUILD) -wholename '*CMakeFiles*' -not -name CMakeLists.txt -a -name "*.dir" -type d)
+endif
 
 	# install/fast enables a make install without recompiling temporary files
 	LD_LIBRARY_PATH=$(STAGE_2_LIB_DIR):$$LD_LIBRARY_PATH DESTDIR=$(DEB_INST)/ ninja -C $(TARGET_BUILD) $(VERBOSE) stage2-install
@@ -1571,7 +1577,9 @@ endif
 
 # Delete the target build directory to save some space on the build systems
 # All the files have been installed in $(CURDIR)/debian/tmp/ already
+ifeq ($(SMALL_DISK),yes)
 	rm -rf $(TARGET_BUILD)
+endif
 
 
 override_dh_python3:
@@ -1630,8 +1638,10 @@ override_dh_installman:
 
 
 override_dh_strip:
+ifeq ($(SMALL_DISK),yes)
 	: # running out of diskspace on the buildds
 	find $(TARGET_BUILD) \( -name '*.o' -o -name '*.a' \) -type f | xargs -r rm -f
+endif
 ifeq (0, $(strip $(shell dpkg --compare-versions $(DH_VERSION) ge 9.20160114; echo $$?)))
 	: # If we don't have the right version of debhelper, don't run the option
 	dh_strip -p libclang$(SONAME_EXT)-$(LLVM_VERSION) --dbgsym-migration='libclang$(SONAME_EXT)-$(LLVM_VERSION)-dbg'
