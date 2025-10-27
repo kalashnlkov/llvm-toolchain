@@ -20,6 +20,8 @@ llvm-toolchain-19 (1:19.1.7-8) UNRELEASED; urgency=medium
     Closes: #1093961.
   * Add command completion for the versioned clang binary. Closes: #1109370.
   * Bump the debhelper dependency to 11, d/compat was already at 11.
+  * Build polly again on powerpc.
+  * Make the installation of hwasan_symbolize dependent on the architecture.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
