@@ -304,7 +304,7 @@ Description: Library for coverage-guided fuzz testing
 Package: python3-clang-22
 Section: python
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-Depends: ${shlibs:Depends}, ${misc:Depends}, python3, libclang-22-dev
+Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, libclang-22-dev
 Replaces: python-clang-x.y,
 Conflicts: python-clang-x.y
 Provides: python-clang-x.y
