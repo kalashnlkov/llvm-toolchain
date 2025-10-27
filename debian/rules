@@ -1431,7 +1431,7 @@ endif
 	# Remove an osx file
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libbolt_rt_instr_osx.a
 
-	: # FIXME: prepare_builtins: error while loading shared libraries: libLLVM.so.21.1
+	: # FIXME: prepare_builtins: error while loading shared libraries: libLLVM.so.X.Y.1
 	if test -d libclc/build; then \
 		LD_LIBRARY_PATH=$${LD_LIBRARY_PATH:+$$LD_LIBRARY_PATH:}$(CURDIR)/build-llvm/tools/clang/stage2-bins/lib \
 		DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C libclc/build install; \
