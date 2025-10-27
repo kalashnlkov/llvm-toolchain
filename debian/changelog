@@ -36,6 +36,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
   * clang-tools: Install hwasan_symbolize on x32.
   * Drop major version from libomp5-21, rename to libomp5.
   * Build polly again on powerpc.
+  * Also call dh_python3 for python3-clang-X.Y.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21

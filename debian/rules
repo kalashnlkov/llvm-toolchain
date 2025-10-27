@@ -1586,6 +1586,7 @@ override_dh_python3:
 	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
 	: # remove, symlink created later by dh_link
 	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	dh_python3 -v -p python3-clang-$(LLVM_VERSION)
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change
