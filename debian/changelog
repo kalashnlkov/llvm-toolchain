@@ -50,6 +50,8 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * clang-tools: Install hwasan_symbolize on x32.
   * Build polly again on powerpc.
   * Also call dh_python3 for python3-clang-X.Y.
+  * d/rules: New macro SMALL_DISK to remove intermediate files during the build.
+    Turned on by default for buildd constraints.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
