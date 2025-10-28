@@ -55,8 +55,8 @@ Provides: c-compiler, objc-compiler, c++-compiler, objc++-compiler
 Recommends: llvm-21-dev, python3, clang-tools-21
 # libomp-21-dev
 Suggests: clang-21-doc, wasi-libc
-Breaks: clang-11 (<< 1:21.1.4-4)
-Replaces: clang-11 (<< 1:21.1.4-4)
+Breaks: clang-21 (<< 1:21.1.4-4)
+Replaces: clang-21 (<< 1:21.1.4-4)
 Description: C, C++ and Objective-C compiler
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the
