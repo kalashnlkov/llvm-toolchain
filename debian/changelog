@@ -1,4 +1,4 @@
-llvm-toolchain-21 (1:21.1.4-4) unstable; urgency=medium
+llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
 
   * Introduce the Ubuntu Resolute distro, remove obsolete Plucky patch.
   * d/rules: Add alpha to BINUTILS_ARCHS.
@@ -41,6 +41,11 @@ llvm-toolchain-21 (1:21.1.4-4) unstable; urgency=medium
     Turned on by default for buildd constraints.
   * d/rules: Fix stripping RPATH/RUNPATH.
   * Fix the binary-indep only build.
+  * Introduce a macro SKIP_COMMON_PACKAGES to disable the build of packages built
+    from an newer LLVM version (libc++1, libc++abi1, libomp5, llvm-libunwind1).
+    When not building these packages, move the links in /usr/lib/llvm-X.Y/lib
+    into the corresponding -dev packages and add a replaces to the last version
+    building the common packages.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
