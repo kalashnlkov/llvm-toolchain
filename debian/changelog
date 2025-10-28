@@ -1,5 +1,6 @@
-llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
+llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
 
+  [ Matthias Klose ]
   * Introduce the Ubuntu Resolute distro, remove obsolete Plucky patch.
   * d/rules: Add alpha to BINUTILS_ARCHS.
   * Always build the LLVMgold plugin, independent of the linker used for
@@ -48,6 +49,7 @@ llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
     building the common packages.
   * d/rules: Add dependencies for various build targets. Addresses: #1105541.
   * d/debian-llvm-testsuite.bats: Update for new package names.
+  * Fix libPolly installation on powerpc.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
@@ -57,9 +59,8 @@ llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
-  * Build build compiler-rt for mingw-w64.
 
- -- Matthias Klose <doko@debian.org>  Mon, 27 Oct 2025 19:55:43 +0100
+ -- Matthias Klose <doko@debian.org>  Tue, 28 Oct 2025 20:44:45 +0100
 
 llvm-toolchain-21 (1:21.1.4-3) unstable; urgency=medium
 
