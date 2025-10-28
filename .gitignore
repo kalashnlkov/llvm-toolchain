@@ -46,6 +46,7 @@ utils
 
 # build files
 build-llvm
+build-mingw
 build-wasm
 stamps
 usage-*.svg*
@@ -101,6 +102,7 @@ debian/libclang-21-dev
 debian/libclang-common-21-dev
 debian/libclang-cpp21-dev
 debian/libclang-cpp21
+debian/libclang-rt-21-dev-win
 debian/libclang-rt-21-dev-wasm32
 debian/libclang-rt-21-dev-wasm64
 debian/libclang-rt-21-dev
