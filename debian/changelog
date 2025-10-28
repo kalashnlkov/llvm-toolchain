@@ -46,6 +46,7 @@ llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
     When not building these packages, move the links in /usr/lib/llvm-X.Y/lib
     into the corresponding -dev packages and add a replaces to the last version
     building the common packages.
+  * d/rules: Add dependencies for various build targets. Addresses: #1105541.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
