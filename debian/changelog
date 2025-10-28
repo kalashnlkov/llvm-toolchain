@@ -67,6 +67,11 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     - These should be Multi-Arch: same, but it is not yet possible,
       because these also exist in /usr/lib/llvm-21/lib ...
   * Drop major version from libomp5-22, rename to libomp5.
+  * Introduce a macro SKIP_COMMON_PACKAGES to disable the build of packages built
+    from an newer LLVM version (libc++1, libc++abi1, libomp5, llvm-libunwind1).
+    When not building these packages, move the links in /usr/lib/llvm-X.Y/lib
+    into the corresponding -dev packages and add a replaces to the last version
+    building the common packages.
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
