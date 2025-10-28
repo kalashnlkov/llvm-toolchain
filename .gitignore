@@ -74,7 +74,7 @@ debian/usr
 
 debian/libclang1-22.symbols
 debian/libllvm-22-ocaml-dev.META
-debian/libomp5-22.symbols
+debian/libomp5.symbols
 debian/lldb-22.postinst
 debian/llvm-22-runtime.binfmt
 debian/llvm-22-runtime.binfmt.conf
@@ -95,10 +95,10 @@ debian/flang-22
 debian/libbolt-22-dev
 debian/libc++-22-dev-wasm32
 debian/libc++-22-dev
-debian/libc++1-22
+debian/libc++1
 debian/libc++abi-22-dev-wasm32
 debian/libc++abi-22-dev
-debian/libc++abi1-22
+debian/libc++abi1
 debian/libclang-22-dev
 debian/libclang-common-22-dev
 debian/libclang-cpp22-dev
@@ -124,10 +124,10 @@ debian/liboffload-22
 debian/liboffload-22-dev
 debian/libomp-22-dev
 debian/libomp-22-doc
-debian/libomp5-22
+debian/libomp5
 debian/libpolly-22-dev
 debian/libunwind-22-dev
-debian/libunwind-22
+debian/llvm-libunwind1
 debian/lld-22
 debian/lldb-22
 debian/llvm-22-dev
