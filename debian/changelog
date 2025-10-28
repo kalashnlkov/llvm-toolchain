@@ -55,6 +55,17 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   * d/rules: Fix stripping RPATH/RUNPATH.
   * Fix the binary-indep only build.
   * d/rules: Add dependencies for various build targets. Addresses: #1105541.
+  * Rename libunwind1 to llvm-libunwind1, the namespace is already taken
+    by the libunwind source package.
+  * For the new llvm-libunwind1, libc++abi1 and libc++1 packages:
+    - Add symbols files.
+    - Add proper breaks/replaces for the previous packages built from
+      this source.
+    - Relax the dependency from the corresponding -dev packages
+      from = to >=, needed when these new packages will be built from
+      newer LLVM versions.
+    - These should be Multi-Arch: same, but it is not yet possible,
+      because these also exist in /usr/lib/llvm-21/lib ...
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
