@@ -54,6 +54,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     Turned on by default for buildd constraints.
   * d/rules: Fix stripping RPATH/RUNPATH.
   * Fix the binary-indep only build.
+  * d/rules: Add dependencies for various build targets. Addresses: #1105541.
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 

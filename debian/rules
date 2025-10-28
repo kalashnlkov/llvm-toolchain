@@ -1060,7 +1060,7 @@ endif
 
 VERBOSE=-v
 
-stamps/debian-full-build:
+stamps/debian-full-build: stamps/configure
 	echo "Using cmake: $(CMAKE_BIN)"
 # linker hack so stage2 can link against stage1 libs at runtime
 	LD_LIBRARY_PATH=$(STAGE_1_LIB_DIR):$$LD_LIBRARY_PATH \
@@ -1084,7 +1084,7 @@ stamps/debian-full-build:
 	fi
 	touch $@
 
-stamps/debian-libfuzzer-build:
+stamps/debian-libfuzzer-build: stamps/debian-full-build
 ifeq (${LIBFUZZER_ENABLE},yes)
 	cd $(TARGET_BUILD); \
 	CFLAGS="$(opt_flags) $(STAGE_2_CFLAGS)"; \
@@ -1096,7 +1096,7 @@ ifeq (${LIBFUZZER_ENABLE},yes)
 endif
 	touch $@
 
-stamps/debian-libclc-build:
+stamps/debian-libclc-build: stamps/debian-full-build
 # workaround missing files on i386
 	cd $(TARGET_BUILD_STAGE2) && ninja opt llvm-link llvm-as
 # Builds libclc
@@ -1130,7 +1130,7 @@ STAGE_2_WASM_CFLAGS := $(filter-out -march=% -mfpu=% -fcf-protection% -mbranch-p
 STAGE_2_WASM_CXXFLAGS := $(filter-out -march=% -mfpu=% -fcf-protection% -mbranch-protection% -mcmodel=%, $(STAGE_2_CXXFLAGS))
 
 build-wasm/compiler-rt-%: cpu = $(@:build-wasm/compiler-rt-%=%)
-build-wasm/compiler-rt-%:
+build-wasm/compiler-rt-%: stamps/debian-full-build
 	@echo "Building compiler-rt for $(cpu)"
 	@echo "Using cmake: $(CMAKE_BIN)"
 	mkdir -p "$@"
@@ -1274,11 +1274,11 @@ override_dh_prep: stamps/build_doc
 	dh_prep
 
 ifeq ($(DOC_GENERATION), no)
-stamps/build_doc:
+stamps/build_doc: stamps/debian-full-build
 	mkdir -p $(TARGET_BUILD)/tools/clang/stage2-bins/docs/ocamldoc/html/
 	@echo "Don't build doc on this distro $(DISTRO)"
 else
-stamps/build_doc:
+stamps/build_doc: stamps/debian-full-build
 	BUILDDIR="_build"; \
 	ALLSPHINXOPTS="-d $$BUILDDIR/doctrees ."; \
 	cd $(CURDIR)/llvm/docs && \
