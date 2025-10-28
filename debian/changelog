@@ -55,6 +55,9 @@ llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
     ABI.
   * Add SONAME to libunwind (-> libunwind1) (closes: #1116211)
 
+  [ Norbert Lange ]
+  * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
+
  -- Matthias Klose <doko@debian.org>  Mon, 27 Oct 2025 19:55:43 +0100
 
 llvm-toolchain-21 (1:21.1.4-3) unstable; urgency=medium

@@ -54,6 +54,8 @@ Provides: c-compiler, objc-compiler, c++-compiler, objc++-compiler
 Recommends: llvm-@LLVM_VERSION@-dev, python3, clang-tools-@LLVM_VERSION@
 # libomp-@LLVM_VERSION@-dev
 Suggests: clang-@LLVM_VERSION@-doc, wasi-libc
+Breaks: clang-11 (<< 1:21.1.4-4)
+Replaces: clang-11 (<< 1:21.1.4-4)
 Description: C, C++ and Objective-C compiler
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the
@@ -74,7 +76,7 @@ Description: clang-based tools for C/C++ developments
  Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
  provides most of the support of C++20.
  .
- This package contains some clang-based tools like scan-build, clang-cl, etc.
+ This package contains some clang-based tools like scan-build, etc.
 
 Package: clang-format-@LLVM_VERSION@
 Architecture: @ANY_ARCHS@
