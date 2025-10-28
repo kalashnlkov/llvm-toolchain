@@ -141,4 +141,4 @@ unbreak-arhmf.patch
 ubuntu-resolute.patch
 
 # only apply this patch for Ubuntu 25.10 or newer
-ubuntu-clang-use-RVA23U64-profile.patch
+#ubuntu-clang-use-RVA23U64-profile.patch
