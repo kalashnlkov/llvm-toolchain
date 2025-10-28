@@ -139,4 +139,4 @@ revert-issue-139220.diff
 disable-omptest.diff
 
 # only apply this patch for Ubuntu 25.10 or newer
-ubuntu-clang-use-RVA23U64-profile.patch
+#ubuntu-clang-use-RVA23U64-profile.patch
