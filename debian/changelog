@@ -76,6 +76,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
+  * Build build compiler-rt for mingw-w64.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-22, libc++abi1-22, and libunwind-22

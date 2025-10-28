@@ -1169,6 +1169,38 @@ endif
 STAGE_2_WASM_CFLAGS := $(filter-out -march=% -mfpu=% -fcf-protection% -mbranch-protection% -mcmodel=%, $(STAGE_2_CFLAGS))
 STAGE_2_WASM_CXXFLAGS := $(filter-out -march=% -mfpu=% -fcf-protection% -mbranch-protection% -mcmodel=%, $(STAGE_2_CXXFLAGS))
 
+build-mingw/compiler-rt-%: cpu = $(@:build-mingw/compiler-rt-%=%)
+build-mingw/compiler-rt-%: stamps/debian-full-build
+	@echo "Building compiler-rt for $(cpu)-w64-windows-gnu"
+	@echo "Using cmake: $(CMAKE_BIN)"
+	mkdir -p "$@"
+	$(CMAKE_BIN) -B "$@" -S compiler-rt/lib/builtins/ \
+		-G Ninja \
+		$(SCCACHE_CMAKE) \
+		-DCMAKE_SYSTEM_NAME=Windows \
+		-DCMAKE_SYSROOT=/usr/share/mingw-w64 \
+		-DCMAKE_C_COMPILER_TARGET=$(cpu)-w64-windows-gnu \
+		-DCMAKE_CXX_COMPILER_TARGET=$(cpu)-w64-windows-gnu \
+		-DCMAKE_ASM_COMPILER_TARGET=$(cpu)-w64-windows-gnu \
+		-DCMAKE_C_COMPILER=$(STAGE_2_BIN_DIR)/clang \
+		-DCMAKE_CXX_COMPILER=$(STAGE_2_BIN_DIR)/clang++ \
+		-DCMAKE_C_FLAGS="$(opt_flags)" \
+		-DCMAKE_CXX_FLAGS="$(opt_flags)" \
+		-DCMAKE_SHARED_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
+		-DCMAKE_MODULE_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
+		-DCMAKE_EXE_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
+		-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION) \
+		-DCMAKE_INSTALL_DATADIR=lib \
+		-DCMAKE_INSTALL_INCLUDEDIR=include \
+		-DLLVM_CMAKE_DIR=$(STAGE_2_BIN_DIR)/../ \
+		-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
+		-DCOMPILER_RT_USE_BUILTINS_LIBRARY=ON \
+		-DCOMPILER_RT_EXCLUDE_ATOMIC_BUILTIN=OFF \
+		-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
+		-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
+		-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
+	$(TIME_COMMAND) ninja -C "$@" -j $(NJOBS) $(VERBOSE)
+
 build-wasm/compiler-rt-%: cpu = $(@:build-wasm/compiler-rt-%=%)
 build-wasm/compiler-rt-%: stamps/debian-full-build
 	@echo "Building compiler-rt for $(cpu)"
@@ -1293,6 +1325,14 @@ stamps/debian-wasm-build: \
   build-wasm/compiler-rt-wasm64
 	touch $@
 
+# Build compiler-rt for mingw/w64.
+stamps/debian-mingw-build: \
+  build-mingw/compiler-rt-x86_64 \
+  build-mingw/compiler-rt-i686 \
+  build-mingw/compiler-rt-armv7 \
+  build-mingw/compiler-rt-aarch64
+	touch $@
+
 stamps/sccache-stats:
 # If we used sccache, shows stats
 	if test -f $(SCCACHE_CMD); then \
@@ -1308,6 +1348,7 @@ override_dh_auto_build: \
   stamps/debian-libfuzzer-build \
   $(if $(filter libclc-%, $(packages)),stamps/debian-libclc-build) \
   $(if $(filter %-wasm32 %-wasm64, $(packages)),stamps/debian-wasm-build) \
+  $(if $(filter %-dev-win, $(packages)),stamps/debian-mingw-build) \
   stamps/sccache-stats
 
 override_dh_prep: stamps/build_doc
@@ -1499,6 +1540,11 @@ endif
 		DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C build-wasm/libcxx-wasm32-wasi install; \
 	fi
 
+	set -e; for arch in x86_64 i686 armv7 aarch64; do \
+		if test -d build-mingw/compiler-rt-$${arch}; then \
+			DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C build-mingw/compiler-rt-$${arch} install; \
+		fi; \
+	done
 
 # Rename binaries
 	mkdir -p $(DEB_INST)/usr/bin/
@@ -1962,6 +2008,7 @@ override_dh_auto_clean:
 	rm -f $(CURDIR)/clang/tools/clang-format/clang-format-$(LLVM_VERSION).py
 	rm -rf libclc/build
 	rm -rf build-wasm
+	rm -rf build-mingw
 	if test -f lld/docs/ld.lld-$(LLVM_VERSION).1; then \
 		mv lld/docs/ld.lld-$(LLVM_VERSION).1 lld/docs/ld.lld.1; \
 	fi
