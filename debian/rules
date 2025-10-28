@@ -1595,6 +1595,7 @@ endif
 
 
 override_dh_python3:
+ifneq (,$(filter python3-lldb-$(LLVM_VERSION), $(packages)))
 	-find debian \( -name '_lldb*.so' -o -name 'liblldb*.so*' \) -ls
 	: # need the extension be present before calling dh_python3
 	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
@@ -1607,11 +1608,13 @@ override_dh_python3:
 	-find debian/python3-lldb-$(LLVM_VERSION)
 	: # remove, symlink created later by dh_link
 	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
-
+endif
+ifneq (,$(filter python3-clang-$(LLVM_VERSION), $(packages)))
 	dh_python3 -v -p python3-clang-$(LLVM_VERSION)
 	-ls debian/python3-clang-$(LLVM_VERSION).p*.debhelper
 	-cat debian/python3-clang-$(LLVM_VERSION).substvars
 	-find debian/python3-clang-$(LLVM_VERSION)
+endif
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change

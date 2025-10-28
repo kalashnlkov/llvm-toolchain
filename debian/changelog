@@ -40,6 +40,7 @@ llvm-toolchain-21 (1:21.1.4-4) unstable; urgency=medium
   * d/rules: New macro SMALL_DISK to remove intermediate files during the build.
     Turned on by default for buildd constraints.
   * d/rules: Fix stripping RPATH/RUNPATH.
+  * Fix the binary-indep only build.
 
   [ Andres Salomon ]
   * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
