@@ -129,7 +129,10 @@ include /usr/share/dpkg/architecture.mk
 # Excluded are alpha, hppa, sh4 to avoid build attempts
 ANY_ARCHS := amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k \
 	mipsel mips64el powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-#ANY_ARCHS := any
+# Ubuntu currently has issues with variants
+ifeq ($(DERIVATIVE),Ubuntu)
+  ANY_ARCHS := any
+endif
 
 MULTILIB_ARCHS := amd64 i386 mips64 mips64el mipsel powerpc ppc64 s390x sparc sparc64 x32
 ifeq ($(DERIVATIVE),Ubuntu)
