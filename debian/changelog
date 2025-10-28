@@ -57,6 +57,7 @@ llvm-toolchain-21 (1:21.1.4-3.2) unstable; urgency=medium
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
+  * Build build compiler-rt for mingw-w64.
 
  -- Matthias Klose <doko@debian.org>  Mon, 27 Oct 2025 19:55:43 +0100
 
