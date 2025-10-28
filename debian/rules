@@ -1859,7 +1859,8 @@ override_dh_auto_test:
 # LLVM tests
 ifneq (,$(findstring $(DEB_HOST_ARCH),$(ARCH_LLVM_TEST_OK)))
 # logs the output to check-llvm_build_log.txt for validation through autopkgtest
-	ninja $(VERBOSE) -C $(TARGET_BUILD) stage2-check-llvm | tee check-llvm_build_log.txt
+	mkdir -p reports
+	ninja $(VERBOSE) -C $(TARGET_BUILD) stage2-check-llvm 2>&1 | tee reports/check-llvm_build_log.txt
 else
 	ninja $(VERBOSE) -C $(TARGET_BUILD) stage2-check-llvm || true
 endif
