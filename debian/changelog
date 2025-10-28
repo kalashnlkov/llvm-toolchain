@@ -59,6 +59,11 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
 
+  [ Andres Salomon ]
+  * Drop major version from libc++1-22, libc++abi1-22, and libunwind-22
+    package names (eg, libc++1-22 -> libc++1). Upstream guarantees a stable
+    ABI.
+
  -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
 
 llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental; urgency=medium
@@ -113,6 +118,12 @@ llvm-toolchain-21 (1:21.1.2-4) unstable; urgency=medium
 
   [ Matthias Klose ]
   * d/libclang-rt-X.Y-dev.install.in: liborc_rt* is not available on powerpc.
+
+  [ Andres Salomon ]
+  * Drop major version from libc++1-21, libc++abi1-21, and libunwind-21
+    package names (eg, libc++1-21 -> libc++1). Upstream guarantees a stable
+    ABI.
+  * Add SONAME to libunwind (-> libunwind1) (closes: #1116211)
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 07 Oct 2025 11:55:16 +0200
 

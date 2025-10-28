@@ -679,7 +679,7 @@ Description: Offload Library
 
 # ------------- libcxx -------------
 
-Package: libc++1-22
+Package: libc++1
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Pre-Depends: ${misc:Pre-Depends}
@@ -688,6 +688,7 @@ Suggests: clang
 Provides: libc++-x.y
 Conflicts: libc++-x.y
 Replaces: libc++-x.y
+Breaks: libc++1-19, libc++abi1-19, libc++1-14, libc++abi1-14
 Description: LLVM C++ Standard library
  libc++ is another implementation of the C++ standard library.
  .
@@ -704,7 +705,7 @@ Description: LLVM C++ Standard library
 Package: libc++-22-dev
 Section: libdevel
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-Depends: libc++1-22 (= ${binary:Version}), ${misc:Depends},
+Depends: libc++1 (= ${binary:Version}), ${misc:Depends},
  libc++abi-22-dev (= ${binary:Version})
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
@@ -747,7 +748,7 @@ Description: LLVM C++ Standard library (WASI)
 
 # ------------- libcxxabi -------------
 
-Package: libc++abi1-22
+Package: libc++abi1
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Pre-Depends: ${misc:Pre-Depends}
@@ -755,6 +756,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: libc++abi-x.y
 Conflicts: libc++abi-x.y
 Replaces: libc++abi-x.y
+Breaks: libc++abi1-19, libc++abi1-14
 Description: LLVM low level support for a standard C++ library
  libc++abi is another implementation of low level support for a standard C++
  library.
@@ -767,7 +769,7 @@ Description: LLVM low level support for a standard C++ library
 Package: libc++abi-22-dev
 Section: libdevel
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-Depends: libc++abi1-22 (= ${binary:Version}), ${misc:Depends}
+Depends: libc++abi1 (= ${binary:Version}), ${misc:Depends}
 Breaks: libc++abi-dev (<= 44)
 Provides: libc++abi-x.y-dev
 Conflicts: libc++abi-x.y-dev
@@ -839,7 +841,7 @@ Description: OpenCL C language implementation - development files
 
 # ------------- libunwind -------------
 
-Package: libunwind-22
+Package: libunwind1
 Section: libs
 Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 Depends: ${shlibs:Depends},
@@ -860,7 +862,7 @@ Section: libdevel
 Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 Depends:
  ${misc:Depends},
- libunwind-22 (= ${binary:Version})
+ libunwind1 (= ${binary:Version})
 Provides: libunwind-dev, libunwind-x.y-dev
 Conflicts: libunwind-dev, libunwind-x.y-dev
 Replaces: libunwind-dev, libunwind-x.y-dev
