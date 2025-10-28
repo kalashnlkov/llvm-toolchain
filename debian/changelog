@@ -42,8 +42,9 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
     Turned on by default for buildd constraints.
   * d/rules: Fix stripping RPATH/RUNPATH.
   * Fix the binary-indep only build.
-  * Introduce a macro SKIP_COMMON_PACKAGES to disable the build of packages built
-    from an newer LLVM version (libc++1, libc++abi1, libomp5, llvm-libunwind1).
+  * Introduce a macro SKIP_COMMON_PACKAGES to disable the build of packages
+    built from an newer LLVM version (libc++1, libc++abi1, libomp5,
+    llvm-libunwind1).
     When not building these packages, move the links in /usr/lib/llvm-X.Y/lib
     into the corresponding -dev packages and add a replaces to the last version
     building the common packages.
@@ -59,6 +60,7 @@ llvm-toolchain-21 (1:21.1.4-4) UNRELEASED; urgency=medium
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
+  * Build compiler-rt for mingw-w64.
 
  -- Matthias Klose <doko@debian.org>  Tue, 28 Oct 2025 20:44:45 +0100
 
