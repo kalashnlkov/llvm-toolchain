@@ -1,6 +1,7 @@
 llvm-toolchain-19 (1:19.1.7-9) UNRELEASED; urgency=medium
 
   * Remove some binutils-gold left overs.
+  * Fix the binary-indep only build.
 
  -- Matthias Klose <doko@debian.org>  Tue, 28 Oct 2025 03:11:28 +0100
 
