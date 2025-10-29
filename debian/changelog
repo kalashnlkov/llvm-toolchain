@@ -74,6 +74,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     building the common packages.
   * Fix libPolly installation on powerpc.
   * Bump the debhelper dependency to 11, d/compat was already at 11.
+  * Bump standards version.
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
