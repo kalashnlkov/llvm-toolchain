@@ -488,7 +488,7 @@ else
 endif
 
 # Enable openmp (or not)
-OMP_OFFLOAD_ARCHS = amd64 arm64 armhf ppc64 ppc64el hurd-amd64
+OMP_OFFLOAD_ARCHS = amd64 arm64 ppc64el
 OMP_ARCHS = $(OMP_OFFLOAD_ARCHS) loong64 mips64el riscv64
 OPENMP_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))

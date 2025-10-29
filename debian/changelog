@@ -25,6 +25,7 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     When not building these packages, move the links in /usr/lib/llvm-X.Y/lib
     into the corresponding -dev packages and add a replaces to the last version
     building the common packages.
+  * Turn off offloading on armhf, ppc64 and hurd-amd64. Unsupported.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 
