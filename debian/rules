@@ -1356,7 +1356,6 @@ endif
 	if test "$(OPENMP_ENABLE)" = yes; then \
 		cd debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib; \
 		ln -s libomp.so.$(SONAME_OPENMP) libomp.so; \
-		cp libomp.so.$(SONAME_OPENMP) libomp-$(LLVM_VERSION).so.$(SONAME_OPENMP); \
 	fi
 
 # Remove artifact (where compiler-rt is built)
@@ -1587,7 +1586,7 @@ ifneq (,$(findstring ~,$(PKG_VERSION)))
 	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION)
 	dh_makeshlibs -pliblldb-$(LLVM_VERSION)
 	dh_makeshlibs -plibllvm$(LLVM_VERSION)
-	dh_makeshlibs -plibomp$(SONAME_OPENMP)-$(LLVM_VERSION)
+	dh_makeshlibs -plibomp$(SONAME_OPENMP)
 else
 	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
 		'-Vlibclang$(SONAME_EXT)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
@@ -1595,13 +1594,14 @@ else
 		'-Vliblldb-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
 	dh_makeshlibs -plibllvm$(LLVM_VERSION) \
 		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
-	dh_makeshlibs -plibomp$(SONAME_OPENMP)-$(LLVM_VERSION) \
-		'-Vlibomp$(SONAME_OPENMP)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+	dh_makeshlibs -plibomp$(SONAME_OPENMP) \
+		'-Vlibomp$(SONAME_OPENMP) (>= $(LLVM_RELEASE))'
 
 	: # ignore errors for these new packages for now
 	-dh_makeshlibs -pllvm-libunwind1
 	-dh_makeshlibs -plibc++abi1
 	-dh_makeshlibs -plibc++1
+	-dh_makeshlibs -plibomp$(SONAME_OPENMP)
 endif
 	dh_makeshlibs --remaining-packages -V
 
@@ -1626,7 +1626,6 @@ ifeq (0, $(strip $(shell dpkg --compare-versions $(DH_VERSION) ge 9.20160114; ec
 	dh_strip -p libclang$(SONAME_EXT)-$(LLVM_VERSION) --dbgsym-migration='libclang$(SONAME_EXT)-$(LLVM_VERSION)-dbg'
 	dh_strip -p libllvm$(LLVM_VERSION) --dbgsym-migration='libllvm$(LLVM_VERSION)-dbg'
 	dh_strip -p liblldb-$(LLVM_VERSION) --dbgsym-migration='liblldb-$(LLVM_VERSION)-dbg'
-	dh_strip -p libomp$(SONAME_OPENMP)-$(LLVM_VERSION) --dbgsym-migration='libomp$(SONAME_OPENMP)-$(LLVM_VERSION)-dbg'
 endif
 # ifeq (${LLD_ENABLE},yes)
 # 	PATH=$(CURDIR)/:$$PATH dh_strip -p liblld-$(LLVM_VERSION) --dbg-package=liblld-$(LLVM_VERSION)-dbg

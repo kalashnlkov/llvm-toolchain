@@ -18,6 +18,7 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
       newer LLVM versions.
     - These should be Multi-Arch: same, but it is not yet possible,
       because these also exist in /usr/lib/llvm-19/lib ...
+  * Drop major version from libomp5-19, rename to libomp5.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 

@@ -68,7 +68,6 @@ debian/usr
 
 debian/libclang1-19.symbols
 debian/libllvm-19-ocaml-dev.META
-debian/libomp5-19.symbols
 debian/lldb-19.postinst
 debian/llvm-19-runtime.binfmt
 debian/llvm-19-runtime.binfmt.conf
@@ -89,10 +88,10 @@ debian/flang-19
 debian/libbolt-19-dev
 debian/libc++-19-dev-wasm32
 debian/libc++-19-dev
-debian/libc++1-19
+debian/libc++1
 debian/libc++abi-19-dev-wasm32
 debian/libc++abi-19-dev
-debian/libc++abi1-19
+debian/libc++abi1
 debian/libclang-19-dev
 debian/libclang-common-19-dev
 debian/libclang-cpp19-dev
@@ -116,10 +115,10 @@ debian/libmlir-19-dev
 debian/libmlir-19
 debian/libomp-19-dev
 debian/libomp-19-doc
-debian/libomp5-19
+debian/libomp5
 debian/libpolly-19-dev
 debian/libunwind-19-dev
-debian/libunwind-19
+debian/llvm-libunwind1
 debian/lld-19
 debian/lldb-19
 debian/llvm-19-dev

@@ -620,7 +620,7 @@ Description: Next generation, high-performance debugger, header files
 Package: libomp-@LLVM_VERSION@-dev
 Section: libdevel
 Architecture: @OMP_ARCHS@
-Depends: libomp5-@LLVM_VERSION@ (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Suggests: libomp-@LLVM_VERSION@-doc
 Breaks: libiomp-dev (<< 3.7-1)
 Provides: libomp-x.y-dev
@@ -631,12 +631,13 @@ Description: LLVM OpenMP runtime - dev package
  linked against, and that manages the multiple threads in an OpenMP program
  while it is executing.
 
-Package: libomp5-@LLVM_VERSION@
+Package: libomp5
 Architecture: @OMP_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, libomp-x.y
 Conflicts: libomp-x.y
-Replaces: libomp-x.y
+Breaks: libomp5-19
+Replaces: libomp5-19, libomp-x.y
 Description: LLVM OpenMP runtime
  The runtime is the part of the OpenMP implementation that your code is
  linked against, and that manages the multiple threads in an OpenMP program
