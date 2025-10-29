@@ -686,8 +686,7 @@ Package: libc++-@LLVM_VERSION@-dev
 Section: libdevel
 Architecture: @ANY_ARCHS@
 Depends: libc++1 (>= ${binary:Version}), ${misc:Depends},
- libc++abi-@LLVM_VERSION@-dev (= ${binary:Version}),
- libunwind-@LLVM_VERSION@-dev [@LIBUNWIND_ARCHS@]
+ libc++abi-@LLVM_VERSION@-dev (= ${binary:Version})
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
 Breaks: @COMMON_CXX_REPLACES@
