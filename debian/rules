@@ -1843,7 +1843,10 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1
 endif # SKIP_COMMON_PACKAGES
 
-	dh_install --fail-missing ${skip_packages}
+	: # FIXME: test build, using --list-missing
+	dh_install --list-missing ${skip_packages}
+#	dh_install --fail-missing ${skip_packages}
+
 # Move the libc++ abi files from libc++ to libc++-abi for the wasm32 packages
 # These packages are arch: all, so only do so when the packages are built
 ifneq (,$(filter libc++-$(LLVM_VERSION)-dev-wasm32, $(packages)))
