@@ -68,6 +68,7 @@ debian/usr
 
 debian/libclang1-19.symbols
 debian/libllvm-19-ocaml-dev.META
+debian/libomp5.symbols
 debian/lldb-19.postinst
 debian/llvm-19-runtime.binfmt
 debian/llvm-19-runtime.binfmt.conf

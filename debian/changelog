@@ -19,6 +19,11 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     - These should be Multi-Arch: same, but it is not yet possible,
       because these also exist in /usr/lib/llvm-19/lib ...
   * Drop major version from libomp5-19, rename to libomp5.
+  * Introduce a macro SKIP_COMMON_PACKAGES to disable the build of packages built
+    from an newer LLVM version (libc++1, libc++abi1, libomp5, llvm-libunwind1).
+    When not building these packages, move the links in /usr/lib/llvm-X.Y/lib
+    into the corresponding -dev packages and add a replaces to the last version
+    building the common packages.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 

@@ -1,3 +1,4 @@
+#!/usr/bin/dh-exec
 libomp.so.5 #PACKAGE# #MINVER#
  (symver)GOMP_1.0 0.20131209
  (symver)GOMP_2.0 0.20131209

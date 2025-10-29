@@ -81,6 +81,30 @@ else
   BD_ALT_HELLO_SUBST = 's/@BEGIN_OPTIONAL_HELLO@.*@END_OPTIONAL_HELLO@//'
 endif
 
+SKIP_COMMON_PACKAGES =
+# for distro builds, skip these if a newer LLVM is in the distro series
+ifeq ($(DERIVATIVE),Ubuntu)
+  # list series which should not have the common packages
+  ifneq (,$(filter $(DISTRO), series1 series2))
+    SKIP_COMMON_PACKAGES = yes
+  endif
+else ifeq ($(DERIVATIVE),Debian)
+  ifneq (,$(filter $(DISTRO), series1 series2))
+    SKIP_COMMON_PACKAGES = yes
+  endif
+endif
+SKIP_COMMON_PACKAGES = yes
+
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
+  # First version that the common packages are not built anymore
+  COMMON_REPLACES_VERSION = 1:19.1.7-5
+  COMMON_CXX_REPLACES = libc++1 (<< $(COMMON_REPLACES_VERSION)),
+  COMMON_CXXABI_REPLACES = libc++abi1 (<< $(COMMON_REPLACES_VERSION)),
+  COMMON_OMP_REPLACES = libomp5 (<< $(COMMON_REPLACES_VERSION)),
+  COMMON_UNWIND_REPLACES = llvm-libunwind1 (<< $(COMMON_REPLACES_VERSION)),
+endif
+
 # this contains all packages to be built. Note that for at least the clean target,
 # this always includes the binary-indep packages.
 packages := $(shell dh_listpackages)
@@ -802,6 +826,11 @@ stamps/preconfigure:
 			-e "s|@LLVM_VERSION@|$(LLVM_VERSION)|g" \
 			-e "s|@PYTHON3@|$(PYTHON3)|g" \
 			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
+			-e "s|@COMMON_PKGS@|$(COMMON_PKGS)|g" \
+			-e "s|@COMMON_CXX_REPLACES@|$(COMMON_CXX_REPLACES)|g" \
+			-e "s|@COMMON_CXXABI_REPLACES@|$(COMMON_CXXABI_REPLACES)|g" \
+			-e "s|@COMMON_OMP_REPLACES@|$(COMMON_OMP_REPLACES)|g" \
+			-e "s|@COMMON_UNWIND_REPLACES@|$(COMMON_UNWIND_REPLACES)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
 		if grep -q -m 1 '^#! */.*bin/' $$f; then \
@@ -817,6 +846,7 @@ stamps/preconfigure:
 		fi; \
 		[ -x $$f ] && chmod +x $$f2; \
 	done
+	sed -i -e "s| *$$||" debian/control
 
 	# workaround the breaks/replaces/conflicts introduced with the libc++ move
 	# we update the version to make it work with apt.llvm.org
@@ -857,6 +887,13 @@ stamps/preconfigure:
 	if test "$(CLANGD_GRPC_INSTALLED)" = "yes"; then \
 		sed -i -e "s|#grpc\ ||g" debian/libclang-$(LLVM_VERSION)-dev.install; \
 	fi
+
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+	@echo "Exclude common packages from the control file:"
+	python3 debian/remove-unbuilt --skip-common-packages debian/control debian/packages.common > debian/control.new
+	diff -u debian/control debian/control.new || true
+	mv debian/control.new debian/control
+endif
 
 	if ! dh_listpackages|grep -q clang-$(LLVM_VERSION); then \
 		echo "Could not find clang-$(LLVM_VERSION) in the list of packages"; \
@@ -1586,7 +1623,9 @@ ifneq (,$(findstring ~,$(PKG_VERSION)))
 	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION)
 	dh_makeshlibs -pliblldb-$(LLVM_VERSION)
 	dh_makeshlibs -plibllvm$(LLVM_VERSION)
+  ifneq ($(SKIP_COMMON_PACKAGES),yes)
 	dh_makeshlibs -plibomp$(SONAME_OPENMP)
+  endif
 else
 	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
 		'-Vlibclang$(SONAME_EXT)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
@@ -1594,14 +1633,18 @@ else
 		'-Vliblldb-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
 	dh_makeshlibs -plibllvm$(LLVM_VERSION) \
 		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+  ifneq ($(SKIP_COMMON_PACKAGES),yes)
 	dh_makeshlibs -plibomp$(SONAME_OPENMP) \
 		'-Vlibomp$(SONAME_OPENMP) (>= $(LLVM_RELEASE))'
+  endif
 
+  ifneq ($(SKIP_COMMON_PACKAGES),yes)
 	: # ignore errors for these new packages for now
 	-dh_makeshlibs -pllvm-libunwind1
 	-dh_makeshlibs -plibc++abi1
 	-dh_makeshlibs -plibc++1
 	-dh_makeshlibs -plibomp$(SONAME_OPENMP)
+  endif
 endif
 	dh_makeshlibs --remaining-packages -V
 
@@ -1676,6 +1719,45 @@ else
 	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
 endif
+
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+	: # removing the files from the common packages, and create symlinks in the
+	: # corresponding -dev packages.
+
+	: # libc++1
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.*
+	dh_link -p libc++-$(LLVM_VERSION)-dev \
+	  /usr/lib/$(DEB_HOST_MULTIARCH)/libc++.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.1.0 \
+	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.1
+
+	: # libc++abi1
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.*
+	dh_link -p libc++abi-$(LLVM_VERSION)-dev \
+	  /usr/lib/$(DEB_HOST_MULTIARCH)/libc++abi.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.1.0 \
+	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.1
+
+  ifneq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
+	: # libomp5
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.*
+	dh_link -p libomp-$(LLVM_VERSION)-dev \
+	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/omp.so.$(SONAME_OPENMP)
+    ifneq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.*
+	dh_link -p libomp-$(LLVM_VERSION)-dev \
+	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomptarget.so.$(LLVM_VERSION).1 /usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.$(LLVM_VERSION).1
+    endif
+	: # FIXME, why is a libgomp symlink installed at all?
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libgomp.so.*
+	dh_link -p libomp-$(LLVM_VERSION)-dev \
+	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/libgomp.so.1
+  endif
+	: # llvm-libunwind1
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.*
+	dh_link -p libunwind-$(LLVM_VERSION)-dev \
+	  /usr/lib/$(DEB_HOST_MULTIARCH)/libunwind.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1.0 \
+	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1
+endif # SKIP_COMMON_PACKAGES
+
 	dh_install --fail-missing ${skip_packages}
 # Move the libc++ abi files from libc++ to libc++-abi for the wasm32 packages
 # These packages are arch: all, so only do so when the packages are built
