@@ -1,4 +1,2 @@
 #!/usr/bin/dh-exec
-
-usr/lib/llvm-@LLVM_VERSION@/lib/libomp.so.5  /usr/lib/@DEB_HOST_MULTIARCH@/libomp.so.5
-[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.so.@LLVM_VERSION@.1  /usr/lib/@DEB_HOST_MULTIARCH@/libomptarget.so.@LLVM_VERSION@.1
+usr/lib/llvm-@LLVM_VERSION@/lib/libomp.so.5  /usr/lib/x86_64-linux-gnu/libomp.so.5

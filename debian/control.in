@@ -666,8 +666,9 @@ Section: libdevel
 Architecture: @OFFLOAD_ARCHS@
 Depends: liboffload-@LLVM_VERSION@ (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Provides: liboffload-x.y-dev
+Breaks: libomp5 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp3)
 Conflicts: liboffload-x.y-dev
-Replaces: liboffload-x.y-dev
+Replaces: liboffload-x.y-dev, libomp5 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp3)
 Description: Offload Library - Development Package
  The offload library facilitates efficient task distribution by offloading
  specific computational tasks from the CPU to alternative hardware accelerators

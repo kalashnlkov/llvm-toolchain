@@ -1,1 +1,2 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/libLLVMOffload.so.@LLVM_VERSION@.0
+usr/lib/llvm-@LLVM_VERSION@/lib/libLLVMOffload.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@
+usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget*.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@

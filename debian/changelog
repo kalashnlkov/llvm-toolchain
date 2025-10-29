@@ -6,8 +6,9 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp3) UNRELEASED; 
   * d/rules: Don't call dh_makeshlibs for libomp5 twice.
   * d/rules: Ignore errors from dh_makeshlibs --remaining-packages.
     Let's collect symbols diffs first.
+  * Move libomptarget library from libomp5 to liboffload-X.Y.
 
- -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 19:12:39 +0100
+ -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 22:50:40 +0100
 
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp2) experimental; urgency=medium
 

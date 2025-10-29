@@ -7,9 +7,6 @@
 [!armhf !mips64el] /usr/lib/llvm-@LLVM_VERSION@/lib/libarcher_static.a
 [!armhf !mips64el] /usr/lib/llvm-@LLVM_VERSION@/lib/libarcher.so
 
-#[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/*/libompdevice.a
-#[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/*/libomptarget-*.bc
-
 usr/lib/llvm-@LLVM_VERSION@/lib/cmake/openmp/*.cmake
 
 [!armhf !hurd-amd64] usr/lib/llvm-@LLVM_VERSION@/share/gdb/python/ompd/

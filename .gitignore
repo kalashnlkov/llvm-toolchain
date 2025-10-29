@@ -73,7 +73,10 @@ debian/man
 debian/tmp
 debian/usr
 
+# generated symbols files
 debian/libclang1-22.symbols
+debian/liboffload-22.symbols
+
 debian/libllvm-22-ocaml-dev.META
 debian/lldb-22.postinst
 debian/llvm-22-runtime.binfmt
