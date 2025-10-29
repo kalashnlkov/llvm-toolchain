@@ -1,3 +1,10 @@
+llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp3) UNRELEASED; urgency=medium
+
+  * Update symbols files for libc++1, libc++abi1, libomp5 and
+    llvm-libunwind1 on amd64, arm64, armhf, i386, ppc64el and s390x.
+
+ -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 19:12:39 +0100
+
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp2) experimental; urgency=medium
 
   [ Sylvestre Ledru ]

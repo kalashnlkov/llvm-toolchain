@@ -75,7 +75,6 @@ debian/usr
 
 debian/libclang1-22.symbols
 debian/libllvm-22-ocaml-dev.META
-debian/libomp5.symbols
 debian/lldb-22.postinst
 debian/llvm-22-runtime.binfmt
 debian/llvm-22-runtime.binfmt.conf
