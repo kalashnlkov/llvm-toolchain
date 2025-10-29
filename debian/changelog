@@ -1,9 +1,16 @@
-llvm-toolchain-19 (1:19.1.7-10) UNRELEASED; urgency=medium
+llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
+
+  [ Norbert Lange ]
+  * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
+
+ -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
+
+llvm-toolchain-19 (1:19.1.7-10) unstable; urgency=medium
 
   * d/rules: Add dependencies for various build targets. Closes: #1105541.
   * Fix libPolly installation on powerpc.
 
- -- Matthias Klose <doko@debian.org>  Tue, 28 Oct 2025 12:33:29 +0100
+ -- Matthias Klose <doko@debian.org>  Tue, 28 Oct 2025 22:02:28 +0100
 
 llvm-toolchain-19 (1:19.1.7-9) unstable; urgency=medium
 
