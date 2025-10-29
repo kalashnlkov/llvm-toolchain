@@ -5,6 +5,8 @@ llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
   * d/rules: Don't call dh_makeshlibs for libomp5 twice.
   * d/rules: Ignore errors from dh_makeshlibs --remaining-packages.
     Let's collect symbols diffs first.
+  * Update symbols files for libc++1, libc++abi1, libomp5 and
+    llvm-libunwind1 on amd64, arm64, armhf, i386, ppc64el and s390x.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 12:29:06 +0100
 
