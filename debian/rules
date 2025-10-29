@@ -1831,11 +1831,6 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.*
 	dh_link -p libomp-$(LLVM_VERSION)-dev \
 	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/omp.so.$(SONAME_OPENMP)
-    ifneq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.*
-	dh_link -p libomp-$(LLVM_VERSION)-dev \
-	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomptarget.so.$(LLVM_VERSION).1 /usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.$(LLVM_VERSION).1
-    endif
 	: # FIXME, why is a libgomp symlink installed at all?
 	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libgomp.so.*
 	dh_link -p libomp-$(LLVM_VERSION)-dev \

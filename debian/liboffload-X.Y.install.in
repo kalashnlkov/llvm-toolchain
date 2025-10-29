@@ -1,1 +1,6 @@
+#!/usr/bin/dh-exec
+
 usr/lib/llvm-@LLVM_VERSION@/lib/libLLVMOffload.so.@LLVM_VERSION@.1
+
+# OFFLOAD_ARCHS + mips64el and riscv64, but why?
+[@OFFLOAD_ARCHS@ mips64el riscv64] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget*.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@

@@ -1,6 +1,7 @@
 llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
 
   * debian/debian-llvm-testsuite.bats: Reformat and sort LIST.
+  * Move libomptarget library from libomp5 to liboffload-X.Y.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 12:29:06 +0100
 
