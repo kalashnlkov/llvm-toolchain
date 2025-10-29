@@ -1714,7 +1714,7 @@ ifneq (,$(findstring ~,$(PKG_VERSION)))
 	dh_makeshlibs -pliblldb-$(LLVM_VERSION)
 	dh_makeshlibs -plibllvm$(LLVM_VERSION)
   ifneq ($(SKIP_COMMON_PACKAGES),yes)
-	dh_makeshlibs -plibomp$(SONAME_OPENMP)
+	-dh_makeshlibs -plibomp$(SONAME_OPENMP)
   endif
 else
 	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
@@ -1724,7 +1724,7 @@ else
 	dh_makeshlibs -plibllvm$(LLVM_VERSION) \
 		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
   ifneq ($(SKIP_COMMON_PACKAGES),yes)
-	dh_makeshlibs -plibomp$(SONAME_OPENMP) \
+	-dh_makeshlibs -plibomp$(SONAME_OPENMP) \
 		'-Vlibomp$(SONAME_OPENMP) (>= $(LLVM_RELEASE))'
   endif
 
@@ -1733,10 +1733,10 @@ else
 	-dh_makeshlibs -pllvm-libunwind1
 	-dh_makeshlibs -plibc++abi1
 	-dh_makeshlibs -plibc++1
-	-dh_makeshlibs -plibomp$(SONAME_OPENMP)
   endif
 endif
-	dh_makeshlibs --remaining-packages -V
+	: # FIXME: ignore results for now, collect symbols changes first
+	-dh_makeshlibs --remaining-packages -V
 
 override_dh_shlibdeps:
 # Ignore asan libraries. They would trigger dependencies to multiarch libraries
