@@ -73,7 +73,6 @@ debian/usr
 
 # generated symbols files
 debian/libclang1-21.symbols
-debian/libomp5-21.symbols
 debian/liboffload-21.symbols
 
 debian/libllvm-21-ocaml-dev.META
