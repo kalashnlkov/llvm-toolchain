@@ -693,7 +693,7 @@ libomp.so.5 #PACKAGE# #MINVER#
  kmp_malloc@VERSION 0.20130412
  kmp_malloc_@VERSION 0.20130412
  kmp_max_mem_alloc@VERSION 1:9
- kmp_max_mem_space@VERSION 1:22
+ kmp_max_mem_space@VERSION 1:22~
  (arch=!armhf !mips64el)kmp_mutex_impl_info@VERSION 1:7
  kmp_realloc@VERSION 0.20130412
  kmp_realloc_@VERSION 0.20130412
@@ -724,7 +724,7 @@ libomp.so.5 #PACKAGE# #MINVER#
  kmp_set_warnings_off_@VERSION 0.20130412
  kmp_set_warnings_on@VERSION 0.20130412
  kmp_set_warnings_on_@VERSION 0.20130412
- kmp_target_sync_cb@VERSION 1:22
+ kmp_target_sync_cb@VERSION 1:22~
  kmp_threadprivate_insert@VERSION 0.20130412
  kmp_threadprivate_insert_private_data@VERSION 0.20130412
  kmp_unset_affinity_mask_proc@VERSION 0.20130412
