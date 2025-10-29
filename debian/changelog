@@ -1,4 +1,4 @@
-llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; urgency=medium
+llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp2) experimental; urgency=medium
 
   [ Sylvestre Ledru ]
   * Install lldb-mcp-22 in lldb-22
@@ -85,7 +85,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     package names (eg, libc++1-22 -> libc++1). Upstream guarantees a stable
     ABI.
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 29 Oct 2025 06:09:27 +0100
+ -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 07:06:11 +0100
 
 llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental; urgency=medium
 
