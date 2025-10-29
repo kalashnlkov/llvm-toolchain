@@ -2,6 +2,9 @@ llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
 
   * debian/debian-llvm-testsuite.bats: Reformat and sort LIST.
   * Move libomptarget library from libomp5 to liboffload-X.Y.
+  * d/rules: Don't call dh_makeshlibs for libomp5 twice.
+  * d/rules: Ignore errors from dh_makeshlibs --remaining-packages.
+    Let's collect symbols diffs first.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 12:29:06 +0100
 
