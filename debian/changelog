@@ -73,6 +73,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     into the corresponding -dev packages and add a replaces to the last version
     building the common packages.
   * Fix libPolly installation on powerpc.
+  * Bump the debhelper dependency to 11, d/compat was already at 11.
 
   [ Norbert Lange ]
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
@@ -83,7 +84,7 @@ llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp2) UNRELEASED; 
     package names (eg, libc++1-22 -> libc++1). Upstream guarantees a stable
     ABI.
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Fri, 24 Oct 2025 12:42:11 +0200
+ -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 29 Oct 2025 06:09:27 +0100
 
 llvm-toolchain-snapshot (1:22~++20250731080150+be449d6b6587-1~exp1) experimental; urgency=medium
 
