@@ -1620,7 +1620,7 @@ ifneq (,$(findstring ~,$(PKG_VERSION)))
 	dh_makeshlibs -pliblldb-$(LLVM_VERSION)
 	dh_makeshlibs -plibllvm$(LLVM_VERSION)
   ifneq ($(SKIP_COMMON_PACKAGES),yes)
-	dh_makeshlibs -plibomp$(SONAME_OPENMP)
+	-dh_makeshlibs -plibomp$(SONAME_OPENMP)
   endif
 else
 	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
@@ -1630,7 +1630,7 @@ else
 	dh_makeshlibs -plibllvm$(LLVM_VERSION) \
 		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
   ifneq ($(SKIP_COMMON_PACKAGES),yes)
-	dh_makeshlibs -plibomp$(SONAME_OPENMP) \
+	-dh_makeshlibs -plibomp$(SONAME_OPENMP) \
 		'-Vlibomp$(SONAME_OPENMP) (>= $(LLVM_RELEASE))'
   endif
 
@@ -1639,7 +1639,6 @@ else
 	-dh_makeshlibs -pllvm-libunwind1
 	-dh_makeshlibs -plibc++abi1
 	-dh_makeshlibs -plibc++1
-	-dh_makeshlibs -plibomp$(SONAME_OPENMP)
   endif
 endif
 	dh_makeshlibs --remaining-packages -V
@@ -1737,7 +1736,7 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.*
 	dh_link -p libomp-$(LLVM_VERSION)-dev \
 	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/omp.so.$(SONAME_OPENMP)
-    ifneq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
+    ifneq (,$(filter $(DEB_HOST_ARCH), $(OMP_OFFLOAD_ARCHS)))
 	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.*
 	dh_link -p libomp-$(LLVM_VERSION)-dev \
 	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomptarget.so.$(LLVM_VERSION).1 /usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.$(LLVM_VERSION).1
