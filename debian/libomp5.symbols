@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 1:21 amd64 arm64 armhf i386 ppc64el s390x
+# SymbolsHelper-Confirmed: 1:22~ amd64 arm64 armhf i386 ppc64el s390x
 libomp.so.5 #PACKAGE# #MINVER#
  (symver)GOMP_1.0 0.20131209
  (symver)GOMP_2.0 0.20131209
@@ -829,8 +829,13 @@ libomp.so.5 #PACKAGE# #MINVER#
  omp_get_max_teams_@VERSION 1:13
  omp_get_max_threads@VERSION 0.20130412
  omp_get_max_threads_@VERSION 0.20130412
+ omp_get_memspace_num_resources@VERSION 1:22~
+ omp_get_memspace_num_resources_@VERSION 1:22~
+ omp_get_nested@VERSION 1:22~
+ omp_get_nested_@VERSION 1:22~
  omp_get_num_devices@VERSION 1:8
  omp_get_num_devices_@VERSION 1:8
+ omp_get_num_interop_properties@VERSION 1:22~
  omp_get_num_interop_properties_@VERSION 1:17
  omp_get_num_places@VERSION 3.9.0
  omp_get_num_places_@VERSION 3.9.0
