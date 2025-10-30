@@ -1,6 +1,7 @@
 llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
 
   * Add support to disable the OCAML build for specific releases.
+  * Set explicit architecture list for libfuzzer-dev.
 
  -- Matthias Klose <doko@debian.org>  Thu, 30 Oct 2025 11:30:47 +0100
 

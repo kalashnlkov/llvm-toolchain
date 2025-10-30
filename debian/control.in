@@ -289,7 +289,7 @@ Description: C++ interface to the Clang library
 
 
 Package: libfuzzer-@LLVM_VERSION@-dev
-Architecture: linux-any
+Architecture: @LIBFUZZER_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-@LLVM_VERSION@ (= ${binary:Version})
 Description: Library for coverage-guided fuzz testing
