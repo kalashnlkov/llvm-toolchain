@@ -740,6 +740,7 @@ ifneq (,$(filter $(DISTRO), $(OCAML_RELEASES)))
 endif
 
 LIBFUZZER_ENABLE=yes
+LIBFUZZER_ARCHS = $(filter-out hurd-%, $(ANY_ARCHS))
 ifeq (,$(filter $(DEB_HOST_ARCH_OS),linux))
 	LIBFUZZER_ENABLE=no
         $(info Libfuzzer disabled for $(DEB_HOST_ARCH_OS))
@@ -872,6 +873,7 @@ stamps/preconfigure:
 			-e "s|@POLLY_ARCHS@|$(sort $(foreach a,$(POLLY_NO_ARCHS),!$(a)))|g" \
 			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
 			-e "s|@ANY_ARCHS@|$(sort $(ANY_ARCHS))|g" \
+			-e "s|@LIBFUZZER_ARCHS@|$(sort $(LIBFUZZER_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \

@@ -1,6 +1,7 @@
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4) UNRELEASED; urgency=medium
 
   * Add support to disable the OCAML build for specific releases.
+  * Set explicit architecture list for libfuzzer-dev.
 
  -- Matthias Klose <doko@debian.org>  Thu, 30 Oct 2025 11:28:32 +0100
 
