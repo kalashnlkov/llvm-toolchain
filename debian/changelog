@@ -8,8 +8,12 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp3) UNRELEASED; 
     Let's collect symbols diffs first.
   * Move libomptarget library from libomp5 to liboffload-X.Y.
   * Update libomp5 symbols for 22.
+  * d/rules: New macro SLOPPY_BUILD to avoid build failures caused by
+    additional build artifacts or missing symbols.  Better to collect
+    that information in build logs and apply it in follow-up uploads.
+    Turn it on for architectures other than amd64 and arm64 for now.
 
- -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 22:50:40 +0100
+ -- Matthias Klose <doko@debian.org>  Thu, 30 Oct 2025 10:17:21 +0100
 
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp2) experimental; urgency=medium
 
