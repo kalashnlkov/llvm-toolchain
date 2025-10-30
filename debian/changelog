@@ -1,3 +1,9 @@
+llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
+
+  * Add support to disable the OCAML build for specific releases.
+
+ -- Matthias Klose <doko@debian.org>  Thu, 30 Oct 2025 11:30:47 +0100
+
 llvm-toolchain-21 (1:21.1.4-5) unstable; urgency=medium
 
   * debian/debian-llvm-testsuite.bats: Reformat and sort LIST.
