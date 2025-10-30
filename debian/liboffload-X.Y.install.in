@@ -1,0 +1,3 @@
+#!/usr/bin/dh-exec
+
+[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget*.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@

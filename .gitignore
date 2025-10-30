@@ -67,9 +67,12 @@ debian/man
 debian/tmp
 debian/usr
 
+# generated symbols files
 debian/libclang1-19.symbols
-debian/libllvm-19-ocaml-dev.META
 debian/libomp5.symbols
+debian/liboffload-19.symbols
+
+debian/libllvm-19-ocaml-dev.META
 debian/lldb-19.postinst
 debian/llvm-19-runtime.binfmt
 debian/llvm-19-runtime.binfmt.conf

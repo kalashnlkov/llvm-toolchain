@@ -1,0 +1,3 @@
+#! /usr/bin/dh-exec
+libomptarget.so.@LLVM_VERSION@.@LLVM_VERSION_MINOR@ #PACKAGE# #MINVER#
+ (symver)VERS1.0 1:19

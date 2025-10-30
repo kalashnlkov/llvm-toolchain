@@ -30,6 +30,7 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     [ Sylvestre Ledru ]
     * Ship liboffload in a new package.
   * debian/qualify-clang.sh: Reformat and sort LIST.
+  * Move libomptarget library from libomp5 to liboffload-X.Y.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 

@@ -682,7 +682,8 @@ Architecture: @OMP_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, liboffload-x.y
 Conflicts: liboffload-x.y
-Replaces: liboffload-x.y
+Breaks: libomp5 (<< 1:19.1.7-11)
+Replaces: liboffload-x.y, libomp5 (<< 1:19.1.7-11)
 Description: Offload Library
  The offload library facilitates efficient task distribution by offloading
  specific computational tasks from the CPU to alternative hardware accelerators
