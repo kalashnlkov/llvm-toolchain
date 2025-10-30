@@ -721,13 +721,22 @@ endif
 endif
 
 DH_OPTIONS = python3
-OCAML_ENABLE= no
-OCAML_ARCHS := amd64 arm64 ppc64el riscv64 s390x
-ifneq (,$(filter $(DEB_HOST_ARCH),$(OCAML_ARCHS)))
-# Enable OCAML for this arch.
-	OCAML_ENABLE=yes
+OCAML_ENABLE = no
+OCAML_ARCHS = amd64 arm64 ppc64el riscv64 s390x
+OCAML_RELEASES = stretch buster bullseye bookworm trixie forky \
+	precise trusty xenial bionic focal jammy noble plucky questing resolute
+ifneq (,$(filter $(DISTRO), $(OCAML_RELEASES)))
+  ifneq (,$(filter $(DEB_HOST_ARCH),$(OCAML_ARCHS)))
+  # Enable OCAML for this arch.
+	OCAML_ENABLE = yes
 	OCAML_STDLIB_DIR    ?= $(shell ocamlc -where)
 	DH_OPTIONS += ocaml
+	OCAML_BUILD_DEPS = ocaml-base [$(OCAML_ARCHS)] | ocaml-nox [$(OCAML_ARCHS)], \
+		ocaml-findlib [$(OCAML_ARCHS)], \
+		libctypes-ocaml-dev [$(OCAML_ARCHS)], \
+		dh-ocaml [$(OCAML_ARCHS)],
+  endif
+  OCAML_IN_RELEASE = yes
 endif
 
 LIBFUZZER_ENABLE=yes
@@ -852,6 +861,7 @@ stamps/preconfigure:
 			-e "s|@MULTILIB_ARCHS@|$(MULTILIB_ARCHS)|g" \
 			-e "s|@LLDB_ARCHS@|$(LLDB_ARCHS)|g" \
 			-e "s|@OCAML_ARCHS@|$(OCAML_ARCHS)|g" \
+			-e "s#@OCAML_BUILD_DEPS@#$(OCAML_BUILD_DEPS)#g" \
 			-e "s|@OMP_ARCHS@|$(OMP_ARCHS)|g" \
 			-e "s|@OFFLOAD_ARCHS@|$(OFFLOAD_ARCHS)|g" \
 			-e "s|@FLANG_ARCHS@|$(FLANG_ARCHS)|g" \
@@ -934,12 +944,12 @@ stamps/preconfigure:
 		sed -i -e "s|#grpc\ ||g" debian/libclang-$(LLVM_VERSION)-dev.install; \
 	fi
 
-ifeq ($(SKIP_COMMON_PACKAGES),yes)
-	@echo "Exclude common packages from the control file:"
-	python3 debian/remove-unbuilt --skip-common-packages debian/control debian/packages.common > debian/control.new
+	python3 debian/remove-unbuilt \
+		$(if $(filter yes, $(SKIP_COMMON_PACKAGES)),--skip-common-packages) \
+		$(if $(filter yes, $(OCAML_IN_RELEASE)),,--skip-ocaml-packages) \
+		debian/control debian/packages.common debian/packages.ocaml > debian/control.new
 	diff -u debian/control debian/control.new || true
 	mv debian/control.new debian/control
-endif
 
 	if ! dh_listpackages|grep -q clang-$(LLVM_VERSION); then \
 		echo "Could not find clang-$(LLVM_VERSION) in the list of packages"; \
@@ -2023,7 +2033,7 @@ override_dh_auto_clean:
 	for f in debian/*.in; do \
 	    f2=$$(echo $$f | sed 's/\.in$$//;s/X\.Y/$(LLVM_VERSION)/'); \
 	    case $$f2 in \
-		debian/control|debian/watch) \
+		debian/control|debian/watch|debian/packages.ocaml) \
 			echo "keep $$f2";; \
 		*) \
 			rm -f $$f2; \
