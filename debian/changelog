@@ -1,4 +1,4 @@
-llvm-toolchain-21 (1:21.1.4-5) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.4-5) unstable; urgency=medium
 
   * debian/debian-llvm-testsuite.bats: Reformat and sort LIST.
   * Move libomptarget library from libomp5 to liboffload-X.Y.
