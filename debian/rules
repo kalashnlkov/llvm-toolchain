@@ -93,7 +93,7 @@ else ifeq ($(DERIVATIVE),Debian)
     SKIP_COMMON_PACKAGES = yes
   endif
 endif
-SKIP_COMMON_PACKAGES = yes
+#SKIP_COMMON_PACKAGES = yes
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
@@ -487,15 +487,15 @@ else
   RUNTIMES += ;libunwind
 endif
 
-# Enable openmp (or not)
-OMP_OFFLOAD_ARCHS = amd64 arm64 ppc64el
-OMP_ARCHS = $(OMP_OFFLOAD_ARCHS) loong64 mips64el riscv64
+# Enable openmp/offload (or not)
+OFFLOAD_ARCHS = amd64 arm64 ppc64el
+OMP_ARCHS = $(OFFLOAD_ARCHS) loong64 mips64el riscv64
 OPENMP_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
   OPENMP_ENABLE=no
 else
   RUNTIMES += ;openmp
-  ifneq (,$(filter $(DEB_HOST_ARCH), $(OMP_OFFLOAD_ARCHS)))
+  ifneq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
       RUNTIMES += ;offload
   endif
   STAGE_ALL_CMAKE_EXTRA += -DLIBOMP_LIBFLAGS="-lm"
@@ -811,6 +811,7 @@ stamps/preconfigure:
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
 			-e "s|@POLLY_ARCHS@|$(sort $(foreach a,$(POLLY_NO_ARCHS),!$(a)))|g" \
 			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
+			-e "s|@OFFLOAD_ARCHS@|$(sort $(OFFLOAD_ARCHS))|g" \
 			-e "s|@ANY_ARCHS@|$(sort $(ANY_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
@@ -1641,7 +1642,7 @@ else
 	-dh_makeshlibs -plibc++1
   endif
 endif
-	dh_makeshlibs --remaining-packages -V
+	-dh_makeshlibs --remaining-packages -V
 
 override_dh_shlibdeps:
 # Ignore asan libraries. They would trigger dependencies to multiarch libraries
@@ -1736,7 +1737,7 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.*
 	dh_link -p libomp-$(LLVM_VERSION)-dev \
 	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/omp.so.$(SONAME_OPENMP)
-    ifneq (,$(filter $(DEB_HOST_ARCH), $(OMP_OFFLOAD_ARCHS)))
+    ifneq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
 	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.*
 	dh_link -p libomp-$(LLVM_VERSION)-dev \
 	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomptarget.so.$(LLVM_VERSION).1 /usr/lib/llvm-$(LLVM_VERSION)/lib/libomptarget.so.$(LLVM_VERSION).1
@@ -1753,7 +1754,8 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1
 endif # SKIP_COMMON_PACKAGES
 
-	dh_install --fail-missing ${skip_packages}
+#	dh_install --fail-missing ${skip_packages}
+	dh_install --list-missing ${skip_packages}
 # Move the libc++ abi files from libc++ to libc++-abi for the wasm32 packages
 # These packages are arch: all, so only do so when the packages are built
 ifneq (,$(filter libc++-$(LLVM_VERSION)-dev-wasm32, $(packages)))

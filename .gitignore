@@ -58,6 +58,7 @@ debian/*.links
 debian/*.lintian-overrides
 debian/*.oinfo.debhelper
 debian/*.olist.debhelper
+debian/*.p*.debhelper
 debian/*.manpages
 debian/*.substvars
 debian/.debhelper
@@ -114,6 +115,8 @@ debian/libllvm19
 debian/libllvmlibc-19-dev
 debian/libmlir-19-dev
 debian/libmlir-19
+debian/liboffload-19-dev
+debian/liboffload-19
 debian/libomp-19-dev
 debian/libomp-19-doc
 debian/libomp5

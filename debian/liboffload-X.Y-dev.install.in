@@ -1,0 +1,7 @@
+#!/usr/bin/dh-exec
+
+[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/bin/llvm-omp-device-info
+[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/bin/llvm-omp-kernel-replay
+
+[@OFFLOAD_ARCHS@] usr/bin/llvm-omp-device-info-@LLVM_VERSION@
+[@OFFLOAD_ARCHS@] usr/bin/llvm-omp-kernel-replay-@LLVM_VERSION@
