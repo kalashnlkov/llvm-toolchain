@@ -10,6 +10,8 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
     M-A: same, moving the real files to /usr/lib/<multiarch>.  Provide the
     symlinks in /usr/lib/llvm-X.Y/lib in the correspinding -dev packages.
     Addresses: #1116212.
+  * Revert parts of the SKIP_COMMON_PACKAGES changes, the move of the files
+    to another package and the breaks/replaces are not needed anymore.
 
  -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:09:20 +0100
 
