@@ -1,1 +1,10 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.so  /usr/lib/@DEB_HOST_MULTIARCH@/libc++abi.so
+# links inside /usr/lib/@DEB_HOST_MULTIARCH@
+usr/lib/@DEB_HOST_MULTIARCH@/libc++abi.so.1 usr/lib/@DEB_HOST_MULTIARCH@/libc++abi.so
+
+# links from LLVM libdir to /usr/lib/@DEB_HOST_MULTIARCH@
+usr/lib/@DEB_HOST_MULTIARCH@/libc++abi.so.1.0 usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.so.1.0
+usr/lib/@DEB_HOST_MULTIARCH@/libc++abi.a      usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.a
+
+# links inside LLVM libdir
+usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.so.1.0 usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.so.1
+usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.so.1   usr/lib/llvm-@LLVM_VERSION@/lib/libc++abi.so

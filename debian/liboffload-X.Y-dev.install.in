@@ -6,5 +6,6 @@
 [@OFFLOAD_ARCHS@] usr/bin/llvm-omp-device-info-@LLVM_VERSION@
 [@OFFLOAD_ARCHS@] usr/bin/llvm-omp-kernel-replay-@LLVM_VERSION@
 
-[@OFFLOAD_ARCHS@] /usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.devicertl.a
-[@OFFLOAD_ARCHS@] /usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget-*.bc
+[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.devicertl.a
+[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget-*.bc
+[@OFFLOAD_ARCHS@] usr/lib/llvm-19/lib/libomptarget.so

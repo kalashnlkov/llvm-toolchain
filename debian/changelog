@@ -43,6 +43,10 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     that information in build logs and apply it in follow-up uploads.
     Turn it on for architectures other than amd64 and arm64 for now.
   * Set explicit architecture list for libfuzzer-dev.
+  * Make the library packages libc++1, libc++abi1, libomp5 and llvm-libunwind1
+    M-A: same, moving the real files to /usr/lib/<multiarch>.  Provide the
+    symlinks in /usr/lib/llvm-X.Y/lib in the correspinding -dev packages.
+    Addresses: #1116212.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 
