@@ -37,6 +37,10 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     for the other architectures.
   * d/rules: New macro SMALL_DISK to remove intermediate files during the build.
     Turned on by default for buildd constraints.
+  * d/rules: New macro SLOPPY_BUILD to avoid build failures caused by
+    additional build artifacts or missing symbols.  Better to collect
+    that information in build logs and apply it in follow-up uploads.
+    Turn it on for architectures other than amd64 and arm64 for now.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 
