@@ -41,6 +41,7 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     additional build artifacts or missing symbols.  Better to collect
     that information in build logs and apply it in follow-up uploads.
     Turn it on for architectures other than amd64 and arm64 for now.
+  * Set explicit architecture list for libfuzzer-dev.
 
  -- Matthias Klose <doko@debian.org>  Wed, 29 Oct 2025 08:22:41 +0100
 
