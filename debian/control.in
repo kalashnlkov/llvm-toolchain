@@ -620,10 +620,10 @@ Section: libdevel
 Architecture: @OMP_ARCHS@
 Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Suggests: libomp-@LLVM_VERSION@-doc
-Breaks: libomp-dev (<< 3.7-1), @COMMON_OMP_REPLACES@
+Breaks: libomp-dev (<< 3.7-1), libomp5 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_OMP_REPLACES@
 Provides: libomp-x.y-dev
 Conflicts: libomp-x.y-dev
-Replaces: libomp-x.y-dev, @COMMON_OMP_REPLACES@
+Replaces: libomp-x.y-dev, libomp5 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_OMP_REPLACES@
 Description: LLVM OpenMP runtime - dev package
  The runtime is the part of the OpenMP implementation that your code is
  linked against, and that manages the multiple threads in an OpenMP program
@@ -631,6 +631,7 @@ Description: LLVM OpenMP runtime - dev package
 
 Package: libomp5
 Architecture: @OMP_ARCHS@
+Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: libomp-x.y
 Conflicts: libomp-x.y
@@ -690,6 +691,7 @@ Description: Offload Library
 Package: libc++1
 Section: libs
 Architecture: @ANY_ARCHS@
+Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Suggests: clang
@@ -717,8 +719,8 @@ Depends: libc++1 (>= ${binary:Version}), ${misc:Depends},
  libc++abi-@LLVM_VERSION@-dev (= ${binary:Version})
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
-Breaks: @COMMON_CXX_REPLACES@
-Replaces: libc++-x.y-dev, @COMMON_CXX_REPLACES@
+Breaks: libc++1 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_CXX_REPLACES@
+Replaces: libc++-x.y-dev, libc++1 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_CXX_REPLACES@
 Description: LLVM C++ Standard library (development files)
  libc++ is another implementation of the C++ standard library
  .
@@ -760,6 +762,7 @@ Description: LLVM C++ Standard library (WASI)
 Package: libc++abi1
 Section: libs
 Architecture: @ANY_ARCHS@
+Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: libc++abi-x.y
@@ -779,10 +782,10 @@ Package: libc++abi-@LLVM_VERSION@-dev
 Section: libdevel
 Architecture: @ANY_ARCHS@
 Depends: libc++abi1 (>= ${binary:Version}), ${misc:Depends}
-Breaks: libc++abi-dev (<= 44), @COMMON_CXXABI_REPLACES@
+Breaks: libc++abi-dev (<= 44), libc++abi1 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_CXXABI_REPLACES@
 Provides: libc++abi-x.y-dev
 Conflicts: libc++abi-x.y-dev
-Replaces: libc++abi-x.y-dev, @COMMON_CXXABI_REPLACES@
+Replaces: libc++abi-x.y-dev, libc++abi1 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_CXXABI_REPLACES@
 Description: LLVM low level support for a standard C++ library (development files)
  libc++abi is another implementation of low level support for a standard C++
  library.
@@ -853,6 +856,7 @@ Description: OpenCL C language implementation - development files
 Package: llvm-libunwind1
 Section: libs
 Architecture: @LIBUNWIND_ARCHS@
+Multi-Arch: same
 Depends: ${shlibs:Depends},
  ${misc:Depends}
 Provides: libunwind-x.y
@@ -875,8 +879,8 @@ Depends:
  llvm-libunwind1 (>= ${binary:Version})
 Provides: libunwind-dev, libunwind-x.y-dev
 Conflicts: libunwind-dev, libunwind-x.y-dev
-Breaks: @COMMON_UNWIND_REPLACES@
-Replaces: libunwind-dev, libunwind-x.y-dev, @COMMON_UNWIND_REPLACES@
+Breaks: llvm-libunwind1 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_UNWIND_REPLACES@
+Replaces: libunwind-dev, libunwind-x.y-dev, llvm-libunwind1 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4), @COMMON_UNWIND_REPLACES@
 Description: production-quality unwinder
  libunwind is a production-quality unwinder, with platform support for DWARF
  unwind info, SjLj, and ARM EHABI.

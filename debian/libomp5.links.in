@@ -1,2 +1,2 @@
 #!/usr/bin/dh-exec
-usr/lib/llvm-@LLVM_VERSION@/lib/libomp.so.5  /usr/lib/x86_64-linux-gnu/libomp.so.5
+# M-A: same: the links from the LLVM libdir to /usr/lib go to the -dev package

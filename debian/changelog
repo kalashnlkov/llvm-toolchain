@@ -3,8 +3,12 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4) UNRELEASED; 
   * Add support to disable the OCAML build for specific releases.
   * Set explicit architecture list for libfuzzer-dev.
   * Update libomp5 symbols for armhf.
+  * Make the library packages libc++1, libc++abi1, libomp5 and llvm-libunwind1
+    M-A: same, moving the real files to /usr/lib/<multiarch>.  Provide the
+    symlinks in /usr/lib/llvm-X.Y/lib in the correspinding -dev packages.
+    Addresses: #1116212.
 
- -- Matthias Klose <doko@debian.org>  Thu, 30 Oct 2025 11:28:32 +0100
+ -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:11:22 +0100
 
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp3) experimental; urgency=medium
 

@@ -1,10 +1,10 @@
 #!/usr/bin/dh-exec
 
-[@OFFLOAD_ARCHS@ mips64el riscv64] usr/lib/llvm-@LLVM_VERSION@/bin/llvm-offload-device-info
-[@OFFLOAD_ARCHS@ mips64el riscv64] usr/lib/llvm-@LLVM_VERSION@/bin/llvm-omp-kernel-replay
+usr/lib/llvm-@LLVM_VERSION@/bin/llvm-offload-device-info
+usr/lib/llvm-@LLVM_VERSION@/bin/llvm-omp-kernel-replay
 
-[@OFFLOAD_ARCHS@ mips64el riscv64] usr/bin/llvm-offload-device-info-@LLVM_VERSION@
-[@OFFLOAD_ARCHS@ mips64el riscv64] usr/bin/llvm-omp-kernel-replay-@LLVM_VERSION@
+usr/bin/llvm-offload-device-info-@LLVM_VERSION@
+usr/bin/llvm-omp-kernel-replay-@LLVM_VERSION@
 
 usr/lib/llvm-@LLVM_VERSION@/include/offload/OffloadAPI.h
 usr/lib/llvm-@LLVM_VERSION@/include/offload/OffloadPrint.hpp
