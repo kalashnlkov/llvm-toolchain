@@ -6,8 +6,12 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
     additional build artifacts or missing symbols.  Better to collect
     that information in build logs and apply it in follow-up uploads.
     Turn it on for architectures other than amd64 and arm64 for now.
+  * Make the library packages libc++1, libc++abi1, libomp5 and llvm-libunwind1
+    M-A: same, moving the real files to /usr/lib/<multiarch>.  Provide the
+    symlinks in /usr/lib/llvm-X.Y/lib in the correspinding -dev packages.
+    Addresses: #1116212.
 
- -- Matthias Klose <doko@debian.org>  Thu, 30 Oct 2025 11:30:47 +0100
+ -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:09:20 +0100
 
 llvm-toolchain-21 (1:21.1.4-5) unstable; urgency=medium
 
