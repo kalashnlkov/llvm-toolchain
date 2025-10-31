@@ -44,6 +44,7 @@ utils
 
 # build files
 build-llvm
+build-mingw
 build-wasm
 stamps
 usage-*.svg*
@@ -103,6 +104,7 @@ debian/libclang-cpp19-dev
 debian/libclang-cpp19
 debian/libclang-rt-19-dev-wasm32
 debian/libclang-rt-19-dev-wasm64
+debian/libclang-rt-19-dev-win
 debian/libclang-rt-19-dev
 debian/libclang1-19
 debian/libclc-19-dev
