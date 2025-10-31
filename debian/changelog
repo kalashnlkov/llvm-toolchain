@@ -12,6 +12,7 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
     Addresses: #1116212.
   * Revert parts of the SKIP_COMMON_PACKAGES changes, the move of the files
     to another package and the breaks/replaces are not needed anymore.
+  * Update libomp5 symbols for ppc64 and ppc64el.
 
  -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:09:20 +0100
 
