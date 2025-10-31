@@ -6,6 +6,7 @@ llvm-toolchain-19 (1:19.1.7-11) UNRELEASED; urgency=medium
     package names (eg, libc++1-19 -> libc++1). Upstream guarantees a stable
     ABI.
   * Never use libunwind for libc++abi.
+  * Build build compiler-rt for mingw-w64.
 
   [ Matthias Klose ]
   * Rename libunwind1 to llvm-libunwind1, the namespace is already taken
