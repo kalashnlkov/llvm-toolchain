@@ -8,4 +8,4 @@
 
 [@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.devicertl.a
 [@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget-*.bc
-[@OFFLOAD_ARCHS@] usr/lib/llvm-19/lib/libomptarget.so
+[@OFFLOAD_ARCHS@] usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.so
