@@ -97,12 +97,6 @@ endif
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
-  # First version that the common packages are not built anymore
-  COMMON_REPLACES_VERSION = 1:19.1.7-5
-  COMMON_CXX_REPLACES = libc++1 (<< $(COMMON_REPLACES_VERSION)),
-  COMMON_CXXABI_REPLACES = libc++abi1 (<< $(COMMON_REPLACES_VERSION)),
-  COMMON_OMP_REPLACES = libomp5 (<< $(COMMON_REPLACES_VERSION)),
-  COMMON_UNWIND_REPLACES = llvm-libunwind1 (<< $(COMMON_REPLACES_VERSION)),
 endif
 
 # some object files are removed for space constraints during the build
@@ -839,10 +833,6 @@ stamps/preconfigure:
 			-e "s|@PYTHON3@|$(PYTHON3)|g" \
 			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
 			-e "s|@COMMON_PKGS@|$(COMMON_PKGS)|g" \
-			-e "s|@COMMON_CXX_REPLACES@|$(COMMON_CXX_REPLACES)|g" \
-			-e "s|@COMMON_CXXABI_REPLACES@|$(COMMON_CXXABI_REPLACES)|g" \
-			-e "s|@COMMON_OMP_REPLACES@|$(COMMON_OMP_REPLACES)|g" \
-			-e "s|@COMMON_UNWIND_REPLACES@|$(COMMON_UNWIND_REPLACES)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
 		if grep -q -m 1 '^#! */.*bin/' $$f; then \
@@ -1781,39 +1771,6 @@ else
 	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
 endif
-
-ifeq ($(SKIP_COMMON_PACKAGES),yes)
-	: # removing the files from the common packages, and create symlinks in the
-	: # corresponding -dev packages.
-
-	: # libc++1
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.*
-	dh_link -p libc++-$(LLVM_VERSION)-dev \
-	  /usr/lib/$(DEB_HOST_MULTIARCH)/libc++.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.1.0 \
-	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++.so.1
-
-	: # libc++abi1
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.*
-	dh_link -p libc++abi-$(LLVM_VERSION)-dev \
-	  /usr/lib/$(DEB_HOST_MULTIARCH)/libc++abi.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.1.0 \
-	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libc++abi.so.1
-
-  ifneq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
-	: # libomp5
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.*
-	dh_link -p libomp-$(LLVM_VERSION)-dev \
-	  /usr/lib/$(DEB_HOST_MULTIARCH)/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/omp.so.$(SONAME_OPENMP)
-	: # FIXME, why is a libgomp symlink installed at all?
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libgomp.so.*
-	dh_link -p libomp-$(LLVM_VERSION)-dev \
-	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libomp.so.$(SONAME_OPENMP) /usr/lib/llvm-$(LLVM_VERSION)/lib/libgomp.so.1
-  endif
-	: # llvm-libunwind1
-	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.*
-	dh_link -p libunwind-$(LLVM_VERSION)-dev \
-	  /usr/lib/$(DEB_HOST_MULTIARCH)/libunwind.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1.0 \
-	  /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1.0 /usr/lib/llvm-$(LLVM_VERSION)/lib/libunwind.so.1
-endif # SKIP_COMMON_PACKAGES
 
 ifneq ($(SLOPPY_BUILD),yes)
 	dh_install --fail-missing ${skip_packages}
