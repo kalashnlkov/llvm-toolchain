@@ -109,7 +109,9 @@ endif
 
 # some object files are removed for space constraints during the build
 # uncomment to keep everything during a build
-SMALL_DISK = yes
+# a SMALL_DISK build is 15GB + <2GB in the parent directory, the full build
+# peaks out at 35GB + <2GB for the parent directory.
+#SMALL_DISK = yes
 
 # use sloppy builds to collect to
 #   - ignore additional build artifacts

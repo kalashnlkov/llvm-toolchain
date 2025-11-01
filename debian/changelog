@@ -18,8 +18,10 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
   * When not building the common packages,
     - Remove the files in these packages according to their .install file.
     - Add a build dependency on the libllvm<next version> package.
+  * d/rules: Don't remove the intermediate build files. This increases
+    the build form 15GB to 35GB, far lower than the 100GB buildd limit.
 
- -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:09:20 +0100
+ -- Matthias Klose <doko@debian.org>  Sat, 01 Nov 2025 22:12:59 +0100
 
 llvm-toolchain-21 (1:21.1.4-5) unstable; urgency=medium
 
