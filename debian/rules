@@ -104,7 +104,7 @@ endif
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
   # make sure the common packages exist for the new LLVM version
-  COMMON_PKGS += libllvm$(NEW_LLVM_VERSION),
+  NEXT_LIBLLVM_PKG = libllvm$(NEW_LLVM_VERSION),
 endif
 
 # some object files are removed for space constraints during the build
@@ -882,6 +882,7 @@ stamps/preconfigure:
 			-e "s|@PYTHON3@|$(PYTHON3)|g" \
 			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
 			-e "s|@COMMON_PKGS@|$(COMMON_PKGS)|g" \
+			-e "s|@NEXT_LIBLLVM_PKG@|$(NEXT_LIBLLVM_PKG)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
 		if grep -q -m 1 '^#! */.*bin/' $$f; then \
