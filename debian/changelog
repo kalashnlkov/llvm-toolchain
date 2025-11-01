@@ -1,6 +1,7 @@
 llvm-toolchain-19 (1:19.1.7-12) UNRELEASED; urgency=medium
 
   * Factor out BOLT_ARCHS and HWASAN_ARCHS.
+  * d/rules: Use POLLY_ARCHS instead of POLLY_NO_ARCHS.
 
  -- Matthias Klose <doko@debian.org>  Sat, 01 Nov 2025 12:19:03 +0100
 

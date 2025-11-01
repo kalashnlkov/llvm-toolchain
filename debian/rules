@@ -161,10 +161,6 @@ include /usr/share/dpkg/architecture.mk
 # Excluded are alpha, hppa, sh4 to avoid build attempts
 ANY_ARCHS := amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k \
 	mipsel mips64el powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-# Ubuntu currently has issues with variants
-ifeq ($(DERIVATIVE),Ubuntu)
-  ANY_ARCHS := any
-endif
 
 MULTILIB_ARCHS := amd64 i386 mips64 mips64el mipsel powerpc ppc64 s390x sparc sparc64 x32
 ifeq ($(DERIVATIVE),Ubuntu)
@@ -475,11 +471,9 @@ ifneq (,$(filter codecoverage,$(DEB_BUILD_OPTIONS)))
 endif
 
 # Enable polly (or not)
-POLLY_NO_ARCHS = hppa # macro must not be empty
+POLLY_ARCHS = $(ANY_ARCHS)
 POLLY_ENABLE=yes
-ifneq (,$(filter $(DEB_HOST_ARCH), $(POLLY_NO_ARCHS)))
-  POLLY_ENABLE=no
-else
+ifneq (,$(filter $(DEB_HOST_ARCH), $(POLLY_ARCHS)))
   PROJECTS+=;polly
 endif
 
@@ -822,7 +816,7 @@ stamps/preconfigure:
 			-e "s|@BINUTILS_GOLD_ARCHS@|$(sort $(BINUTILS_GOLD_ARCHS))|g" \
 			-e "s|@LLD_ARCHS@|$(sort $(LLD_ARCHS))|g" \
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
-			-e "s|@POLLY_ARCHS@|$(sort $(foreach a,$(POLLY_NO_ARCHS),!$(a)))|g" \
+			-e "s|@POLLY_ARCHS@|$(sort $(POLLY_ARCHS))|g" \
 			-e "s|@HWASAN_ARCHS@|$(sort $(HWASAN_ARCHS))|g" \
 			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
 			-e "s|@OFFLOAD_ARCHS@|$(sort $(OFFLOAD_ARCHS))|g" \
