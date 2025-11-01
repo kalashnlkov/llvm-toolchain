@@ -93,10 +93,14 @@ else ifeq ($(DERIVATIVE),Debian)
     SKIP_COMMON_PACKAGES = yes
   endif
 endif
-#SKIP_COMMON_PACKAGES = yes
+# set these when building without the common packages
+SKIP_COMMON_PACKAGES = yes
+NEW_LLVM_VERSION = 21
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
+  # make sure the common packages exist for the new LLVM version
+  COMMON_PKGS += libllvm$(NEW_LLVM_VERSION),
 endif
 
 # some object files are removed for space constraints during the build
@@ -1770,6 +1774,18 @@ ifneq (,$(filter libpolly-$(LLVM_VERSION)-dev, $(packages)))
 else
 	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
+endif
+
+# the removal implementation doesn't handle directories and architecture qualifiers ...
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+	: # removing files from the common packages
+	for p in $(subst $(COMMA),, $(COMMON_PKGS)); do \
+	  echo "===== removing files from common package $$p ====="; \
+	  for f in $$(awk '/^#|^ *$$/ {next} {print $$1}' debian/$$p.install); do \
+	    rm -vf debian/tmp/$$f; \
+	  done; \
+	  echo ''; \
+	done
 endif
 
 ifneq ($(SLOPPY_BUILD),yes)

@@ -51,8 +51,9 @@ llvm-toolchain-19 (1:19.1.7-11) experimental; urgency=medium
     to another package and the breaks/replaces are not needed anymore.
   * Factor out BOLT_ARCHS and HWASAN_ARCHS.
   * d/rules: Use POLLY_ARCHS instead of POLLY_NO_ARCHS.
+  * Don't build the common library packages.
 
- -- Matthias Klose <doko@debian.org>  Sat, 01 Nov 2025 12:55:36 +0100
+ -- Matthias Klose <doko@debian.org>  Sat, 01 Nov 2025 18:37:56 +0100
 
 llvm-toolchain-19 (1:19.1.7-10) unstable; urgency=medium
 
