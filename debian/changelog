@@ -9,6 +9,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4) UNRELEASED; 
     Addresses: #1116212.
   * Revert parts of the SKIP_COMMON_PACKAGES changes, the move of the files
     to another package and the breaks/replaces are not needed anymore.
+  * d/rules: Use POLLY_ARCHS instead of POLLY_NO_ARCHS.
 
  -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:11:22 +0100
 
