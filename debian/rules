@@ -97,10 +97,14 @@ else ifeq ($(DERIVATIVE),Debian)
     SKIP_COMMON_PACKAGES = yes
   endif
 endif
+# set these two when building without the common packages
 #SKIP_COMMON_PACKAGES = yes
+#NEW_LLVM_VERSION = 22
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
+  # make sure the common packages exist for the new LLVM version
+  NEXT_LIBLLVM_PKG = libllvm$(NEW_LLVM_VERSION),
 endif
 
 # some object files are removed for space constraints during the build
@@ -878,6 +882,7 @@ stamps/preconfigure:
 			-e "s|@PYTHON3@|$(PYTHON3)|g" \
 			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
 			-e "s|@COMMON_PKGS@|$(COMMON_PKGS)|g" \
+			-e "s|@NEXT_LIBLLVM_PKG@|$(NEXT_LIBLLVM_PKG)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
 		if grep -q -m 1 '^#! */.*bin/' $$f; then \
@@ -1817,6 +1822,17 @@ ifneq (,$(filter libpolly-$(LLVM_VERSION)-dev, $(packages)))
 else
 	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
+endif
+
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+	: # removing files from the common packages
+	for p in $(subst $(COMMA),, $(COMMON_PKGS)); do \
+	  echo "===== removing files from common package $$p ====="; \
+	  for f in $$(sed -e 's/^ *\[[^]]*\] *//' debian/$$p.install | awk '/^#|^ *$$/ {next} {print $$1}'); do \
+	    rm -vfr debian/tmp/$$f; \
+	  done; \
+	  echo ''; \
+	done
 endif
 
 	: # FIXME: test build, using --list-missing

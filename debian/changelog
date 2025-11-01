@@ -15,6 +15,9 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
   * Update libomp5 symbols for ppc64 and ppc64el.
   * d/rules: Use POLLY_ARCHS instead of POLLY_NO_ARCHS.
   * Factor out BOLT_ARCHS and HWASAN_ARCHS.
+  * When not building the common packages,
+    - Remove the files in these packages according to their .install file.
+    - Add a build dependency on the libllvm<next version> package.
 
  -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:09:20 +0100
 
