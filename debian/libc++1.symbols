@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 1:19.1 amd64
-libc++.so.1 libc++1 #MINVER#
+libc++.so.1 #PACKAGE# #MINVER#
  _ZNKSt12bad_any_cast4whatEv@Base 1:19.1
  _ZNKSt12experimental15fundamentals_v112bad_any_cast4whatEv@Base 1:19.1
  _ZNKSt16nested_exception14rethrow_nestedEv@Base 1:19.1

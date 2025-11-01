@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 1:19.1 amd64
-libc++abi.so.1 libc++abi1 #MINVER#
+libc++abi.so.1 #PACKAGE# #MINVER#
  _ZNKSt10bad_typeid4whatEv@Base 1:19.1
  _ZNKSt11logic_error4whatEv@Base 1:19.1
  _ZNKSt13bad_exception4whatEv@Base 1:19.1
