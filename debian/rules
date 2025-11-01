@@ -439,7 +439,8 @@ ifeq ($(LLVM_SPIRV_INSTALLED),yes)
 	LIBCLC_LLVM_SPIRV = -DLLVM_SPIRV=$(LLVM_SPIRV)
 endif
 
-ifneq (,$(filter bolt-$(LLVM_VERSION), $(packages)))
+BOLT_ARCHS = amd64 arm64
+ifneq (,$(filter $(DEB_HOST_ARCH),$(BOLT_ARCHS)))
     PROJECTS += ;bolt
 endif
 
@@ -568,6 +569,9 @@ ifneq (,$(filter $(DEB_HOST_ARCH),$(LLDB_ARCHS)))
 	STAGE_ALL_CMAKE_EXTRA += -DLLDB_ENABLE_LUA=OFF
 	PROJECTS+=;lldb
 endif
+
+# See compiler-rt/cmake/Modules/AllSupportedArchDefs.cmake / HWASAN_SUPPORTED_ARCH
+HWASAN_ARCHS = amd64 arm64 i386 riscv64 x32
 
 LLD_ARCHS := amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
 # some lld archs are unusable for the bootstrap
@@ -819,10 +823,12 @@ stamps/preconfigure:
 			-e "s|@LLD_ARCHS@|$(sort $(LLD_ARCHS))|g" \
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
 			-e "s|@POLLY_ARCHS@|$(sort $(foreach a,$(POLLY_NO_ARCHS),!$(a)))|g" \
+			-e "s|@HWASAN_ARCHS@|$(sort $(HWASAN_ARCHS))|g" \
 			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
 			-e "s|@OFFLOAD_ARCHS@|$(sort $(OFFLOAD_ARCHS))|g" \
 			-e "s|@ANY_ARCHS@|$(sort $(ANY_ARCHS))|g" \
 			-e "s|@LIBFUZZER_ARCHS@|$(sort $(LIBFUZZER_ARCHS))|g" \
+			-e "s|@BOLT_ARCHS@|$(sort $(BOLT_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
