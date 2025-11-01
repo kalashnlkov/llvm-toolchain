@@ -14,6 +14,7 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
     to another package and the breaks/replaces are not needed anymore.
   * Update libomp5 symbols for ppc64 and ppc64el.
   * d/rules: Use POLLY_ARCHS instead of POLLY_NO_ARCHS.
+  * Factor out BOLT_ARCHS and HWASAN_ARCHS.
 
  -- Matthias Klose <doko@debian.org>  Fri, 31 Oct 2025 19:09:20 +0100
 
