@@ -495,6 +495,9 @@ ifeq (,$(filter $(DEB_HOST_ARCH), $(LIBUNWIND_ARCHS)))
 else
   RUNTIMES += ;libunwind
 endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_PKGS := $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_PKGS))
+endif
 
 # Enable openmp/offload (or not)
 OFFLOAD_ARCHS = amd64 arm64 ppc64el
@@ -508,6 +511,9 @@ else
       RUNTIMES += ;offload
   endif
   STAGE_ALL_CMAKE_EXTRA += -DLIBOMP_LIBFLAGS="-lm"
+endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_PKGS := $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_PKGS))
 endif
 
 # Do not install objects
