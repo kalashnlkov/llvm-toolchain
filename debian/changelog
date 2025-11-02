@@ -2,6 +2,9 @@ llvm-toolchain-19 (1:19.1.7-12) UNRELEASED; urgency=medium
 
   * d/rules: Don't remove the intermediate build files. This increases
     the build form 15GB to 35GB, far lower than the 100GB buildd limit.
+  * llvm-X.Y-dev: Create a debian_config.mk Makefile snippet to record
+    component builds for every architecture.  Used by llvm-defaults to
+    avoid hard-coding these again.
 
  -- Matthias Klose <doko@debian.org>  Sun, 02 Nov 2025 21:15:18 +0100
 
