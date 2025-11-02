@@ -1,4 +1,4 @@
-llvm-toolchain-19 (1:19.1.7-12) UNRELEASED; urgency=medium
+llvm-toolchain-19 (1:19.1.7-12) experimental; urgency=medium
 
   * d/rules: Don't remove the intermediate build files. This increases
     the build form 15GB to 35GB, far lower than the 100GB buildd limit.
@@ -7,7 +7,7 @@ llvm-toolchain-19 (1:19.1.7-12) UNRELEASED; urgency=medium
     avoid hard-coding these again.
   * Fix build dependencies when not building the common library packages.
 
- -- Matthias Klose <doko@debian.org>  Sun, 02 Nov 2025 21:15:18 +0100
+ -- Matthias Klose <doko@debian.org>  Sun, 02 Nov 2025 21:41:53 +0100
 
 llvm-toolchain-19 (1:19.1.7-11) experimental; urgency=medium
 
