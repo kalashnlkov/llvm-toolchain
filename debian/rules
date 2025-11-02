@@ -493,6 +493,9 @@ BOLT_ARCHS = amd64 arm64
 ifneq (,$(filter $(DEB_HOST_ARCH),$(BOLT_ARCHS)))
     PROJECTS += ;bolt
 endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_PKGS := $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_PKGS))
+endif
 
 # Architectures where libc is enabled
 LIBC_ARCHS := amd64 arm64 armhf
@@ -515,6 +518,9 @@ ifneq (,$(filter libllvmlibc-$(LLVM_VERSION)-dev, $(packages)))
     else
         LLVM_LIBC_ENABLE=no
     endif
+endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_PKGS := $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_PKGS))
 endif
 
 ifneq ($(LLVM_LIBC_ENABLE),no)
