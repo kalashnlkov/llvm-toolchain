@@ -1870,6 +1870,31 @@ endif
 	  done; \
 	fi
 
+# create a debian_config.mk file to use in llvm-defaults
+# avoids hard-coding the architectures for various packages
+# CLANG_RT_ARCHS is used in llvm-defaults, but not here ... set it to ANY_ARCHS
+	mkdir -p debian/llvm-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/share
+	( \
+	  echo '# record component builds for every architecture'; \
+	  echo 'ANY_ARCHS           = $(ANY_ARCHS)'; \
+	  echo 'BINUTILS_ARCHS      = $(BINUTILS_ARCHS)'; \
+	  echo 'BINUTILS_GOLD_ARCHS = $(BINUTILS_GOLD_ARCHS)'; \
+	  echo 'BOLT_ARCHS          = $(BOLT_ARCHS)'; \
+	  echo 'CLANG_RT_ARCHS      = $(ANY_ARCHS)'; \
+	  echo 'FLANG_ARCHS         = $(FLANG_ARCHS)'; \
+	  echo 'HWASAN_ARCHS        = $(HWASAN_ARCHS)'; \
+	  echo 'LIBFUZZER_ARCHS     = $(LIBFUZZER_ARCHS)'; \
+	  echo 'LIBUNWIND_ARCHS     = $(LIBUNWIND_ARCHS)'; \
+	  echo 'LLD_ARCHS           = $(LLD_ARCHS)'; \
+	  echo 'LLDB_ARCHS          = $(LLDB_ARCHS)'; \
+	  echo 'MULTILIB_ARCHS      = $(MULTILIB_ARCHS)'; \
+	  echo 'OCAML_ARCHS         = $(OCAML_ARCHS)'; \
+	  echo 'OFFLOAD_ARCHS       = $(OFFLOAD_ARCHS)'; \
+	  echo 'OMP_ARCHS           = $(OMP_ARCHS)'; \
+	  echo 'POLLY_ARCHS         = $(POLLY_ARCHS)'; \
+	) > debian/llvm-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/share/debian_config.mk
+
+
 stamps/repack_a_llvm_ir:
 ifeq (${LTO_ENABLE},yes)
 # with LTO, .a contains llvm ir instead of native code. So, recompile them
