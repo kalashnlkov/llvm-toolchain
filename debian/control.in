@@ -5,7 +5,7 @@ Rules-Requires-Root: no
 Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
 Uploaders: Sylvestre Ledru <sylvestre@debian.org>, Gianfranco Costamagna <locutusofborg@debian.org>
 Build-Depends: debhelper (>= 11.0), cmake, ninja-build,
-    chrpath, texinfo, sharutils, @COMMON_PKGS@ @NEXT_LIBLLVM_PKG@
+    chrpath, texinfo, sharutils, @COMMON_BUILD_DEPS@ @NEXT_LIBLLVM_PKG@
     libelf-dev,
     libffi-dev,
     lsb-release, patchutils, diffstat, xz-utils, python3-dev,

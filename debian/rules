@@ -102,7 +102,8 @@ endif
 #NEW_LLVM_VERSION = 22
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
-  COMMON_PKGS := $(foreach p,$(shell cat debian/packages.common),$(p)$(COMMA))
+  COMMON_PKGS := $(shell cat debian/packages.common)
+  COMMON_BUILD_DEPS := $(foreach p,$(COMMON_PKGS),$(p)$(COMMA))
   # make sure the common packages exist for the new LLVM version
   NEXT_LIBLLVM_PKG = libllvm$(NEW_LLVM_VERSION),
 endif
@@ -494,7 +495,7 @@ ifneq (,$(filter $(DEB_HOST_ARCH),$(BOLT_ARCHS)))
     PROJECTS += ;bolt
 endif
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
-  COMMON_PKGS := $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_PKGS))
+  COMMON_BUILD_DEPS := $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
 # Architectures where libc is enabled
@@ -520,7 +521,7 @@ ifneq (,$(filter libllvmlibc-$(LLVM_VERSION)-dev, $(packages)))
     endif
 endif
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
-  COMMON_PKGS := $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_PKGS))
+  COMMON_BUILD_DEPS := $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
 ifneq ($(LLVM_LIBC_ENABLE),no)
@@ -889,7 +890,7 @@ stamps/preconfigure:
 			-e "s|@LLVM_VERSION@|$(LLVM_VERSION)|g" \
 			-e "s|@PYTHON3@|$(PYTHON3)|g" \
 			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
-			-e "s|@COMMON_PKGS@|$(COMMON_PKGS)|g" \
+			-e "s|@COMMON_BUILD_DEPS@|$(COMMON_BUILD_DEPS)|g" \
 			-e "s|@NEXT_LIBLLVM_PKG@|$(NEXT_LIBLLVM_PKG)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
