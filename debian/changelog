@@ -21,6 +21,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4) UNRELEASED; 
     avoid hard-coding these again.
   * Fix build dependencies when not building the common library packages.
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
+  * d/rules: Build again omp on mips64el and riscv64, as done in 19.
 
  -- Matthias Klose <doko@debian.org>  Sat, 01 Nov 2025 18:44:24 +0100
 
