@@ -27,6 +27,7 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
     Let the buildds collect the symbols for the other architectures.
   * Fix build dependencies when not building the common library packages.
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
+  * d/rules: Build again omp on mips64el and ppc64, as done in 19.
 
  -- Matthias Klose <doko@debian.org>  Sun, 02 Nov 2025 22:12:46 +0100
 
