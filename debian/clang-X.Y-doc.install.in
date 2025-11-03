@@ -1,2 +1,2 @@
-usr/lib/llvm-@LLVM_VERSION@/share/clang-doc/
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/share/clang-doc/
 

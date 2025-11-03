@@ -1,17 +1,15 @@
 #!/usr/bin/dh-exec
 
-/usr/lib/llvm-@LLVM_VERSION@/lib/libomp.so   usr/lib/@DEB_HOST_MULTIARCH@/
-/usr/lib/llvm-@LLVM_VERSION@/lib/libiomp5.so usr/lib/@DEB_HOST_MULTIARCH@/
-# Rationale for these two?
-/usr/lib/llvm-@LLVM_VERSION@/lib/libgomp.so.1
-/usr/lib/llvm-@LLVM_VERSION@/lib/libgomp.so
+/usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/include/omp*.h
+/usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/libgomp.so
+/usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/libiomp5.so
+/usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/libomp*.so
+[!armhf !mips64el] /usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/libarcher_static.a
+[!armhf !mips64el] /usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/libarcher.so
 
-[!i386] /usr/lib/llvm-@LLVM_VERSION@/lib/libompd.so
+#[@OFFLOAD_ARCHS@] usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/*/libompdevice.a
+#[@OFFLOAD_ARCHS@] usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/*/libomptarget-*.bc
 
-/usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/include/omp*.h
-[!armhf !mips64el] /usr/lib/llvm-@LLVM_VERSION@/lib/libarcher_static.a
-[!armhf !mips64el] /usr/lib/llvm-@LLVM_VERSION@/lib/libarcher.so
+usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/lib/cmake/openmp/*.cmake
 
-usr/lib/llvm-@LLVM_VERSION@/lib/cmake/openmp/*.cmake
-
-[!armhf !hurd-amd64] usr/lib/llvm-@LLVM_VERSION@/share/gdb/python/ompd/
+[!armhf !hurd-amd64] usr/lib/@DEB_HOST_MULTIARCH@/llvm-@LLVM_VERSION@/share/gdb/python/ompd/
