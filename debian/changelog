@@ -3,6 +3,7 @@ llvm-toolchain-19 (1:19.1.7-13) UNRELEASED; urgency=medium
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
   * d/rules: Really separate the definition of OMP_ARCHS and OFFLOAD_ARCHS.
   * d/control.in: Fix architectures for offload packages.
+  * Install asan_symbolize in clang-tools, same as hwasan_sybolize.
 
  -- Matthias Klose <doko@debian.org>  Mon, 03 Nov 2025 08:00:27 +0100
 
