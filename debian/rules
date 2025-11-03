@@ -500,9 +500,8 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_BUILD_DEPS := $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
-# Enable openmp/offload (or not)
-OFFLOAD_ARCHS = amd64 arm64 ppc64el
-OMP_ARCHS = $(OFFLOAD_ARCHS) loong64 mips64el riscv64
+# Enable openmp (or not)
+OMP_ARCHS =  amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64
 OPENMP_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
   OPENMP_ENABLE=no
@@ -516,6 +515,9 @@ endif
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
   COMMON_BUILD_DEPS := $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
+
+# Enable offload (or not), independent of openmp
+OFFLOAD_ARCHS = amd64 arm64 ppc64el
 
 # Do not install objects
 STAGE_ALL_CMAKE_EXTRA += -DMLIR_INSTALL_AGGREGATE_OBJECTS=OFF
