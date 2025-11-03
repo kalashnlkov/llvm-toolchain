@@ -29,6 +29,7 @@ llvm-toolchain-21 (1:21.1.4-6) UNRELEASED; urgency=medium
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
   * d/rules: Build again omp on mips64el and ppc64, as done in 19.
   * Install asan_symbolize in clang-tools, same as hwasan_sybolize.
+  * Update libc++1 and libc++abi1 symbols files for all architectures.
 
  -- Matthias Klose <doko@debian.org>  Sun, 02 Nov 2025 22:12:46 +0100
 
