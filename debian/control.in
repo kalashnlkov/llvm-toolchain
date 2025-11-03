@@ -66,6 +66,8 @@ Package: clang-tools-@LLVM_VERSION@
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-@LLVM_VERSION@ (= ${binary:Version}),
  python3
+Breaks: clang-@LLVM_VERSION@ (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)
+Replaces: clang-@LLVM_VERSION@ (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)
 Description: clang-based tools for C/C++ developments
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the

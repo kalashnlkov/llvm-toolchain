@@ -66,6 +66,8 @@ Package: clang-tools-22
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-22 (= ${binary:Version}),
  python3
+Breaks: clang-22 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)
+Replaces: clang-22 (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)
 Description: clang-based tools for C/C++ developments
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the
