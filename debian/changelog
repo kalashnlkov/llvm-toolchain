@@ -1,3 +1,9 @@
+llvm-toolchain-19 (1:19.1.7-13) UNRELEASED; urgency=medium
+
+  * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
+
+ -- Matthias Klose <doko@debian.org>  Mon, 03 Nov 2025 08:00:27 +0100
+
 llvm-toolchain-19 (1:19.1.7-12) experimental; urgency=medium
 
   * d/rules: Don't remove the intermediate build files. This increases
