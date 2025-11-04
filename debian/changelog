@@ -1,6 +1,8 @@
 llvm-toolchain-19 (1:19.1.7-13ubuntu1) UNRELEASED; urgency=medium
 
   * Fix installation of the asan_symbolize binary.
+  * Rename the python extension ompdModule.so to one with the
+    architecture specific extension.
 
  -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 20:45:28 +0100
 

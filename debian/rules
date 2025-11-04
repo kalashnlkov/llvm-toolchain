@@ -1649,6 +1649,11 @@ endif
 	if test "$(LLDB_PYTHON_ENABLE)" = no; then \
 		echo "" > debian/python3-lldb-$(LLVM_VERSION).install; \
 	fi
+# rename the ompd.so python extension, plus the whole thing shouldn't go to share ...
+	if [ -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/gdb/python/ompd/ompdModule.so ]; then \
+	  mv $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/gdb/python/ompd/ompdModule.so \
+	    $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/gdb/python/ompd/ompdModule$(PY_EXT_SUFFIX); \
+	fi
 
 # Remove some mlir example
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libMyExtensionCh*.a
