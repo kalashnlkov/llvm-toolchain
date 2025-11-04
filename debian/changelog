@@ -1,3 +1,9 @@
+llvm-toolchain-19 (1:19.1.7-13ubuntu1) UNRELEASED; urgency=medium
+
+  * Fix installation of the asan_symbolize binary.
+
+ -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 20:45:28 +0100
+
 llvm-toolchain-19 (1:19.1.7-13) experimental; urgency=medium
 
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.

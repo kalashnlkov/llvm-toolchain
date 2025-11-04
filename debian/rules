@@ -1464,7 +1464,7 @@ endif
 
 	mkdir -p debian/clang-tools-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/bin/
 	cp compiler-rt/lib/asan/scripts/asan_symbolize.py \
-		debian/clang-$(LLVM_VERSION)-tools/usr/lib/llvm-$(LLVM_VERSION)/bin/asan_symbolize
+		debian/clang-tools-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/bin/asan_symbolize
 	dh_link -p clang-tools-$(LLVM_VERSION) \
 		/usr/lib/llvm-$(LLVM_VERSION)/bin/asan_symbolize /usr/bin/asan_symbolize-$(LLVM_VERSION)
 
