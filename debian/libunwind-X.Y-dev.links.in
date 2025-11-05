@@ -1,8 +1,8 @@
 # links from LLVM libdir to /usr/lib/@DEB_HOST_MULTIARCH@
-usr/lib/@DEB_HOST_MULTIARCH@/libunwind.a         usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.a
+usr/lib/@DEB_HOST_MULTIARCH@/libunwind.a         @LLVM_DIR@/lib/libunwind.a
 # this one is not in the runtime package to make it M-A: same
-usr/lib/@DEB_HOST_MULTIARCH@/libunwind.so.1.0    usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.so.1.0
+usr/lib/@DEB_HOST_MULTIARCH@/libunwind.so.1.0    @LLVM_DIR@/lib/libunwind.so.1.0
 
 # links inside LLVM libdir
-usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.so.1.0 usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.so.1
-usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.so.1   usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.so
+@LLVM_DIR@/lib/libunwind.so.1.0 @LLVM_DIR@/lib/libunwind.so.1
+@LLVM_DIR@/lib/libunwind.so.1   @LLVM_DIR@/lib/libunwind.so

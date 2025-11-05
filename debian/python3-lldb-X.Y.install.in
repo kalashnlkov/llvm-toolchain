@@ -1,1 +1,1 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/python3*/*-packages/lldb/
+@LLVM_DIR@/lib/python3*/*-packages/lldb/

@@ -27,6 +27,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp4) UNRELEASED; 
   * d/rules: Use a d/shlibs.local file when not building the common libraries.
   * Rename the python extension ompdModule.so to one with the
     architecture specific extension.
+  * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_DIR.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 01:23:12 +0100
 

@@ -1,2 +1,2 @@
 usr/lib/pkgconfig/libclc.pc
-libclc/check_external_funcs.sh usr/lib/llvm-@LLVM_VERSION@/share/libclc
+libclc/check_external_funcs.sh @LLVM_DIR@/share/libclc

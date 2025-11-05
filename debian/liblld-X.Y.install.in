@@ -1,7 +1,7 @@
-#usr/lib/llvm-@LLVM_VERSION@/lib/liblld-@LLVM_VERSION@.so.1 /usr/lib/@DEB_HOST_MULTIARCH@/
-usr/lib/llvm-@LLVM_VERSION@/lib/liblldELF.a
-usr/lib/llvm-@LLVM_VERSION@/lib/liblldMachO.a
-usr/lib/llvm-@LLVM_VERSION@/lib/liblldCOFF.a
-usr/lib/llvm-@LLVM_VERSION@/lib/liblldMinGW.a
-usr/lib/llvm-@LLVM_VERSION@/lib/liblldCommon.a
-usr/lib/llvm-@LLVM_VERSION@/lib/liblldWasm.a
+#@LLVM_DIR@/lib/liblld-@LLVM_VERSION@.so.1 /usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_DIR@/lib/liblldELF.a
+@LLVM_DIR@/lib/liblldMachO.a
+@LLVM_DIR@/lib/liblldCOFF.a
+@LLVM_DIR@/lib/liblldMinGW.a
+@LLVM_DIR@/lib/liblldCommon.a
+@LLVM_DIR@/lib/liblldWasm.a
