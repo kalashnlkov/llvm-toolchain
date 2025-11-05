@@ -495,9 +495,6 @@ BOLT_ARCHS = amd64 arm64
 ifneq (,$(filter $(DEB_HOST_ARCH),$(BOLT_ARCHS)))
     PROJECTS += ;bolt
 endif
-ifeq ($(SKIP_COMMON_PACKAGES),yes)
-  COMMON_BUILD_DEPS = $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_BUILD_DEPS))
-endif
 
 # Architectures where libc is enabled
 LIBC_ARCHS := amd64 arm64 armhf
@@ -520,9 +517,6 @@ ifneq (,$(filter libllvmlibc-$(LLVM_VERSION)-dev, $(packages)))
     else
         LLVM_LIBC_ENABLE=no
     endif
-endif
-ifeq ($(SKIP_COMMON_PACKAGES),yes)
-  COMMON_BUILD_DEPS = $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
 ifneq ($(LLVM_LIBC_ENABLE),no)
@@ -564,6 +558,9 @@ ifeq (,$(filter $(DEB_HOST_ARCH), $(LIBUNWIND_ARCHS)))
 else
   RUNTIMES += ;libunwind
 endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_BUILD_DEPS = $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_BUILD_DEPS))
+endif
 
 # Enable openmp (or not)
 OMP_ARCHS = amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
@@ -573,6 +570,9 @@ ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
 else
   RUNTIMES += ;openmp
   STAGE_ALL_CMAKE_EXTRA += -DLIBOMP_LIBFLAGS="-lm"
+endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_BUILD_DEPS = $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
 # Enable offloading (or not)
