@@ -1743,6 +1743,9 @@ endif
 # anymore with the point releases (X.Y.1, Y.Y.2, ...)
 LLVM_RELEASE := $(LLVM_EPOCH)$(LLVM_VERSION).$(LLVM_VERSION_MINOR).0
 override_dh_makeshlibs:
+ifeq ($(SLOPPY_BUILD),yes)
+	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_makeshlibs'
+endif
 ifneq (,$(findstring ~,$(PKG_VERSION)))
 	: # all in one call, to get results for all in case of mismatches
 	dh_makeshlibs \
@@ -1780,6 +1783,9 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	echo 'libunwind 1 llvm-libunwind1 (>= 1:$(LLVM_VERSION).1)' >> debian/shlibs.common
   endif
 	cat debian/shlibs.common >> debian/shlibs.local
+endif
+ifeq ($(SLOPPY_BUILD),yes)
+	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_shlibdeps'
 endif
 # Ignore asan libraries. They would trigger dependencies to multiarch libraries
 	$(ign_fail)dh_shlibdeps -l$(DEB_INST)/$(LLVM_DIR)/lib/ \
@@ -1871,6 +1877,7 @@ ifneq ($(SLOPPY_BUILD),yes)
 	dh_install --fail-missing ${skip_packages}
 else
 	: # don't fail on additional build artifacts, let the build continue
+	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_install'
 	dh_install --list-missing ${skip_packages}
 endif
 

@@ -1,3 +1,9 @@
+llvm-toolchain-21 (1:21.1.4-9) UNRELEASED; urgency=medium
+
+  * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
+
+ -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:29:13 +0100
+
 llvm-toolchain-21 (1:21.1.4-8) unstable; urgency=medium
 
   * d/rules: Move OMP_ARCHS and LIBUNWIND_ARCHS macro usage after definition.
