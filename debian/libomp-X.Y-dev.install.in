@@ -4,7 +4,7 @@
 /@LLVM_DIR@/lib/libiomp5.so usr/lib/@DEB_HOST_MULTIARCH@/
 /@LLVM_DIR@/lib/libgomp.so
 
-[!i386] /@LLVM_DIR@/lib/libompd.so
+[!armhf !i386] /@LLVM_DIR@/lib/libompd.so
 
 /@LLVM_DIR@/lib/clang/@LLVM_VERSION@/include/omp*.h
 [!armhf !mips64el] /@LLVM_DIR@/lib/libarcher_static.a

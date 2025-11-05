@@ -10,6 +10,7 @@ llvm-toolchain-19 (1:19.1.7-15) UNRELEASED; urgency=medium
     architecture specific extension.
   * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_DIR.
   * d/rules: Move OFFLOAD_ARCHS macros usage after definition.
+  * ompd is not available on armhf.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 02:11:46 +0100
 
