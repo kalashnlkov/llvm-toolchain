@@ -1,1 +1,1 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/libllvmlibc.a
+@LLVM_DIR@/lib/libllvmlibc.a

@@ -1,9 +1,9 @@
-usr/lib/llvm-@LLVM_VERSION@/include/mlir-c/
-usr/lib/llvm-@LLVM_VERSION@/include/mlir/
-usr/lib/llvm-@LLVM_VERSION@/lib/cmake/mlir/
+@LLVM_DIR@/include/mlir-c/
+@LLVM_DIR@/include/mlir/
+@LLVM_DIR@/lib/cmake/mlir/
 
-usr/lib/llvm-@LLVM_VERSION@/lib/libMLIR.so
-usr/lib/llvm-@LLVM_VERSION@/lib/libMLIR*.a
-usr/lib/llvm-@LLVM_VERSION@/lib/libmlir*.so
-#usr/lib/llvm-@LLVM_VERSION@/lib/libmlir_*.a
-usr/lib/llvm-@LLVM_VERSION@/lib/libMLIRExecutionEngineShared.so
+@LLVM_DIR@/lib/libMLIR.so
+@LLVM_DIR@/lib/libMLIR*.a
+@LLVM_DIR@/lib/libmlir*.so
+#@LLVM_DIR@/lib/libmlir_*.a
+@LLVM_DIR@/lib/libMLIRExecutionEngineShared.so

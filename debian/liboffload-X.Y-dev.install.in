@@ -1,15 +1,15 @@
 #!/usr/bin/dh-exec
 
-usr/lib/llvm-@LLVM_VERSION@/bin/llvm-offload-device-info
-usr/lib/llvm-@LLVM_VERSION@/bin/llvm-omp-kernel-replay
+@LLVM_DIR@/bin/llvm-offload-device-info
+@LLVM_DIR@/bin/llvm-omp-kernel-replay
 
 usr/bin/llvm-offload-device-info-@LLVM_VERSION@
 usr/bin/llvm-omp-kernel-replay-@LLVM_VERSION@
 
-usr/lib/llvm-@LLVM_VERSION@/lib/*/libompdevice.a
-usr/lib/llvm-@LLVM_VERSION@/lib/*/libomptarget-*.bc
-usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.so
+@LLVM_DIR@/lib/*/libompdevice.a
+@LLVM_DIR@/lib/*/libomptarget-*.bc
+@LLVM_DIR@/lib/libomptarget.so
 
-usr/lib/llvm-@LLVM_VERSION@/include/offload/OffloadAPI.h
-usr/lib/llvm-@LLVM_VERSION@/include/offload/OffloadPrint.hpp
-usr/lib/llvm-@LLVM_VERSION@/lib/libLLVMOffload.so
+@LLVM_DIR@/include/offload/OffloadAPI.h
+@LLVM_DIR@/include/offload/OffloadPrint.hpp
+@LLVM_DIR@/lib/libLLVMOffload.so

@@ -1,1 +1,1 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/libomptarget.so  usr/lib/@DEB_HOST_MULTIARCH@/libomptarget.so
+@LLVM_DIR@/lib/libomptarget.so  usr/lib/@DEB_HOST_MULTIARCH@/libomptarget.so

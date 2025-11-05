@@ -34,6 +34,7 @@ llvm-toolchain-21 (1:21.1.4-7) unstable; urgency=medium
   * Fix installation of the asan_symbolize binary.
   * Rename the python extension ompdModule.so to one with the
     architecture specific extension.
+  * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_DIR.
 
  -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 22:12:56 +0100
 
