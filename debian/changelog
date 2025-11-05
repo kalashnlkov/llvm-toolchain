@@ -1,4 +1,4 @@
-llvm-toolchain-19 (1:19.1.7-15) UNRELEASED; urgency=medium
+llvm-toolchain-19 (1:19.1.7-15) experimental; urgency=medium
 
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
   * d/rules: Really separate the definition of OMP_ARCHS and OFFLOAD_ARCHS.
@@ -12,7 +12,7 @@ llvm-toolchain-19 (1:19.1.7-15) UNRELEASED; urgency=medium
   * d/rules: Move OFFLOAD_ARCHS macros usage after definition.
   * ompd is not available on armhf.
 
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 02:11:46 +0100
+ -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 04:55:47 +0100
 
 llvm-toolchain-19 (1:19.1.7-12) experimental; urgency=medium
 
