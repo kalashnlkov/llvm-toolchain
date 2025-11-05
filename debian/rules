@@ -120,7 +120,7 @@ endif
 #   - ignore missing symbols in libraries
 # look at these in the build logs and fix them in follow-up uploads
 SLOPPY_BUILD =
-ifeq (,$(filter $(DEB_HOST_ARCH), amd64))
+ifeq (,$(filter $(DEB_HOST_ARCH), amd64XXX))
 	SLOPPY_BUILD = yes
 	ign_fail = -
 endif

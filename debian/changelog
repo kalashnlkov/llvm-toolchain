@@ -1,9 +1,10 @@
-llvm-toolchain-21 (1:21.1.4-8) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.4-8) unstable; urgency=medium
 
   * d/rules: Move OMP_ARCHS and LIBUNWIND_ARCHS macro usage after definition.
   * ompd is not available on armhf.
+  * d/rules: Also turn on SLOPPY_BUILD for amd64.
 
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 03:37:18 +0100
+ -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 12:41:59 +0100
 
 llvm-toolchain-21 (1:21.1.4-7) unstable; urgency=medium
 
