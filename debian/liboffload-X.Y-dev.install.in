@@ -6,6 +6,8 @@
 usr/bin/llvm-offload-device-info-@LLVM_VERSION@
 usr/bin/llvm-omp-kernel-replay-@LLVM_VERSION@
 
+@LLVM_DIR@/lib/libomptarget.so
+
 @LLVM_DIR@/include/offload/OffloadAPI.h
 @LLVM_DIR@/include/offload/OffloadPrint.hpp
 @LLVM_DIR@/lib/libLLVMOffload.so
