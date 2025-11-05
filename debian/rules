@@ -508,9 +508,6 @@ ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
   OPENMP_ENABLE=no
 else
   RUNTIMES += ;openmp
-  ifneq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
-      RUNTIMES += ;offload
-  endif
   STAGE_ALL_CMAKE_EXTRA += -DLIBOMP_LIBFLAGS="-lm"
 endif
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
@@ -519,6 +516,12 @@ endif
 
 # Enable offload (or not), independent of openmp
 OFFLOAD_ARCHS = amd64 arm64 ppc64el
+OFFLOAD_ENABLE=yes
+ifeq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
+  OFFLOAD_ENABLE=no
+else
+  RUNTIMES += ;offload
+endif
 
 # Do not install objects
 STAGE_ALL_CMAKE_EXTRA += -DMLIR_INSTALL_AGGREGATE_OBJECTS=OFF

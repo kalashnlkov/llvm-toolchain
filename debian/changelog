@@ -1,11 +1,5 @@
 llvm-toolchain-19 (1:19.1.7-15) UNRELEASED; urgency=medium
 
-  * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_DIR.
-
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 01:30:48 +0100
-
-llvm-toolchain-19 (1:19.1.7-14) experimental; urgency=medium
-
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
   * d/rules: Really separate the definition of OMP_ARCHS and OFFLOAD_ARCHS.
   * d/control.in: Fix architectures for offload packages.
@@ -14,8 +8,10 @@ llvm-toolchain-19 (1:19.1.7-14) experimental; urgency=medium
   * Fix installation of the asan_symbolize binary.
   * Rename the python extension ompdModule.so to one with the
     architecture specific extension.
+  * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_DIR.
+  * d/rules: Move OFFLOAD_ARCHS macros usage after definition.
 
- -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 22:10:45 +0100
+ -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 02:11:46 +0100
 
 llvm-toolchain-19 (1:19.1.7-12) experimental; urgency=medium
 
