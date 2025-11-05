@@ -1,11 +1,4 @@
-llvm-toolchain-21 (1:21.1.4-7) UNRELEASED; urgency=medium
-
-  * Rename the python extension ompdModule.so to one with the
-    architecture specific extension.
-
- -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 20:43:06 +0100
-
-llvm-toolchain-21 (1:21.1.4-6) unstable; urgency=medium
+llvm-toolchain-21 (1:21.1.4-7) unstable; urgency=medium
 
   * Add support to disable the OCAML build for specific releases.
   * Set explicit architecture list for libfuzzer-dev.
@@ -38,8 +31,11 @@ llvm-toolchain-21 (1:21.1.4-6) unstable; urgency=medium
   * Install asan_symbolize in clang-tools, same as hwasan_sybolize.
   * Update libc++1 and libc++abi1 symbols files for all architectures.
   * d/rules: Use a d/shlibs.local file when not building the common libraries.
+  * Fix installation of the asan_symbolize binary.
+  * Rename the python extension ompdModule.so to one with the
+    architecture specific extension.
 
- -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 18:00:30 +0100
+ -- Matthias Klose <doko@debian.org>  Tue, 04 Nov 2025 22:12:56 +0100
 
 llvm-toolchain-21 (1:21.1.4-5) unstable; urgency=medium
 
