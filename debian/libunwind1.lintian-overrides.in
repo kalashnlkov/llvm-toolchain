@@ -1,1 +1,1 @@
-libunwind1: arch-dependent-file-not-in-arch-specific-directory *usr/lib/llvm-@LLVM_VERSION@/lib/libunwind.so.1.0*
+libunwind1: arch-dependent-file-not-in-arch-specific-directory *@LLVM_DIR@/lib/libunwind.so.1.0*

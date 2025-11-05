@@ -1,16 +1,16 @@
 #!/usr/bin/dh-exec
 
-usr/lib/llvm-@LLVM_VERSION@/lib/libLLVM*.a
-#usr/lib/llvm-@LLVM_VERSION@/lib/libllvm*.a
-usr/lib/llvm-@LLVM_VERSION@/lib/libLLVM.so
-usr/lib/llvm-@LLVM_VERSION@/lib/libLLVM-@LLVM_VERSION@*.so
-usr/lib/llvm-@LLVM_VERSION@/lib/libLTO.so
-usr/lib/llvm-@LLVM_VERSION@/lib/libRemarks.*
-usr/lib/llvm-@LLVM_VERSION@/include/llvm/      usr/include/llvm-@LLVM_VERSION@/
-usr/lib/llvm-@LLVM_VERSION@/include/llvm-c/	usr/include/llvm-c-@LLVM_VERSION@/
+@LLVM_DIR@/lib/libLLVM*.a
+#@LLVM_DIR@/lib/libllvm*.a
+@LLVM_DIR@/lib/libLLVM.so
+@LLVM_DIR@/lib/libLLVM-@LLVM_VERSION@*.so
+@LLVM_DIR@/lib/libLTO.so
+@LLVM_DIR@/lib/libRemarks.*
+@LLVM_DIR@/include/llvm/      usr/include/llvm-@LLVM_VERSION@/
+@LLVM_DIR@/include/llvm-c/	usr/include/llvm-c-@LLVM_VERSION@/
 # Explicit debian/tmp since there are multiple declarations
-debian/tmp/usr/lib/llvm-@LLVM_VERSION@/lib/cmake/llvm/*.cmake
-debian/tmp/usr/lib/llvm-@LLVM_VERSION@/lib/cmake/llvm/llvm-driver-template.cpp.in
+debian/tmp/@LLVM_DIR@/lib/cmake/llvm/*.cmake
+debian/tmp/@LLVM_DIR@/lib/cmake/llvm/llvm-driver-template.cpp.in
 
 llvm/utils/vim/indent/llvm-@LLVM_VERSION@.vim		        usr/share/vim/addons/indent/
 

@@ -1,1 +1,1 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++.so.* usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_DIR@/lib/libc++.so.* usr/lib/@DEB_HOST_MULTIARCH@/

@@ -1,13 +1,13 @@
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++.so            usr/lib/@DEB_HOST_MULTIARCH@/
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++.a             usr/lib/@DEB_HOST_MULTIARCH@/
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++.modules.json  usr/lib/@DEB_HOST_MULTIARCH@/
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++experimental.a usr/lib/@DEB_HOST_MULTIARCH@/
-usr/lib/llvm-@LLVM_VERSION@/include/c++/
-usr/lib/llvm-@LLVM_VERSION@/include/c++/v1/
+@LLVM_DIR@/lib/libc++.so            usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_DIR@/lib/libc++.a             usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_DIR@/lib/libc++.modules.json  usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_DIR@/lib/libc++experimental.a usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_DIR@/include/c++/
+@LLVM_DIR@/include/c++/v1/
 
 # C++ modules
 # FIXME: Install these in /usr/lib and provide symlinks in LLVM libdir
-usr/lib/llvm-@LLVM_VERSION@/lib/libc++.modules.json
-usr/lib/llvm-@LLVM_VERSION@/share/libc++/v1/std.compat/*.inc
-usr/lib/llvm-@LLVM_VERSION@/share/libc++/v1/*.cppm
-usr/lib/llvm-@LLVM_VERSION@/share/libc++/v1/std/*.inc
+@LLVM_DIR@/lib/libc++.modules.json
+@LLVM_DIR@/share/libc++/v1/std.compat/*.inc
+@LLVM_DIR@/share/libc++/v1/*.cppm
+@LLVM_DIR@/share/libc++/v1/std/*.inc
