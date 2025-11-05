@@ -1,3 +1,9 @@
+llvm-toolchain-19 (1:19.1.7-16) UNRELEASED; urgency=medium
+
+  * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
+
+ -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:35:24 +0100
+
 llvm-toolchain-19 (1:19.1.7-15) experimental; urgency=medium
 
   * d/rules: Differentiate between COMMON_PKGS and COMMON_BUILD_DEPS.
