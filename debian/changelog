@@ -1,8 +1,10 @@
-llvm-toolchain-21 (1:21.1.4-9) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
 
+  * New upstream release
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
+  * Update watch file.
 
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:29:13 +0100
+ -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 19:28:09 +0100
 
 llvm-toolchain-21 (1:21.1.4-8) unstable; urgency=medium
 
