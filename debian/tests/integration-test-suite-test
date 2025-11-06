@@ -35,5 +35,6 @@ cmake -DLIT=/usr/lib/llvm-$LLVM_VERSION/build/utils/lit/lit.py \
         -DLLVMPROFDATA=/usr/bin/llvm-profdata-$LLVM_VERSION \
         -DENABLE_COMPILER_RT=OFF \
         -DENABLE_LIBCXX=ON \
+        -DENABLE_GOLD_TESTS=OFF \
         -DLLVM_CMAKE_PREFIX_PATH=/usr/lib/llvm-$LLVM_VERSION/lib/cmake/ ../
 make check

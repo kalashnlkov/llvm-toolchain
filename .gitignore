@@ -44,6 +44,7 @@ utils
 
 # build files
 build-llvm
+build-mingw
 build-wasm
 stamps
 usage-*.svg*
@@ -58,6 +59,8 @@ debian/*.links
 debian/*.lintian-overrides
 debian/*.oinfo.debhelper
 debian/*.olist.debhelper
+debian/*.postinst.debhelper
+debian/*.prerm.debhelper
 debian/*.manpages
 debian/*.substvars
 debian/.debhelper
@@ -89,16 +92,17 @@ debian/flang-20
 debian/libbolt-20-dev
 debian/libc++-20-dev-wasm32
 debian/libc++-20-dev
-debian/libc++1-20
+debian/libc++1
 debian/libc++abi-20-dev-wasm32
 debian/libc++abi-20-dev
-debian/libc++abi1-20
+debian/libc++abi1
 debian/libclang-20-dev
 debian/libclang-common-20-dev
 debian/libclang-cpp20-dev
 debian/libclang-cpp20
 debian/libclang-rt-20-dev-wasm32
 debian/libclang-rt-20-dev-wasm64
+debian/libclang-rt-20-dev-win
 debian/libclang-rt-20-dev
 debian/libclang1-20
 debian/libclc-20-dev
@@ -118,10 +122,10 @@ debian/liboffload-20
 debian/liboffload-20-dev
 debian/libomp-20-dev
 debian/libomp-20-doc
-debian/libomp5-20
+debian/libomp5
 debian/libpolly-20-dev
 debian/libunwind-20-dev
-debian/libunwind-20
+debian/llvm-libunwind1
 debian/lld-20
 debian/lldb-20
 debian/llvm-20-dev

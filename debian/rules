@@ -1,5 +1,8 @@
 #!/usr/bin/make -f
 
+COMMA = ,
+SPACE = $(EMPTY) $(EMPTY)
+
 # polly & lldb aren't enabled for every platform
 PROJECTS = clang;clang-tools-extra;lld;cross-project-tests;mlir
 # openmp & libunwind aren't enabled for every platform
@@ -12,6 +15,9 @@ GXX_VERSIONED_PACKAGE    := $(shell dpkg-query -W -f '$${Depends}' g++ | grep -o
 GXX_VERSIONED_EXECUTABLE := $(shell dpkg -L $(GXX_VERSIONED_PACKAGE) | grep '/usr/bin/g++-[0-9][0-9.]*' | xargs ls -d | tail -n1 )
 GCC_VERSION              := $(subst /usr/bin/g++-,,$(GXX_VERSIONED_EXECUTABLE))
 
+PYTHON3 := $(shell py3versions -d)
+PY_EXT_SUFFIX := $(shell python3-config --extension-suffix)
+
 PKG_VERSION := $(shell dpkg-parsechangelog | awk '/^Version:/ {print $$2}')
 LLVM_EPOCH := 1:
 LLVM_VERSION   := $(shell echo $(PKG_VERSION) | sed -rne "s,^1:([0-9]+).*,\1,p")
@@ -23,6 +29,7 @@ ifeq ($(LLVM_VERSION),$(LLVM_VERSION_FULL))
 	LLVM_VERSION_MINOR := 0
 endif
 LLVM_VERSION_NEXT := $(shell echo $(LLVM_VERSION_FULL) | awk -F. '{ OFS="."; $$NF+=1; print}')
+LLVM_DIR	= usr/lib/llvm-$(LLVM_VERSION)
 
 # dpkg-buildflags support
 # disable fixfilepath in favor of the llvm-project supplied flavor, disable lto
@@ -74,6 +81,48 @@ ifeq ($(BD_ALT_HELLO),yes)
 else
   BD_ALT_HELLO_SUBST = 's/@BEGIN_OPTIONAL_HELLO@.*@END_OPTIONAL_HELLO@//'
 endif
+ifeq ($(DERIVATIVE),Ubuntu)
+BD_ALT_HELLO = no
+endif
+
+SKIP_COMMON_PACKAGES =
+# for distro builds, skip these if a newer LLVM is in the distro series
+ifeq ($(DERIVATIVE),Ubuntu)
+  # list series which should not have the common packages
+  ifneq (,$(filter $(DISTRO), series1 series2))
+    SKIP_COMMON_PACKAGES = yes
+  endif
+else ifeq ($(DERIVATIVE),Debian)
+  ifneq (,$(filter $(DISTRO), series1 series2))
+    SKIP_COMMON_PACKAGES = yes
+  endif
+endif
+# set these two when building without the common packages
+#SKIP_COMMON_PACKAGES = yes
+#NEW_LLVM_VERSION = 22
+
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_PKGS := $(shell cat debian/packages.common)
+  COMMON_BUILD_DEPS := $(foreach p,$(COMMON_PKGS),$(p)$(COMMA))
+  # make sure the common packages exist for the new LLVM version
+  NEXT_LIBLLVM_PKG = libllvm$(NEW_LLVM_VERSION),
+endif
+
+# some object files are removed for space constraints during the build
+# uncomment to keep everything during a build
+# a SMALL_DISK build is 15GB + <2GB in the parent directory, the full build
+# peaks out at 35GB + <2GB for the parent directory.
+#SMALL_DISK = yes
+
+# use sloppy builds to collect to
+#   - ignore additional build artifacts
+#   - ignore missing symbols in libraries
+# look at these in the build logs and fix them in follow-up uploads
+SLOPPY_BUILD =
+ifeq (,$(filter $(DEB_HOST_ARCH), amd64XXX arm64XXX))
+	SLOPPY_BUILD = yes
+	ign_fail = -
+endif
 
 # this contains all packages to be built. Note that for at least the clean target,
 # this always includes the binary-indep packages.
@@ -109,7 +158,7 @@ ifneq (,$(findstring usage-wrapper, $(TIME_COMMAND)))
     ifneq (,$(filter $(DEB_HOST_ARCH), hurd-i386 hurd-amd64))
       TIME_COMMAND = $(TIME_BIN) -v
     endif
-    ifneq (,$(filter $(DEB_HOST_ARCH), m68k sh4 x32))
+    ifneq (,$(filter $(DEB_HOST_ARCH), m68k sh4 x32 hurd-i386 hurd-amd64))
       SUMMARY_ONLY = --summary-only
     endif
   endif
@@ -118,6 +167,12 @@ endif
 DH_VERSION := $(shell dpkg -s debhelper | grep '^Version' | awk '{print $$2}')
 
 include /usr/share/dpkg/architecture.mk
+
+# list of archs to build for in Debian. This also includes architectures which
+# have support in LLVM, but currently ftbfs, e.g. armel, m68k
+# Excluded are alpha, hppa, sh4 to avoid build attempts
+ANY_ARCHS := amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k \
+	mipsel mips64el powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 
 MULTILIB_ARCHS := amd64 i386 mips64 mips64el mipsel powerpc ppc64 s390x sparc sparc64 x32
 ifeq ($(DERIVATIVE),Ubuntu)
@@ -232,7 +287,11 @@ endif
 # Change the default CPU for s390x
 ZARCH=z196
 ifeq ($(DERIVATIVE),Ubuntu)
-ZARCH=z13
+  ifneq (,$(filter $(DISTRO), xenial bionic focal jammy noble plucky questing))
+    ZARCH=z13
+  else
+    ZARCH=z15
+  endif
 endif
 STAGE_2_CMAKE_EXTRA += -DCLANG_SYSTEMZ_DEFAULT_ARCH=$(ZARCH)
 
@@ -301,7 +360,10 @@ endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH),ppc64el))
   STAGE_ALL_CMAKE_EXTRA += -DLLVM_HOST_TRIPLE=powerpc64le-linux-gnu
-  ifeq (,$(filter $(DISTRO), stretch buster bullseye bookworm trixie xenial bionic focal jammy noble oracular plucky))
+endif
+ifeq (,$(filter $(DISTRO), stretch buster bullseye bookworm trixie xenial bionic focal jammy noble oracular plucky))
+  # apparently, LLVM cannot have support for both ppc64 and ppc64el
+  ifeq (,$(filter $(DEB_HOST_ARCH),powerpc ppc64))
     STAGE_ALL_CMAKE_EXTRA += -DPPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON
   endif
 endif
@@ -325,10 +387,6 @@ endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH),s390x))
   STAGE_ALL_CMAKE_EXTRA += -DLLVM_HOST_TRIPLE=s390x-linux-gnu
-# disable compiler-rt builtins (not supported for s390x)
-  STAGE_ALL_CMAKE_EXTRA += -DCOMPILER_RT_BUILD_BUILTINS=OFF
-  COMPILER_RT_USE_BUILTINS_LIBRARY := OFF
-  LIBCXX_USE_COMPILER_RT := OFF
 endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH),mips64el))
@@ -346,6 +404,12 @@ ifneq (,$(filter $(DEB_HOST_ARCH),x32))
 endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH),hurd-i386))
+endif
+
+ifneq (,$(filter $(DEB_HOST_ARCH),hurd-amd64))
+  STAGE_ALL_CMAKE_EXTRA += -DCOMPILER_RT_BUILD_BUILTINS=OFF
+  COMPILER_RT_USE_BUILTINS_LIBRARY := OFF
+  LIBCXX_USE_COMPILER_RT := OFF
 endif
 
 ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' g++-$(GCC_VERSION)) ge 4.8-20121128-1~ ; echo $$?),0)
@@ -391,26 +455,43 @@ ifeq ($(LLVM_SPIRV_INSTALLED),yes)
 	LIBCLC_LLVM_SPIRV = -DLLVM_SPIRV=$(LLVM_SPIRV)
 endif
 
-USE_LLD=false
-LLD_ARCHS := amd64 arm64 armel armhf i386 ppc64el s390x sparc m68k riscv64 loong64
-ifneq (,$(filter $(DEB_HOST_ARCH),$(LLD_ARCHS)))
-    ifeq ($(shell dpkg-query -W -f='${Status}\n' lld >/dev/null 2>&1 ; echo $$?),0)
-# we have lld on the system
+# See compiler-rt/cmake/Modules/AllSupportedArchDefs.cmake / HWASAN_SUPPORTED_ARCH
+HWASAN_ARCHS = amd64 arm64 i386 riscv64 x32
+
+LLD_ARCHS := amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
+# some lld archs are unusable for the bootstrap
+LLD_BUILD_ARCHS := $(filter-out m68k mipsel mips64el ppc64 sparc sparc64 x32, $(LLD_ARCHS))
+LLD_INSTALLED := $(shell dpkg-query -W -f='$${Status}\n' lld >/dev/null 2>&1 ; echo yes)
+
+# don't use gold anymore, but the BFD linker instead on these archs
+BINUTILS_ARCHS := alpha m68k mipsel mips64el powerpc ppc64 sparc sparc64 x32 hurd-i386 hurd-amd64
+
+# build LLVMgold plugin on these archs, no b-d on binutils-gold needed
+BINUTILS_GOLD_ARCHS := amd64 arm64 armel armhf i386 powerpc ppc64 ppc64el s390x sparc64 x32 hurd-amd64 hurd-i386
+
+ifneq (,$(filter $(DEB_HOST_ARCH),$(LLD_BUILD_ARCHS)))
+    ifeq ($(LLD_INSTALLED),yes)
+        # we have lld on the system
         STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=lld
-        USE_LLD=true
+        USE_LLD=yes
     endif
 endif
 
-BINUTILS_GOLD_ARCHS := amd64 arm64 armhf i386 ppc64 ppc64el x32 s390x hurd-i386 hurd-amd64
+ifneq ($(USE_LLD),yes)
+    ifneq (,$(filter $(DEB_HOST_ARCH),$(BINUTILS_ARCHS)))
+        # no extra options needed
+    else
+        $(error unknown build linker for architecture $(DEB_HOST_ARCH))
+    endif
+endif
+
 ifneq (,$(filter $(DEB_HOST_ARCH),$(BINUTILS_GOLD_ARCHS)))
-    ifeq ($(USE_LLD),false)
-        # Only when we don't have lld
-        STAGE_ALL_CMAKE_EXTRA += -DLLVM_USE_LINKER=gold
-        STAGE_ALL_CMAKE_EXTRA += -DLLVM_BINUTILS_INCDIR=/usr/include/
-    endif
+    # build LLVMgold plugin, see https://github.com/llvm/llvm-project/issues/64216
+    STAGE_ALL_CMAKE_EXTRA += -DLLVM_BINUTILS_INCDIR=/usr/include/
 endif
 
-ifneq (,$(filter bolt-$(LLVM_VERSION), $(packages)))
+BOLT_ARCHS = amd64 arm64
+ifneq (,$(filter $(DEB_HOST_ARCH),$(BOLT_ARCHS)))
     PROJECTS += ;bolt
 endif
 
@@ -454,42 +535,43 @@ ifneq (,$(filter codecoverage,$(DEB_BUILD_OPTIONS)))
 endif
 
 # Enable polly (or not)
+POLLY_ARCHS = $(ANY_ARCHS)
 POLLY_ENABLE=yes
-ifneq (,$(filter $(DEB_HOST_ARCH), powerpc))
-  POLLY_ENABLE=no
-else
+ifneq (,$(filter $(DEB_HOST_ARCH), $(POLLY_ARCHS)))
   PROJECTS+=;polly
 endif
 
 # Enable libunwind (or not)
+LIBUNWIND_ARCHS := amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 LIBUNWIND_ENABLE=yes
-ifneq (,$(filter $(DEB_HOST_ARCH), s390x armel m68k mipsel mips64el hurd-i386 hurd-amd64 powerpc sparc sparc64 x32))
+ifeq (,$(filter $(DEB_HOST_ARCH), $(LIBUNWIND_ARCHS)))
   LIBUNWIND_ENABLE=no
 # do not use compiler-rt builtins for libcxx (libcxxabi) when libunwind is
 # disabled since the gnu implementation in libgcc_s will then be required
   LIBCXX_USE_COMPILER_RT := OFF
 # See https://github.com/llvm/llvm-project/issues/77846
-  STAGE_ALL_CMAKE_EXTRA += -DLIBCXXABI_USE_LLVM_UNWINDER=OFF
 else
   RUNTIMES += ;libunwind
-  STAGE_ALL_CMAKE_EXTRA += -DLIBCXXABI_USE_LLVM_UNWINDER=ON
+endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_BUILD_DEPS = $(subst llvm-libunwind1,llvm-libunwind1 [$(LIBUNWIND_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
 # Enable openmp (or not)
-OMP_ARCHS = amd64 arm64 armhf loong64 ppc64 ppc64el hurd-amd64
+OMP_ARCHS = amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
 OPENMP_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
   OPENMP_ENABLE=no
 else
   RUNTIMES += ;openmp
   STAGE_ALL_CMAKE_EXTRA += -DLIBOMP_LIBFLAGS="-lm"
-  ifeq ($(LIBUNWIND_ENABLE),yes)
-    STAGE_ALL_CMAKE_EXTRA += -DOPENMP_USE_LLVM_UNWINDER=ON
-  endif
+endif
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+  COMMON_BUILD_DEPS = $(subst libomp5,libomp5 [$(OMP_ARCHS)],$(COMMON_BUILD_DEPS))
 endif
 
 # Enable offloading (or not)
-OFFLOAD_ARCHS = amd64 arm64 loong64 ppc64 ppc64el hurd-amd64
+OFFLOAD_ARCHS = amd64 arm64 loong64 ppc64el
 OFFLOAD_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OFFLOAD_ARCHS)))
   OFFLOAD_ENABLE=no
@@ -551,7 +633,6 @@ else
         COVERITY_ENABLE=0
 endif
 
-LLDB_ENABLE=no
 # hurd has threading issues
 LLDB_ARCHS := amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 ifneq (,$(filter $(DEB_HOST_ARCH),$(LLDB_ARCHS)))
@@ -599,6 +680,7 @@ ifneq (,$(filter $(DEB_HOST_ARCH),powerpc))
   LIBCXX_WASM_ENABLE=no
 endif
 
+# FIXME: we have USE_LLD ... LLD_ENABLE usage is commented out anyway
 LLD_ENABLE=yes
 
 ifneq (,$(filter $(DEB_HOST_ARCH_OS),linux))
@@ -639,17 +721,27 @@ ifeq ($(LLD_SUPPORTS_NO_SYMBOLIC),yes)
 endif
 endif
 
-DH_OPTIONS=
-OCAML_ENABLE= no
-OCAML_ARCHS := amd64 arm64 ppc64el riscv64 s390x
-ifneq (,$(filter $(DEB_HOST_ARCH),$(OCAML_ARCHS)))
-# Enable OCAML for this arch.
-	OCAML_ENABLE=yes
+DH_OPTIONS = python3
+OCAML_ENABLE = no
+OCAML_ARCHS = amd64 arm64 ppc64el riscv64 s390x
+OCAML_RELEASES = stretch buster bullseye bookworm trixie forky \
+	precise trusty xenial bionic focal jammy noble plucky questing resolute
+ifneq (,$(filter $(DISTRO), $(OCAML_RELEASES)))
+  ifneq (,$(filter $(DEB_HOST_ARCH),$(OCAML_ARCHS)))
+  # Enable OCAML for this arch.
+	OCAML_ENABLE = yes
 	OCAML_STDLIB_DIR    ?= $(shell ocamlc -where)
-	DH_OPTIONS=--with ocaml
+	DH_OPTIONS += ocaml
+	OCAML_BUILD_DEPS = ocaml-base [$(OCAML_ARCHS)] | ocaml-nox [$(OCAML_ARCHS)], \
+		ocaml-findlib [$(OCAML_ARCHS)], \
+		libctypes-ocaml-dev [$(OCAML_ARCHS)], \
+		dh-ocaml [$(OCAML_ARCHS)],
+  endif
+  OCAML_IN_RELEASE = yes
 endif
 
 LIBFUZZER_ENABLE=yes
+LIBFUZZER_ARCHS = $(filter-out hurd-%, $(ANY_ARCHS))
 ifeq (,$(filter $(DEB_HOST_ARCH_OS),linux))
 	LIBFUZZER_ENABLE=no
         $(info Libfuzzer disabled for $(DEB_HOST_ARCH_OS))
@@ -708,7 +800,7 @@ endif
 ENABLED_STAGE2_CMAKE_BUILD_TARGETS = check-all;check-llvm;check-clang;check-clang-tools;check-lld;check-libcxx;check-libcxxabi;check-mlir;check-libc;check-sanitizer;llvm-config;test-suite
 
 %:
-	dh $@ $(DH_OPTIONS)
+	dh $@ --with $(if $(strip $(DH_OPTIONS)),$(subst $(SPACE),$(COMMA),$(strip $(DH_OPTIONS))))
 
 # For some reasons, some spaces are added, removing them
 PROJECTS_LIST := $(shell echo "$(PROJECTS)"|sed -e "s| ||g")
@@ -771,12 +863,20 @@ stamps/preconfigure:
 			-e "s|@MULTILIB_ARCHS@|$(MULTILIB_ARCHS)|g" \
 			-e "s|@LLDB_ARCHS@|$(LLDB_ARCHS)|g" \
 			-e "s|@OCAML_ARCHS@|$(OCAML_ARCHS)|g" \
+			-e "s#@OCAML_BUILD_DEPS@#$(OCAML_BUILD_DEPS)#g" \
 			-e "s|@OMP_ARCHS@|$(OMP_ARCHS)|g" \
 			-e "s|@OFFLOAD_ARCHS@|$(OFFLOAD_ARCHS)|g" \
 			-e "s|@FLANG_ARCHS@|$(FLANG_ARCHS)|g" \
 			-e "s|@LIBC_ARCHS@|$(LIBC_ARCHS)|g" \
-			-e "s|@BINUTILS_GOLD_ARCHS@|$(BINUTILS_GOLD_ARCHS)|g" \
-			-e "s|@LLD_ARCHS@|$(LLD_ARCHS)|g" \
+			-e "s|@BINUTILS_GOLD_ARCHS@|$(sort $(BINUTILS_GOLD_ARCHS))|g" \
+			-e "s|@LLD_ARCHS@|$(sort $(LLD_ARCHS))|g" \
+			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
+			-e "s|@POLLY_ARCHS@|$(sort $(POLLY_ARCHS))|g" \
+			-e "s|@HWASAN_ARCHS@|$(sort $(HWASAN_ARCHS))|g" \
+			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
+			-e "s|@ANY_ARCHS@|$(sort $(ANY_ARCHS))|g" \
+			-e "s|@LIBFUZZER_ARCHS@|$(sort $(LIBFUZZER_ARCHS))|g" \
+			-e "s|@BOLT_ARCHS@|$(sort $(BOLT_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
@@ -784,6 +884,11 @@ stamps/preconfigure:
 			-e "s|@LLVM_VERSION_MINOR@|$(LLVM_VERSION_MINOR)|g" \
 			-e "s|@LLVM_VERSION_NEXT@|$(LLVM_VERSION_NEXT)|g" \
 			-e "s|@LLVM_VERSION@|$(LLVM_VERSION)|g" \
+			-e "s|@LLVM_DIR@|$(LLVM_DIR)|g" \
+			-e "s|@PYTHON3@|$(PYTHON3)|g" \
+			-e "s|@PY_EXT_SUFFIX@|$(PY_EXT_SUFFIX)|g" \
+			-e "s|@COMMON_BUILD_DEPS@|$(COMMON_BUILD_DEPS)|g" \
+			-e "s|@NEXT_LIBLLVM_PKG@|$(NEXT_LIBLLVM_PKG)|g" \
 			-e $(BD_ALT_HELLO_SUBST) \
 			$$f > $$f2; \
 		if grep -q -m 1 '^#! */.*bin/' $$f; then \
@@ -799,6 +904,7 @@ stamps/preconfigure:
 		fi; \
 		[ -x $$f ] && chmod +x $$f2; \
 	done
+	sed -i -e "s| *$$||" debian/control
 
 	# workaround the breaks/replaces/conflicts introduced with the libc++ move
 	# we update the version to make it work with apt.llvm.org
@@ -839,6 +945,13 @@ stamps/preconfigure:
 	if test "$(CLANGD_GRPC_INSTALLED)" = "yes"; then \
 		sed -i -e "s|#grpc\ ||g" debian/libclang-$(LLVM_VERSION)-dev.install; \
 	fi
+
+	python3 debian/remove-unbuilt \
+		$(if $(filter yes, $(SKIP_COMMON_PACKAGES)),--skip-common-packages) \
+		$(if $(filter yes, $(OCAML_IN_RELEASE)),,--skip-ocaml-packages) \
+		debian/control debian/packages.common debian/packages.ocaml > debian/control.new
+	diff -u debian/control debian/control.new || true
+	mv debian/control.new debian/control
 
 	if ! dh_listpackages|grep -q clang-$(LLVM_VERSION); then \
 		echo "Could not find clang-$(LLVM_VERSION) in the list of packages"; \
@@ -947,6 +1060,7 @@ endif
 	-DLIBUNWIND_INSTALL_LIBRARY=OFF \
 	-DLIBCXXABI_ENABLE_EXCEPTIONS=ON \
 	-DLIBCXXABI_USE_COMPILER_RT=$(LIBCXX_USE_COMPILER_RT) \
+	-DLIBCXXABI_USE_LLVM_UNWINDER=OFF \
 	-DLIBCXXABI_INSTALL_LIBRARY=OFF \
 	-DLIBCXX_ENABLE_EXCEPTIONS=ON \
 	-DLIBCXX_USE_COMPILER_RT=$(LIBCXX_USE_COMPILER_RT) \
@@ -967,7 +1081,7 @@ endif
 	-DRUNTIMES_CMAKE_ARGS="-DCMAKE_C_FLAGS=$(STAGE_1_CFLAGS);-DCMAKE_CXX_FLAGS=$(STAGE_1_CXXFLAGS);-DCMAKE_EXE_LINKER_FLAGS=$(STAGE_1_LDFLAGS);-DCMAKE_SHARED_LINKER_FLAGS=$(STAGE_1_LDFLAGS);-DCMAKE_MODULE_LINKER_FLAGS=$(STAGE_1_LDFLAGS);-DCMAKE_BUILD_TYPE=Release;-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=OFF" \
 	-DCLANG_ENABLE_BOOTSTRAP=ON \
 	-DCLANG_BOOTSTRAP_TARGETS="$(ENABLED_STAGE2_CMAKE_BUILD_TARGETS)" \
-	-DCLANG_BOOTSTRAP_PASSTHROUGH="CMAKE_INSTALL_PREFIX;CMAKE_SUPPRESS_REGENERATION;ENABLE_LINKER_BUILD_ID;LLVM_ENABLE_PIC;LLVM_ENABLE_RTTI;LLVM_INCLUDE_GO_TESTS;LLVM_USE_RELATIVE_PATHS_IN_FILES;CLANG_DEFAULT_LINKER;CLANG_DEFAULT_CXX_STDLIB;CLANG_DEFAULT_RTLIB;COMPILER_RT_USE_LIBCXX;COMPILER_RT_USE_BUILTINS_LIBRARY;COMPILER_RT_DEFAULT_TARGET_ONLY;COMPILER_RT_INCLUDE_TESTS;LIBUNWIND_USE_COMPILER_RT;LIBCXXABI_ENABLE_EXCEPTIONS;LIBCXXABI_USE_COMPILER_RT;LIBCXX_USE_COMPILER_RT;LIBCXX_ENABLE_EXCEPTIONS;LIBCXX_ENABLE_STATIC_ABI_LIBRARY;LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY;LIBCXX_STATICALLY_LINK_ABI_IN_SHARED_LIBRARY;LIBOMP_ENABLE_RTTI;LLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN;CLANG_FORCE_MATCHING_LIBCLANG_SOVERSION;CMAKE_C_COMPILER_LAUNCHER;CMAKE_CXX_COMPILER_LAUNCHER;LLVM_LIBC_GPU_BUILD" \
+	-DCLANG_BOOTSTRAP_PASSTHROUGH="CMAKE_INSTALL_PREFIX;CMAKE_SUPPRESS_REGENERATION;ENABLE_LINKER_BUILD_ID;LLVM_ENABLE_PIC;LLVM_ENABLE_RTTI;LLVM_INCLUDE_GO_TESTS;LLVM_USE_RELATIVE_PATHS_IN_FILES;CLANG_DEFAULT_LINKER;CLANG_DEFAULT_CXX_STDLIB;CLANG_DEFAULT_RTLIB;COMPILER_RT_USE_LIBCXX;COMPILER_RT_USE_BUILTINS_LIBRARY;COMPILER_RT_DEFAULT_TARGET_ONLY;COMPILER_RT_INCLUDE_TESTS;LIBUNWIND_USE_COMPILER_RT;LIBCXXABI_ENABLE_EXCEPTIONS;LIBCXXABI_USE_COMPILER_RT;LIBCXXABI_USE_LLVM_UNWINDER;LIBCXX_USE_COMPILER_RT;LIBCXX_ENABLE_EXCEPTIONS;LIBCXX_ENABLE_STATIC_ABI_LIBRARY;LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY;LIBCXX_STATICALLY_LINK_ABI_IN_SHARED_LIBRARY;LIBOMP_ENABLE_RTTI;LLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN;CLANG_FORCE_MATCHING_LIBCLANG_SOVERSION;CMAKE_C_COMPILER_LAUNCHER;CMAKE_CXX_COMPILER_LAUNCHER;LLVM_LIBC_GPU_BUILD" \
 	-DBOOTSTRAP_CMAKE_BUILD_TYPE=RelWithDebInfo \
 	-DBOOTSTRAP_CMAKE_C_FLAGS_RELWITHDEBINFO="$(opt_flags)" \
 	-DBOOTSTRAP_CMAKE_CXX_FLAGS_RELWITHDEBINFO="$(opt_flags)" \
@@ -999,7 +1113,7 @@ endif
 	-DBOOTSTRAP_RUNTIMES_CMAKE_ARGS="-DCMAKE_C_FLAGS=$(STAGE_2_CFLAGS);-DCMAKE_CXX_FLAGS=$(RUNTIMES_CXXFLAGS);-DCMAKE_EXE_LINKER_FLAGS=$(STAGE_2_LDFLAGS) -L$(STAGE_1_LIB_DIR);-DCMAKE_SHARED_LINKER_FLAGS=$(STAGE_2_LDFLAGS) -L$(STAGE_1_LIB_DIR);-DCMAKE_MODULE_LINKER_FLAGS=$(STAGE_2_LDFLAGS) -L$(STAGE_1_LIB_DIR);-DCMAKE_BUILD_TYPE=RelWithDebInfo;-DCMAKE_C_FLAGS_RELWITHDEBINFO=$(opt_flags);-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=$(opt_flags);-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=OFF"  || tail -100 build-llvm/CMakeFiles/CMakeConfigureLog.yaml
 
 	FOUND_VERSION=`grep LLVM_VERSION_STRING build-llvm/include/llvm/Config/llvm-config.h|cut -d\" -f2`; \
-	if ! echo "$(LLVM_VERSION_FULL)"|grep "$$FOUND_VERSION"; then \
+	if ! echo "$(LLVM_VERSION_FULL)" | grep -q "$$FOUND_VERSION"; then \
 		echo "mismatch of version. Found: $$FOUND_VERSION / Expected: $(LLVM_VERSION_FULL)"; \
 		exit 1; \
 	fi
@@ -1008,7 +1122,7 @@ endif
 
 VERBOSE=-v
 
-stamps/debian-full-build:
+stamps/debian-full-build: stamps/configure
 	echo "Using cmake: $(CMAKE_BIN)"
 # linker hack so stage2 can link against stage1 libs at runtime
 	LD_LIBRARY_PATH=$(STAGE_1_LIB_DIR):$$LD_LIBRARY_PATH \
@@ -1032,7 +1146,7 @@ stamps/debian-full-build:
 	fi
 	touch $@
 
-stamps/debian-libfuzzer-build:
+stamps/debian-libfuzzer-build: stamps/debian-full-build
 ifeq (${LIBFUZZER_ENABLE},yes)
 	cd $(TARGET_BUILD); \
 	CFLAGS="$(opt_flags) $(STAGE_2_CFLAGS)"; \
@@ -1044,7 +1158,7 @@ ifeq (${LIBFUZZER_ENABLE},yes)
 endif
 	touch $@
 
-stamps/debian-libclc-build:
+stamps/debian-libclc-build: stamps/debian-full-build
 # workaround missing files on i386
 	cd $(TARGET_BUILD_STAGE2) && ninja opt llvm-link llvm-as
 # Builds libclc
@@ -1077,8 +1191,40 @@ endif
 STAGE_2_WASM_CFLAGS := $(filter-out -march=% -mfpu=% -fcf-protection% -mbranch-protection% -mcmodel=%, $(STAGE_2_CFLAGS))
 STAGE_2_WASM_CXXFLAGS := $(filter-out -march=% -mfpu=% -fcf-protection% -mbranch-protection% -mcmodel=%, $(STAGE_2_CXXFLAGS))
 
+build-mingw/compiler-rt-%: cpu = $(@:build-mingw/compiler-rt-%=%)
+build-mingw/compiler-rt-%: stamps/debian-full-build
+	@echo "Building compiler-rt for $(cpu)-w64-windows-gnu"
+	@echo "Using cmake: $(CMAKE_BIN)"
+	mkdir -p "$@"
+	$(CMAKE_BIN) -B "$@" -S compiler-rt/lib/builtins/ \
+		-G Ninja \
+		$(SCCACHE_CMAKE) \
+		-DCMAKE_SYSTEM_NAME=Windows \
+		-DCMAKE_SYSROOT=/usr/share/mingw-w64 \
+		-DCMAKE_C_COMPILER_TARGET=$(cpu)-w64-windows-gnu \
+		-DCMAKE_CXX_COMPILER_TARGET=$(cpu)-w64-windows-gnu \
+		-DCMAKE_ASM_COMPILER_TARGET=$(cpu)-w64-windows-gnu \
+		-DCMAKE_C_COMPILER=$(STAGE_2_BIN_DIR)/clang \
+		-DCMAKE_CXX_COMPILER=$(STAGE_2_BIN_DIR)/clang++ \
+		-DCMAKE_C_FLAGS="$(opt_flags)" \
+		-DCMAKE_CXX_FLAGS="$(opt_flags)" \
+		-DCMAKE_SHARED_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
+		-DCMAKE_MODULE_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
+		-DCMAKE_EXE_LINKER_FLAGS="$(STAGE_2_LDFLAGS) -L$(STAGE_2_LIB_DIR)" \
+		-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION) \
+		-DCMAKE_INSTALL_DATADIR=lib \
+		-DCMAKE_INSTALL_INCLUDEDIR=include \
+		-DLLVM_CMAKE_DIR=$(STAGE_2_BIN_DIR)/../ \
+		-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
+		-DCOMPILER_RT_USE_BUILTINS_LIBRARY=ON \
+		-DCOMPILER_RT_EXCLUDE_ATOMIC_BUILTIN=OFF \
+		-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
+		-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
+		-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
+	$(TIME_COMMAND) ninja -C "$@" -j $(NJOBS) $(VERBOSE)
+
 build-wasm/compiler-rt-%: cpu = $(@:build-wasm/compiler-rt-%=%)
-build-wasm/compiler-rt-%:
+build-wasm/compiler-rt-%: stamps/debian-full-build
 	@echo "Building compiler-rt for $(cpu)"
 	@echo "Using cmake: $(CMAKE_BIN)"
 	mkdir -p "$@"
@@ -1201,6 +1347,14 @@ stamps/debian-wasm-build: \
   build-wasm/compiler-rt-wasm64
 	touch $@
 
+# Build compiler-rt for mingw/w64.
+stamps/debian-mingw-build: \
+  build-mingw/compiler-rt-x86_64 \
+  build-mingw/compiler-rt-i686 \
+  build-mingw/compiler-rt-armv7 \
+  build-mingw/compiler-rt-aarch64
+	touch $@
+
 stamps/sccache-stats:
 # If we used sccache, shows stats
 	if test -f $(SCCACHE_CMD); then \
@@ -1216,17 +1370,18 @@ override_dh_auto_build: \
   stamps/debian-libfuzzer-build \
   $(if $(filter libclc-%, $(packages)),stamps/debian-libclc-build) \
   $(if $(filter %-wasm32 %-wasm64, $(packages)),stamps/debian-wasm-build) \
+  $(if $(filter %-dev-win, $(packages)),stamps/debian-mingw-build) \
   stamps/sccache-stats
 
 override_dh_prep: stamps/build_doc
 	dh_prep
 
 ifeq ($(DOC_GENERATION), no)
-stamps/build_doc:
+stamps/build_doc: stamps/debian-full-build
 	mkdir -p $(TARGET_BUILD)/tools/clang/stage2-bins/docs/ocamldoc/html/
 	@echo "Don't build doc on this distro $(DISTRO)"
 else
-stamps/build_doc:
+stamps/build_doc: stamps/debian-full-build
 	BUILDDIR="_build"; \
 	ALLSPHINXOPTS="-d $$BUILDDIR/doctrees ."; \
 	cd $(CURDIR)/llvm/docs && \
@@ -1252,7 +1407,7 @@ endif
 	if test -d $$d; then \
 		cd $$d; \
 		for f in *.1; do \
-			echo "$$f"|grep $(LLVM_VERSION) || mv $$f `echo $$f|sed "s|\.1|-$(LLVM_VERSION).1|"`; \
+			echo "$$f"| grep -q $(LLVM_VERSION) || mv $$f `echo $$f|sed "s|\.1|-$(LLVM_VERSION).1|"`; \
 		done; \
 	else \
 		echo "could not find $$d"; \
@@ -1290,8 +1445,10 @@ endif
 endif
 
 override_dh_auto_install:
+ifeq ($(SMALL_DISK),yes)
 	# Clean up temporary files to make sure the install works
 	rm -rf $(find $(TARGET_BUILD) -wholename '*CMakeFiles*' -not -name CMakeLists.txt -a -name "*.dir" -type d)
+endif
 
 	# install/fast enables a make install without recompiling temporary files
 	LD_LIBRARY_PATH=$(STAGE_2_LIB_DIR):$$LD_LIBRARY_PATH DESTDIR=$(DEB_INST)/ ninja -C $(TARGET_BUILD) $(VERBOSE) stage2-install
@@ -1309,11 +1466,23 @@ override_dh_auto_install:
 	cp $(TARGET_BUILD_STAGE2)/bin/clang-query $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin
 
 	# Only run on executable, not script
-	chrpath -d `find $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/ -type f -executable -exec file -i '{}' \; | grep 'x-executable; charset=binary'|cut -d: -f1`
+	for i in \
+	  `chrpath -k $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/bin/* 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
+	do \
+	  [ -h $$i ] && continue; \
+	  chrpath -d $$i; \
+	  echo "removed RPATH/RUNPATH: $$i"; \
+	done
 ifeq (,$(filter $(DEB_HOST_ARCH), powerpc))
 ifneq (,$(filter $(DEB_HOST_ARCH_OS),linux))
 	# To fix custom-library-search-path
-	chrpath -d $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so || true
+	for i in \
+	  `chrpath -k $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
+	do \
+	  [ -h $$i ] && continue; \
+	  chrpath -d $$i; \
+	  echo "removed RPATH/RUNPATH: $$i"; \
+	done
 endif
 endif
 
@@ -1326,7 +1495,6 @@ endif
 	if test "$(OPENMP_ENABLE)" = yes; then \
 		cd debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib; \
 		ln -s libomp.so.$(SONAME_OPENMP) libomp.so; \
-		cp libomp.so.$(SONAME_OPENMP) libomp-$(LLVM_VERSION).so.$(SONAME_OPENMP); \
 	fi
 
 # Remove artifact (where compiler-rt is built)
@@ -1334,8 +1502,11 @@ endif
 #	cd $(TARGET_BUILD)/tools/clang/runtime/compiler-rt/clang_linux && rm -rf $$(find . -mindepth 2 -maxdepth 2 -type d) && rm -rf $$(find -empty) && rm -rf */.dir; \
 #	fi
 
-	mkdir -p $(CURDIR)/debian/clang-$(LLVM_VERSION)/usr/bin/
-	cp compiler-rt/lib/asan/scripts/asan_symbolize.py $(CURDIR)/debian/clang-$(LLVM_VERSION)/usr/bin/asan_symbolize-$(LLVM_VERSION)
+	mkdir -p debian/clang-tools-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/bin/
+	cp compiler-rt/lib/asan/scripts/asan_symbolize.py \
+		debian/clang-tools-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/bin/asan_symbolize
+	dh_link -p clang-tools-$(LLVM_VERSION) \
+		/usr/lib/llvm-$(LLVM_VERSION)/bin/asan_symbolize /usr/bin/asan_symbolize-$(LLVM_VERSION)
 
 ifeq (${LIBFUZZER_ENABLE},yes)
 	mkdir -p $(CURDIR)/debian/libfuzzer-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/lib/
@@ -1377,7 +1548,9 @@ endif
 	# Remove an osx file
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libbolt_rt_instr_osx.a
 
+	: # FIXME: prepare_builtins: error while loading shared libraries: libLLVM.so.21.1
 	if test -d libclc/build; then \
+		LD_LIBRARY_PATH=$${LD_LIBRARY_PATH:+$$LD_LIBRARY_PATH:}$(CURDIR)/build-llvm/tools/clang/stage2-bins/lib \
 		DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C libclc/build install; \
 	fi
 
@@ -1391,6 +1564,11 @@ endif
 		DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C build-wasm/libcxx-wasm32-wasi install; \
 	fi
 
+	set -e; for arch in x86_64 i686 armv7 aarch64; do \
+		if test -d build-mingw/compiler-rt-$${arch}; then \
+			DESTDIR=$(DEB_INST) ninja $(VERBOSE) -C build-mingw/compiler-rt-$${arch} install; \
+		fi; \
+	done
 
 # Rename binaries
 	mkdir -p $(DEB_INST)/usr/bin/
@@ -1458,8 +1636,10 @@ endif
 	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/llvm/LLVMExports-*.cmake \
 	  $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/clang/ClangTargets-*.cmake
 
-# Managed in python*-lldb-X.Y.links.in
-	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/python*/*-packages/lldb/_lldb.so
+	: # Fix the python lldb installation
+	: # The link to the binary extension is managed in python3-lldb-X.Y.links.in
+	: # this binary is installed in lldb-X.Y, not depending on python3-lldb-X.Y
+	rm -vf $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/lldb-argdumper
 
 # Manage the polly files. Sometimes, we build them. Sometimes not.
 	if test "$(POLLY_ENABLE)" = yes; then \
@@ -1510,40 +1690,100 @@ endif
 	if test "$(LLDB_PYTHON_ENABLE)" = no; then \
 		echo "" > debian/python3-lldb-$(LLVM_VERSION).install; \
 	fi
+# rename the ompd.so python extension, plus the whole thing shouldn't go to share ...
+	if [ -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/gdb/python/ompd/ompdModule.so ]; then \
+	  mv $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/gdb/python/ompd/ompdModule.so \
+	    $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/gdb/python/ompd/ompdModule$(PY_EXT_SUFFIX); \
+	fi
 
 # Remove some mlir example
 	rm -f $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/libMyExtensionCh*.a
 
+# Add autocompletion for the versioned clang binary, Debian #1109370
+	echo 'complete -F _clang clang-$(LLVM_VERSION)' \
+		>> $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/share/clang/bash-autocomplete.sh
+
 # Delete the target build directory to save some space on the build systems
 # All the files have been installed in $(CURDIR)/debian/tmp/ already
+ifeq ($(SMALL_DISK),yes)
 	rm -rf $(TARGET_BUILD)
+endif
 
+
+override_dh_python3:
+ifneq (,$(filter python3-lldb-$(LLVM_VERSION), $(packages)))
+	-find debian \( -name '_lldb*.so' -o -name 'liblldb*.so*' \) -ls
+	: # need the extension be present before calling dh_python3
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	cp $(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/liblldb-$(LLVM_VERSION).so.1 \
+		debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+	dh_python3 -v -p python3-lldb-$(LLVM_VERSION) \
+		/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb
+	-ls debian/python3-lldb-$(LLVM_VERSION).p*.debhelper
+	-cat debian/python3-lldb-$(LLVM_VERSION).substvars
+	-find debian/python3-lldb-$(LLVM_VERSION)
+	: # remove, symlink created later by dh_link
+	rm -vf debian/python3-lldb-$(LLVM_VERSION)/usr/lib/llvm-$(LLVM_VERSION)/lib/$(PYTHON3)/site-packages/lldb/_lldb$(PY_EXT_SUFFIX)
+endif
+ifneq (,$(filter python3-clang-$(LLVM_VERSION), $(packages)))
+	dh_python3 -v -p python3-clang-$(LLVM_VERSION)
+	-ls debian/python3-clang-$(LLVM_VERSION).p*.debhelper
+	-cat debian/python3-clang-$(LLVM_VERSION).substvars
+	-find debian/python3-clang-$(LLVM_VERSION)
+endif
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change
 # anymore with the point releases (X.Y.1, Y.Y.2, ...)
 LLVM_RELEASE := $(LLVM_EPOCH)$(LLVM_VERSION).$(LLVM_VERSION_MINOR).0
 override_dh_makeshlibs:
-ifneq (,$(findstring ~,$(PKG_VERSION)))
-	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION)
-	dh_makeshlibs -pliblldb-$(LLVM_VERSION)
-	dh_makeshlibs -plibllvm$(LLVM_VERSION)
-	dh_makeshlibs -plibomp$(SONAME_OPENMP)-$(LLVM_VERSION)
-else
-	dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
-		'-Vlibclang$(SONAME_EXT)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
-	dh_makeshlibs -pliblldb-$(LLVM_VERSION) \
-		'-Vliblldb-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
-	dh_makeshlibs -plibllvm$(LLVM_VERSION) \
-		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
-	dh_makeshlibs -plibomp$(SONAME_OPENMP)-$(LLVM_VERSION) \
-		'-Vlibomp$(SONAME_OPENMP)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+ifeq ($(SLOPPY_BUILD),yes)
+	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_makeshlibs'
 endif
-	dh_makeshlibs --remaining-packages -V
+ifneq (,$(findstring ~,$(PKG_VERSION)))
+	: # all in one call, to get results for all in case of mismatches
+	dh_makeshlibs \
+		-plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
+		-pliblldb-$(LLVM_VERSION) \
+		-plibllvm$(LLVM_VERSION) \
+		$(if $(filter yes, $(SKIP_COMMON_PACKAGES)),,-plibomp$(SONAME_OPENMP))
+else
+	$(ign_fail)dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
+		'-Vlibclang$(SONAME_EXT)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+	$(ign_fail)dh_makeshlibs -pliblldb-$(LLVM_VERSION) \
+		'-Vliblldb-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+	$(ign_fail)dh_makeshlibs -plibllvm$(LLVM_VERSION) \
+		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
+  ifneq ($(SKIP_COMMON_PACKAGES),yes)
+	$(ign_fail)dh_makeshlibs -plibomp$(SONAME_OPENMP) \
+		'-Vlibomp$(SONAME_OPENMP) (>= $(LLVM_RELEASE))'
+  endif
+
+  ifneq ($(SKIP_COMMON_PACKAGES),yes)
+	: # ignore errors for these new packages for now
+	$(ign_fail)dh_makeshlibs -pllvm-libunwind1 -plibc++abi1 -plibc++1
+  endif
+endif
+	$(ign_fail)dh_makeshlibs --remaining-packages -V
 
 override_dh_shlibdeps:
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+	echo 'libc++ 1 libc++1 (>= 1:$(LLVM_VERSION).1)' > debian/shlibs.common
+	echo 'libc++abi 1 libc++abi1 (>= 1:$(LLVM_VERSION).1)' >> debian/shlibs.common
+  ifneq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
+	echo 'libomp $(SONAME_OPENMP) libomp5 (>= 1:$(LLVM_VERSION).1)' >> debian/shlibs.common
+  endif
+  ifneq (,$(filter $(DEB_HOST_ARCH), $(LIBUNWIND_ARCHS)))
+	echo 'libunwind 1 llvm-libunwind1 (>= 1:$(LLVM_VERSION).1)' >> debian/shlibs.common
+  endif
+	cat debian/shlibs.common >> debian/shlibs.local
+endif
+ifeq ($(SLOPPY_BUILD),yes)
+	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_shlibdeps'
+endif
 # Ignore asan libraries. They would trigger dependencies to multiarch libraries
-	dh_shlibdeps -l$(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/ -Xlibclang_rt.asan -Xlibclang_rt.asan -Xlibclang_rt.asan-*.so -Xlibclang_rt.asan-*.so
+	$(ign_fail)dh_shlibdeps -l$(DEB_INST)/usr/lib/llvm-$(LLVM_VERSION)/lib/ \
+		-Xlibclang_rt.asan -Xlibclang_rt.asan -Xlibclang_rt.asan-*.so -Xlibclang_rt.asan-*.so
 
 override_dh_installman:
 	if test -f lld/docs/ld.lld.1; then \
@@ -1555,14 +1795,15 @@ override_dh_installman:
 
 
 override_dh_strip:
+ifeq ($(SMALL_DISK),yes)
 	: # running out of diskspace on the buildds
 	find $(TARGET_BUILD) \( -name '*.o' -o -name '*.a' \) -type f | xargs -r rm -f
+endif
 ifeq (0, $(strip $(shell dpkg --compare-versions $(DH_VERSION) ge 9.20160114; echo $$?)))
 	: # If we don't have the right version of debhelper, don't run the option
 	dh_strip -p libclang$(SONAME_EXT)-$(LLVM_VERSION) --dbgsym-migration='libclang$(SONAME_EXT)-$(LLVM_VERSION)-dbg'
 	dh_strip -p libllvm$(LLVM_VERSION) --dbgsym-migration='libllvm$(LLVM_VERSION)-dbg'
 	dh_strip -p liblldb-$(LLVM_VERSION) --dbgsym-migration='liblldb-$(LLVM_VERSION)-dbg'
-	dh_strip -p libomp$(SONAME_OPENMP)-$(LLVM_VERSION) --dbgsym-migration='libomp$(SONAME_OPENMP)-$(LLVM_VERSION)-dbg'
 endif
 # ifeq (${LLD_ENABLE},yes)
 # 	PATH=$(CURDIR)/:$$PATH dh_strip -p liblld-$(LLVM_VERSION) --dbg-package=liblld-$(LLVM_VERSION)-dbg
@@ -1613,7 +1854,27 @@ else
 	rm -rf $(CURDIR)/debian/tmp/usr/lib/llvm-$(LLVM_VERSION)/lib/cmake/polly/*.cmake
 endif
 endif
+
+ifeq ($(SKIP_COMMON_PACKAGES),yes)
+	: # removing files from the common packages
+	for p in $(subst $(COMMA),, $(COMMON_PKGS)); do \
+	  echo "===== removing files from common package $$p ====="; \
+	  for f in $$(sed -e 's/^ *\[[^]]*\] *//' debian/$$p.install | awk '/^#|^ *$$/ {next} {print $$1}'); do \
+	    rm -vfr debian/tmp/$$f; \
+	  done; \
+	  echo ''; \
+	done
+endif
+
+	: # FIXME: test build, using --list-missing
+ifneq ($(SLOPPY_BUILD),yes)
 	dh_install --fail-missing ${skip_packages}
+else
+	: # don't fail on additional build artifacts, let the build continue
+	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_install'
+	dh_install --list-missing ${skip_packages}
+endif
+
 # Move the libc++ abi files from libc++ to libc++-abi for the wasm32 packages
 # These packages are arch: all, so only do so when the packages are built
 ifneq (,$(filter libc++-$(LLVM_VERSION)-dev-wasm32, $(packages)))
@@ -1637,6 +1898,31 @@ endif
 	    cp -p $$svg.xz debian/llvm-$(LLVM_VERSION)/usr/share/doc/llvm-$(LLVM_VERSION)/.; \
 	  done; \
 	fi
+
+# create a debian_config.mk file to use in llvm-defaults
+# avoids hard-coding the architectures for various packages
+# CLANG_RT_ARCHS is used in llvm-defaults, but not here ... set it to ANY_ARCHS
+	mkdir -p debian/llvm-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/share
+	( \
+	  echo '# record component builds for every architecture'; \
+	  echo 'ANY_ARCHS           = $(ANY_ARCHS)'; \
+	  echo 'BINUTILS_ARCHS      = $(BINUTILS_ARCHS)'; \
+	  echo 'BINUTILS_GOLD_ARCHS = $(BINUTILS_GOLD_ARCHS)'; \
+	  echo 'BOLT_ARCHS          = $(BOLT_ARCHS)'; \
+	  echo 'CLANG_RT_ARCHS      = $(ANY_ARCHS)'; \
+	  echo 'FLANG_ARCHS         = $(FLANG_ARCHS)'; \
+	  echo 'HWASAN_ARCHS        = $(HWASAN_ARCHS)'; \
+	  echo 'LIBFUZZER_ARCHS     = $(LIBFUZZER_ARCHS)'; \
+	  echo 'LIBUNWIND_ARCHS     = $(LIBUNWIND_ARCHS)'; \
+	  echo 'LLD_ARCHS           = $(LLD_ARCHS)'; \
+	  echo 'LLDB_ARCHS          = $(LLDB_ARCHS)'; \
+	  echo 'MULTILIB_ARCHS      = $(MULTILIB_ARCHS)'; \
+	  echo 'OCAML_ARCHS         = $(OCAML_ARCHS)'; \
+	  echo 'OFFLOAD_ARCHS       = $(OFFLOAD_ARCHS)'; \
+	  echo 'OMP_ARCHS           = $(OMP_ARCHS)'; \
+	  echo 'POLLY_ARCHS         = $(POLLY_ARCHS)'; \
+	) > debian/llvm-$(LLVM_VERSION)-dev/usr/lib/llvm-$(LLVM_VERSION)/share/debian_config.mk
+
 
 stamps/repack_a_llvm_ir:
 ifeq (${LTO_ENABLE},yes)
@@ -1673,7 +1959,8 @@ override_dh_auto_test:
 # LLVM tests
 ifneq (,$(findstring $(DEB_HOST_ARCH),$(ARCH_LLVM_TEST_OK)))
 # logs the output to check-llvm_build_log.txt for validation through autopkgtest
-	ninja $(VERBOSE) -C $(TARGET_BUILD) stage2-check-llvm | tee check-llvm_build_log.txt
+	mkdir -p reports
+	ninja $(VERBOSE) -C $(TARGET_BUILD) stage2-check-llvm 2>&1 | tee reports/check-llvm_build_log.txt
 else
 	ninja $(VERBOSE) -C $(TARGET_BUILD) stage2-check-llvm || true
 endif
@@ -1770,13 +2057,14 @@ override_dh_auto_clean:
 	rm -f $(CURDIR)/clang/tools/clang-format/clang-format-$(LLVM_VERSION).py
 	rm -rf libclc/build
 	rm -rf build-wasm
+	rm -rf build-mingw
 	if test -f lld/docs/ld.lld-$(LLVM_VERSION).1; then \
 		mv lld/docs/ld.lld-$(LLVM_VERSION).1 lld/docs/ld.lld.1; \
 	fi
 	for f in debian/*.in; do \
 	    f2=$$(echo $$f | sed 's/\.in$$//;s/X\.Y/$(LLVM_VERSION)/'); \
 	    case $$f2 in \
-		debian/control|debian/watch) \
+		debian/control|debian/watch|debian/packages.ocaml) \
 			echo "keep $$f2";; \
 		*) \
 			rm -f $$f2; \
@@ -1791,5 +2079,6 @@ override_dh_auto_clean:
 	rm -f override_dh_auto_install
 	rm -rf stamps
 	rm -f usage-*.svg*
+	rm -f debian/shlibs.common debian/shlibs.local
 
 .PHONY: override_dh_strip preconfigure

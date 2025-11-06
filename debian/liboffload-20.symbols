@@ -1,0 +1,5 @@
+#! /usr/bin/dh-exec
+libLLVMOffload.so.20.1 #PACKAGE# #MINVER#
+ (symver)VERS1.0 1:21
+libomptarget.so.20.1 #PACKAGE# #MINVER#
+ (symver)VERS1.0 1:21

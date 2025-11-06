@@ -89,6 +89,7 @@ remove-apple-clang-manpage.diff
 
 # Hurd port
 hurd/hurd-pathmax.diff
+hurd/47211c4b96e99a3344a71570a99b991c5f5c1c01.patch
 
 930008-arm.diff
 bootstrap-fix-include-next.diff
@@ -109,7 +110,6 @@ openmp-fix-runtimes-build.diff
 libclc-fix-prepare_builtins-rpath.diff
 llvm-runtimes-builtins-build-check.diff
 issue-54242.diff
-protobuf_3.21.patch
 
 # compiler-rt
 compiler-rt/compilerrt-builtins-arch-fix-armhf.diff
@@ -141,3 +141,7 @@ bolt-disable-proc-check.diff
 python3.13-quote.diff
 #cmake-issue-126358.diff
 ubuntu-questing.patch
+ubuntu-resolute.patch
+
+# only apply this patch for Ubuntu 25.10 or newer
+#ubuntu-clang-use-RVA23U64-profile.patch
