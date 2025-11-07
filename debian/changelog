@@ -4,8 +4,9 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
   * Update watch file, use with --force-download to fetch the integration
     testsuite.
+  * Bump llvm-spirv build dependency to 21 again.
 
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 19:28:09 +0100
+ -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
 
 llvm-toolchain-21 (1:21.1.4-8) unstable; urgency=medium
 
