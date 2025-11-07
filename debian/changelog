@@ -8,6 +8,8 @@ llvm-toolchain-17 (1:17.0.6-23) UNRELEASED; urgency=medium
   * libpolly: Remove M-A: same attribute. Closes: #1055371.
   * CVE-2024-7883, issue using Arm Cortex-M Security Extensions (CMSE).
     Closes: #1104016.
+  * Backport a patch fixinga miscompilation of certain floating point
+    library calls. Closes: #1082770.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build

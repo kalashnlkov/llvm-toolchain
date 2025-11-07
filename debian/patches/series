@@ -169,3 +169,4 @@ ubuntu-plucky.patch
 ubuntu-questing.patch
 ubuntu-resolute.patch
 CVE-2024-7883.diff
+backport-miscompile-floating-point.diff
