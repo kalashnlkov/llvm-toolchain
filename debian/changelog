@@ -1,3 +1,9 @@
+llvm-toolchain-17 (1:17.0.6-23) UNRELEASED; urgency=medium
+
+  * Fix ftbfs with C23. Closes: #1097307, #1098880.
+
+ -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 18:16:19 +0100
+
 llvm-toolchain-17 (1:17.0.6-22) unstable; urgency=medium
 
   [ Matthias Klose ]
