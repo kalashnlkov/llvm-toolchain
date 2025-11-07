@@ -707,7 +707,6 @@ Description: Offload Library - Development Package
 
 Package: liboffload-19
 Build-Profiles: <!llvm.noclang>
-Multi-Arch: same
 Architecture: amd64 arm64 ppc64el
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: ${t64:Provides}, liboffload-x.y
