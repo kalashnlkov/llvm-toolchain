@@ -701,7 +701,6 @@ Architecture: any
 Multi-Arch: same
 Depends: libc++1-17t64 (= ${binary:Version}), ${misc:Depends},
  libc++abi-17-dev (= ${binary:Version}),
- libunwind-17-dev [amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64]
 Breaks: libc++-dev (<< 44), libc++abi-17-dev (<< 1:17.0.6~++20231206041259)
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
