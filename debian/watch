@@ -4,7 +4,7 @@ opts=repack,compression=xz, \
   (?:.*?/)?llvmorg-(22[\d\.\-]+).tar.gz
 
 # FIXME: only works when using --force-download
-# Newest version of integration-test-suite on remote site is 0.0~git20240518.a962677, local version is 19.1.1
+# Newest version of integration-test-suite on remote site is 0.0~git20240518.a962677, local version is 22.1.x
 opts=\
 component=integration-test-suite,\
 mode=git,\
