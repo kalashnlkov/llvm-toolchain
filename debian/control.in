@@ -697,7 +697,6 @@ Architecture: any
 Multi-Arch: same
 Depends: libc++1-@LLVM_VERSION@ (= ${binary:Version}), ${misc:Depends},
  libc++abi-@LLVM_VERSION@-dev (= ${binary:Version}),
- libunwind-@LLVM_VERSION@-dev [amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64]
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
 Replaces: libc++-x.y-dev

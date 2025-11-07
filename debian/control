@@ -697,7 +697,6 @@ Architecture: any
 Multi-Arch: same
 Depends: libc++1-18 (= ${binary:Version}), ${misc:Depends},
  libc++abi-18-dev (= ${binary:Version}),
- libunwind-18-dev [amd64 arm64 armhf i386 loong64 ppc64el ppc64 riscv64]
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
 Replaces: libc++-x.y-dev

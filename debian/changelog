@@ -4,6 +4,7 @@ llvm-toolchain-18 (1:18.1.8-20) UNRELEASED; urgency=medium
   * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
   * Fix ftbfs with C23. Closes: #1098879, #1114187.
   * Make Ubuntu plucky, questing, resolute known distros.
+  * libc++abi: Don't depend on libunwind. Closes: #1071210.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
