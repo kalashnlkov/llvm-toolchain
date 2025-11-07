@@ -564,6 +564,10 @@ endif
 
 # Enable openmp (or not)
 OMP_ARCHS = amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
+
+# FIXME: what exactly enables ompd? e.g. not enabled on armhf, mips64el, hurd-any
+OMPD_ARCHS = amd64 arm64 loong64 ppc64 ppc64el riscv64
+
 OPENMP_ENABLE=yes
 ifeq (,$(filter $(DEB_HOST_ARCH), $(OMP_ARCHS)))
   OPENMP_ENABLE=no
@@ -870,6 +874,7 @@ stamps/preconfigure:
 			-e "s|@OCAML_ARCHS@|$(OCAML_ARCHS)|g" \
 			-e "s#@OCAML_BUILD_DEPS@#$(OCAML_BUILD_DEPS)#g" \
 			-e "s|@OMP_ARCHS@|$(OMP_ARCHS)|g" \
+			-e "s|@OMPD_ARCHS@|$(OMPD_ARCHS)|g" \
 			-e "s|@OFFLOAD_ARCHS@|$(OFFLOAD_ARCHS)|g" \
 			-e "s|@FLANG_ARCHS@|$(FLANG_ARCHS)|g" \
 			-e "s|@LIBC_ARCHS@|$(LIBC_ARCHS)|g" \
@@ -1690,7 +1695,7 @@ endif
 
 # Disable the python binding for buster. not sure why it regressed
 # regressed de4364f1ecaa..0745b0c0354a
-	if test "$(DISTRO)" = "buster" -o "$(DEB_HOST_ARCH)" = "mips64el"; then \
+	if test "$(DISTRO)" = "buster"; then \
 		mkdir -p $(DEB_INST)/$(LLVM_DIR)/share/gdb/python/ompd/; \
 		touch $(DEB_INST)/$(LLVM_DIR)/share/gdb/python/ompd/empty; \
 	fi
@@ -1865,7 +1870,7 @@ endif
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	: # removing files from the common packages
-	for p in $(subst $(COMMA),, $(COMMON_PKGS)); do \
+	for p in $(COMMON_PKGS); do \
 	  echo "===== removing files from common package $$p ====="; \
 	  for f in $$(sed -e 's/^ *\[[^]]*\] *//' debian/$$p.install | awk '/^#|^ *$$/ {next} {print $$1}'); do \
 	    rm -vfr debian/tmp/$$f; \
@@ -1927,6 +1932,7 @@ endif
 	  echo 'OCAML_ARCHS         = $(OCAML_ARCHS)'; \
 	  echo 'OFFLOAD_ARCHS       = $(OFFLOAD_ARCHS)'; \
 	  echo 'OMP_ARCHS           = $(OMP_ARCHS)'; \
+	  echo 'OMPD_ARCHS           = $(OMPD_ARCHS)'; \
 	  echo 'POLLY_ARCHS         = $(POLLY_ARCHS)'; \
 	) > debian/llvm-$(LLVM_VERSION)-dev/$(LLVM_DIR)/share/debian_config.mk
 

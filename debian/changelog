@@ -3,6 +3,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
   * Update watch file, use with --force-download to fetch the integration
     testsuite.
+  * Introduce an OMPD_ARCHS macro and use it.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
 
