@@ -6,6 +6,8 @@ llvm-toolchain-18 (1:18.1.8-20) UNRELEASED; urgency=medium
   * Make Ubuntu plucky, questing, resolute known distros.
   * libc++abi: Don't depend on libunwind. Closes: #1071210.
   * Remove M-A: same attribute from libmlir-*. Closes: #1104336.
+  * CVE-2024-7883, issue using Arm Cortex-M Security Extensions (CMSE).
+    Closes: #1104016.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
