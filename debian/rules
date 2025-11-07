@@ -1863,7 +1863,7 @@ endif
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	: # removing files from the common packages
-	for p in $(subst $(COMMA),, $(COMMON_PKGS)); do \
+	for p in $(COMMON_PKGS); do \
 	  echo "===== removing files from common package $$p ====="; \
 	  for f in $$(sed -e 's/^ *\[[^]]*\] *//' debian/$$p.install | awk '/^#|^ *$$/ {next} {print $$1}'); do \
 	    rm -vfr debian/tmp/$$f; \
