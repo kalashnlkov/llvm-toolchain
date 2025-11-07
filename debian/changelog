@@ -1,3 +1,10 @@
+llvm-toolchain-20 (1:20.1.8-2) UNRELEASED; urgency=medium
+
+  * d/rules: Disable COMPILER_RT_BUILD_BUILTINS for s390x, still unsupported
+    in 20.x (and 19.x), only supported with 21.x.
+
+ -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:38:55 +0100
+
 llvm-toolchain-20 (1:20.1.8-1) experimental; urgency=medium
 
   * Merge 21 changes from 1:21.1.1-1 up to 1:21.1.4-7.
