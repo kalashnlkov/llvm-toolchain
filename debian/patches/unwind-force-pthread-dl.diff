@@ -1,7 +1,7 @@
-Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/libunwind/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20251107100819+8a6d5f68e48f/libunwind/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/libunwind/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/libunwind/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20251107100819+8a6d5f68e48f.orig/libunwind/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20251107100819+8a6d5f68e48f/libunwind/CMakeLists.txt
 @@ -323,14 +323,17 @@ if (MSVC)
    add_definitions(-D_CRT_SECURE_NO_WARNINGS)
  endif()
@@ -24,5 +24,5 @@ Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/libunwind/CMakeL
 +#  endif()
 +#endif()
  
- #===============================================================================
- # Setup Source Code
+ if (RUNTIMES_EXECUTE_ONLY_CODE)
+   add_compile_definitions(_LIBUNWIND_EXECUTE_ONLY_CODE)
