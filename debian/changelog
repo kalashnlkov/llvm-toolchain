@@ -2,6 +2,7 @@ llvm-toolchain-17 (1:17.0.6-23) UNRELEASED; urgency=medium
 
   [ Matthias Klose ]
   * Fix ftbfs with C23. Closes: #1097307, #1098880.
+  * Make Ubuntu plucky, questing, resolute known distros.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build

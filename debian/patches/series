@@ -165,3 +165,6 @@ gcc-15.diff
 sanitizer-137440.patch
 sanitizer-137403.patch
 sanitizer-149140.patch
+ubuntu-plucky.patch
+ubuntu-questing.patch
+ubuntu-resolute.patch
