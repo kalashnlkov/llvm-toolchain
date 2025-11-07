@@ -3,6 +3,7 @@ llvm-toolchain-18 (1:18.1.8-20) UNRELEASED; urgency=medium
   [ Matthias Klose ]
   * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
   * Fix ftbfs with C23. Closes: #1098879, #1114187.
+  * Make Ubuntu plucky, questing, resolute known distros.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
