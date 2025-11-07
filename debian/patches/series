@@ -162,3 +162,6 @@ arm64-clang-gcc-14.patch
 python3.13-quote.diff
 python3.13.diff
 gcc-15.diff
+sanitizer-137440.patch
+sanitizer-137403.patch
+sanitizer-149140.patch

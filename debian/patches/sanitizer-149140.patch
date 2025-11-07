@@ -1,0 +1,107 @@
+From 56a222fb580609085cf39209da8f1057267eef27 Mon Sep 17 00:00:00 2001
+From: trcrsired <uwgghhbcad@gmail.com>
+Date: Thu, 17 Jul 2025 12:18:30 +0800
+Subject: [PATCH] [sanitizer] Remove usage of termios ioctl constants for glibc
+
+glibc 2.42 made all usage of termios ioctl constants strictly internal.
+
+Therefore, we remove all usage for those removed constants for glibc.
+
+We keep a pesudo definition for PowerPC to make bots happy.
+
+[sanitizer] avoid using ioctl constants for glibc above 2.41
+
+[compiler-rt] code formatting to make CI happy
+
+[compiler-rt] fix a missing #endif
+---
+ .../sanitizer_common_interceptors_ioctl.inc       |  4 ++++
+ .../lib/sanitizer_common/sanitizer_platform.h     | 15 +++++++++++++++
+ .../sanitizer_platform_limits_posix.cpp           |  4 ++++
+ .../sanitizer_platform_limits_posix.h             |  4 +++-
+ 4 files changed, 26 insertions(+), 1 deletion(-)
+
+--- a/compiler-rt/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
++++ b/compiler-rt/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
+@@ -338,12 +338,16 @@ static void ioctl_table_fill() {
+   _(SOUND_PCM_WRITE_CHANNELS, WRITE, sizeof(int));
+   _(SOUND_PCM_WRITE_FILTER, WRITE, sizeof(int));
+   _(TCFLSH, NONE, 0);
++#    if SANITIZER_TERMIOS_IOCTL_CONSTANTS
+   _(TCGETS, WRITE, struct_termios_sz);
++#    endif
+   _(TCSBRK, NONE, 0);
+   _(TCSBRKP, NONE, 0);
++#    if SANITIZER_TERMIOS_IOCTL_CONSTANTS
+   _(TCSETS, READ, struct_termios_sz);
+   _(TCSETSF, READ, struct_termios_sz);
+   _(TCSETSW, READ, struct_termios_sz);
++#    endif
+   _(TCXONC, NONE, 0);
+   _(TIOCGLCKTRMIOS, WRITE, struct_termios_sz);
+   _(TIOCGSOFTCAR, WRITE, sizeof(int));
+--- a/compiler-rt/lib/sanitizer_common/sanitizer_platform.h
++++ b/compiler-rt/lib/sanitizer_common/sanitizer_platform.h
+@@ -445,4 +445,19 @@
+ #  define SANITIZER_START_BACKGROUND_THREAD_IN_ASAN_INTERNAL 0
+ #endif
+ 
++#if SANITIZER_LINUX
++#  if SANITIZER_GLIBC
++// Workaround for
++// glibc/commit/3d3572f59059e2b19b8541ea648a6172136ec42e
++// Linux: Keep termios ioctl constants strictly internal
++#    if __GLIBC_PREREQ(2, 41)
++#      define SANITIZER_TERMIOS_IOCTL_CONSTANTS 0
++#    else
++#      define SANITIZER_TERMIOS_IOCTL_CONSTANTS 1
++#    endif
++#  else
++#    define SANITIZER_TERMIOS_IOCTL_CONSTANTS 1
++#  endif
++#endif
++
+ #endif  // SANITIZER_PLATFORM_H
+--- a/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.cpp
++++ b/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.cpp
+@@ -756,15 +756,19 @@ unsigned struct_ElfW_Phdr_sz = sizeof(El
+ #endif // SOUND_VERSION
+   unsigned IOCTL_TCFLSH = TCFLSH;
+   unsigned IOCTL_TCGETA = TCGETA;
++#    if SANITIZER_TERMIOS_IOCTL_CONSTANTS
+   unsigned IOCTL_TCGETS = TCGETS;
++#    endif
+   unsigned IOCTL_TCSBRK = TCSBRK;
+   unsigned IOCTL_TCSBRKP = TCSBRKP;
+   unsigned IOCTL_TCSETA = TCSETA;
+   unsigned IOCTL_TCSETAF = TCSETAF;
+   unsigned IOCTL_TCSETAW = TCSETAW;
++#    if SANITIZER_TERMIOS_IOCTL_CONSTANTS
+   unsigned IOCTL_TCSETS = TCSETS;
+   unsigned IOCTL_TCSETSF = TCSETSF;
+   unsigned IOCTL_TCSETSW = TCSETSW;
++#    endif
+   unsigned IOCTL_TCXONC = TCXONC;
+   unsigned IOCTL_TIOCGLCKTRMIOS = TIOCGLCKTRMIOS;
+   unsigned IOCTL_TIOCGSOFTCAR = TIOCGSOFTCAR;
+--- a/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.h
++++ b/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.h
+@@ -1257,15 +1257,17 @@ extern unsigned IOCTL_SNDCTL_COPR_WCODE;
+ extern unsigned IOCTL_SNDCTL_COPR_WDATA;
+ extern unsigned IOCTL_TCFLSH;
+ extern unsigned IOCTL_TCGETA;
+-extern unsigned IOCTL_TCGETS;
+ extern unsigned IOCTL_TCSBRK;
+ extern unsigned IOCTL_TCSBRKP;
+ extern unsigned IOCTL_TCSETA;
+ extern unsigned IOCTL_TCSETAF;
+ extern unsigned IOCTL_TCSETAW;
++#    if SANITIZER_TERMIOS_IOCTL_CONSTANTS
++extern unsigned IOCTL_TCGETS;
+ extern unsigned IOCTL_TCSETS;
+ extern unsigned IOCTL_TCSETSF;
+ extern unsigned IOCTL_TCSETSW;
++#    endif
+ extern unsigned IOCTL_TCXONC;
+ extern unsigned IOCTL_TIOCGLCKTRMIOS;
+ extern unsigned IOCTL_TIOCGSOFTCAR;
