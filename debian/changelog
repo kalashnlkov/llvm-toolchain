@@ -1,4 +1,4 @@
-llvm-toolchain-20 (1:20.1.8-1) UNRELEASED; urgency=medium
+llvm-toolchain-20 (1:20.1.8-1) experimental; urgency=medium
 
   * Merge 21 changes from 1:21.1.1-1 up to 1:21.1.4-7.
 
@@ -119,6 +119,8 @@ llvm-toolchain-20 (1:20.1.8-1) UNRELEASED; urgency=medium
   * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_DIR.
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
 
+  * Stop building packages built by LLVM 21.
+
   [ Sylvestre Ledru ]
   * Never use libunwind for libc++abi. Thanks to Norbert Lange for the fix.
   * Refresh the list of the symbols in libclang & libomp. See #1117600.
@@ -141,7 +143,7 @@ llvm-toolchain-20 (1:20.1.8-1) UNRELEASED; urgency=medium
   * Move clang-cl and clang-scan-deps from clang-tools to the clang package.
   * Build compiler-rt for mingw-w64.
 
- -- Matthias Klose <doko@debian.org>  Thu, 06 Nov 2025 05:45:20 +0100
+ -- Matthias Klose <doko@debian.org>  Thu, 06 Nov 2025 12:51:02 +0100
 
 llvm-toolchain-20 (1:20.1.8-1~exp1) experimental; urgency=medium
 

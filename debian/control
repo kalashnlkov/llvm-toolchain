@@ -5,7 +5,7 @@ Rules-Requires-Root: no
 Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
 Uploaders: Sylvestre Ledru <sylvestre@debian.org>, Gianfranco Costamagna <locutusofborg@debian.org>
 Build-Depends: debhelper (>= 11.0), cmake, ninja-build,
-    chrpath, texinfo, sharutils,
+    chrpath, texinfo, sharutils, libc++1, libc++abi1, libomp5 [amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64], llvm-libunwind1 [amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64], libllvm21,
     libelf-dev,
     libffi-dev,
     lsb-release, patchutils, diffstat, xz-utils, python3-dev,
@@ -635,19 +635,6 @@ Description: LLVM OpenMP runtime - dev package
  linked against, and that manages the multiple threads in an OpenMP program
  while it is executing.
 
-Package: libomp5
-Architecture: amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
-Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Provides: libomp-x.y
-Conflicts: libomp-x.y
-Breaks: libomp5-20
-Replaces: libomp5-20, libomp-x.y
-Description: LLVM OpenMP runtime
- The runtime is the part of the OpenMP implementation that your code is
- linked against, and that manages the multiple threads in an OpenMP program
- while it is executing.
-
 Package: libomp-20-doc
 Section: doc
 Architecture: all
@@ -693,29 +680,6 @@ Description: Offload Library
  such as GPUs or FPGAs.
 
 # ------------- libcxx -------------
-
-Package: libc++1
-Section: libs
-Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Suggests: clang
-Provides: libc++-x.y
-Conflicts: libc++-x.y
-Replaces: libc++1-20, libc++-x.y
-Breaks: libc++1-21, libc++1-20, libc++1-19, libc++abi1-19, libc++1-14, libc++abi1-14
-Description: LLVM C++ Standard library
- libc++ is another implementation of the C++ standard library.
- .
- Features and Goals
- .
-   * Correctness as defined by the C++ standards.
-   * Fast execution.
-   * Minimal memory use.
-   * Fast compile times.
-   * ABI compatibility with gcc's libstdc++ for some low-level features such
-     as exception objects, rtti and memory allocation.
-   * Extensive unit tests.
 
 Package: libc++-20-dev
 Section: libdevel
@@ -763,24 +727,6 @@ Description: LLVM C++ Standard library (WASI)
  This package provides a version for the 32-bit WebAssembly System Interface.
 
 # ------------- libcxxabi -------------
-
-Package: libc++abi1
-Section: libs
-Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
-Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Provides: libc++abi-x.y
-Conflicts: libc++abi-x.y
-Breaks: libc++abi1-20, libc++abi1-19, libc++abi1-14
-Replaces: libc++abi1-20, libc++abi-x.y
-Description: LLVM low level support for a standard C++ library
- libc++abi is another implementation of low level support for a standard C++
- library.
- .
- Features and Goals
- .
-   * Correctness as defined by the C++ standards.
-   * Provide a portable sublayer to ease the porting of libc++
 
 Package: libc++abi-20-dev
 Section: libdevel
@@ -856,24 +802,6 @@ Description: OpenCL C language implementation - development files
  This package contains development header files.
 
 # ------------- libunwind -------------
-
-Package: llvm-libunwind1
-Section: libs
-Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
-Multi-Arch: same
-wDepends: ${shlibs:Depends},
- ${misc:Depends}
-Provides: libunwind-x.y
-Conflicts: libunwind-x.y
-Breaks: libunwind-20
-Replaces: libunwind-x.y, libunwind-20
-Description: production-quality unwinder
- libunwind is a production-quality unwinder, with platform support for DWARF
- unwind info, SjLj, and ARM EHABI.
- .
- The low level libunwind API was designed to work either in-process (aka local)
- or to operate on another process (aka remote), but only the local path has
- been implemented. Remote unwinding remains as future work.
 
 Package: libunwind-20-dev
 Section: libdevel
