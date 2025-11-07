@@ -4,6 +4,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * Update watch file, use with --force-download to fetch the integration
     testsuite.
   * Introduce an OMPD_ARCHS macro and use it.
+  * Add a llvm.noclang build profile (not enabled by default).
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
 
