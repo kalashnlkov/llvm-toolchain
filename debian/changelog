@@ -1,7 +1,12 @@
 llvm-toolchain-18 (1:18.1.8-20) UNRELEASED; urgency=medium
 
+  [ Matthias Klose ]
   * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
   * Fix ftbfs with C23. Closes: #1098879, #1114187.
+
+  [ Gianfranco Costamagna ]
+  * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
+    in glibc-2.42 (termio/termios issues).
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 17:53:46 +0100
 
