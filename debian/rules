@@ -7,6 +7,15 @@ SPACE = $(EMPTY) $(EMPTY)
 PROJECTS = clang;clang-tools-extra;lld;cross-project-tests;mlir
 # openmp & libunwind aren't enabled for every platform
 
+DEB_BUILD_PROFILES := $(DEB_BUILD_PROFILES)
+export DEB_BUILD_PROFILES
+
+# FIXME: disable some PROJECTS according to build profiles
+#ifeq (,$(filter llvm.noclang, $(DEB_BUILD_PROFILES)))
+#  DEB_BUILD_PROFILES += llvm.noclang
+#  $(warning LLVM PROFILES: enabled build profile llvm.noclang)
+#endif
+
 TARGET_BUILD	:= build-llvm
 TARGET_BUILD_STAGE2    := $(TARGET_BUILD)/tools/clang/stage2-bins
 DEB_INST		:= $(CURDIR)/debian/tmp/
@@ -792,6 +801,9 @@ stamps/preconfigure:
 	@echo "Processors: $$(cat /proc/cpuinfo | grep --count '^processor')"
 	@echo "Used Processors: $(NJOBS) (out of $(NCPUS)), $(MEM_PER_CPU)kb/processor"
 
+	@echo "Build profiles: $(DEB_BUILD_PROFILES)"
+	@echo "Packages to build: $(packages)"
+
 	@echo "DEB_BUILD_OPTIONS=$(DEB_BUILD_OPTIONS)"
 	@echo "DEB_HOST_MULTIARCH=$(DEB_HOST_MULTIARCH)"
 	@echo "DEB_HOST_GNU_TYPE=$(DEB_HOST_GNU_TYPE)"
@@ -918,6 +930,7 @@ ifeq ($(SKIP_COMMON_PACKAGES),yes)
 	mv debian/control.new debian/control
 endif
 
+ifeq (,$(filter llvm.noclang, $(DEB_BUILD_PROFILES)))
 	if ! dh_listpackages|grep -q clang-$(LLVM_VERSION); then \
 		echo "Could not find clang-$(LLVM_VERSION) in the list of packages"; \
 		echo "Refresh debian/control ?"; \
@@ -925,6 +938,15 @@ endif
 		dh_listpackages; \
 		exit 1; \
 	fi
+else
+	if ! dh_listpackages|grep -q llvm-$(LLVM_VERSION); then \
+		echo "Could not find llvm-$(LLVM_VERSION) in the list of packages"; \
+		echo "Refresh debian/control ?"; \
+		echo "Package list:"; \
+		dh_listpackages; \
+		exit 1; \
+	fi
+endif
 	@mkdir -p stamps
 	touch $@
 
@@ -1332,7 +1354,7 @@ stamps/sccache-stats:
 
 override_dh_auto_build: \
   stamps/debian-full-build \
-  stamps/debian-libfuzzer-build \
+  $(if $(filter libfuzzer-%, $(packages)),stamps/debian-libfuzzer-build) \
   $(if $(filter libclc-%, $(packages)),stamps/debian-libclc-build) \
   $(if $(filter %-wasm32 %-wasm64, $(packages)),stamps/debian-wasm-build) \
   $(if $(filter %-dev-win, $(packages)),stamps/debian-mingw-build) \
@@ -1467,15 +1489,19 @@ endif
 #	cd $(TARGET_BUILD)/tools/clang/runtime/compiler-rt/clang_linux && rm -rf $$(find . -mindepth 2 -maxdepth 2 -type d) && rm -rf $$(find -empty) && rm -rf */.dir; \
 #	fi
 
+ifneq (,$(filter clang-tools-$(LLVM_VERSION), $(packages)))
 	mkdir -p debian/clang-tools-$(LLVM_VERSION)/$(LLVM_DIR)/bin/
 	cp compiler-rt/lib/asan/scripts/asan_symbolize.py \
 		debian/clang-tools-$(LLVM_VERSION)/$(LLVM_DIR)/bin/asan_symbolize
 	dh_link -p clang-tools-$(LLVM_VERSION) \
 		/$(LLVM_DIR)/bin/asan_symbolize /usr/bin/asan_symbolize-$(LLVM_VERSION)
+endif
 
+ifneq (,$(filter libfuzzer-$(LLVM_VERSION)-dev, $(packages)))
 ifeq (${LIBFUZZER_ENABLE},yes)
 	mkdir -p $(CURDIR)/debian/libfuzzer-$(LLVM_VERSION)-dev/$(LLVM_DIR)/lib/
 	cp -v $(TARGET_BUILD)/libFuzzer.a $(CURDIR)/debian/libfuzzer-$(LLVM_VERSION)-dev/$(LLVM_DIR)/lib/
+endif
 endif
 
 # Because of hurd, we are more flexible in what we include in libclang-X.Y-rt
@@ -1625,6 +1651,7 @@ endif
 		rm debian/*$(LLVM_VERSION)*manpages; \
 	fi
 
+ifneq (,$(filter libllvm-$(LLVM_VERSION)-ocaml-dev, $(packages)))
 # Rename OCaml bindings
 	if test "$(OCAML_ENABLE)" = yes; then \
 		mkdir -p "$(DEB_INST)$(OCAML_STDLIB_DIR)"; \
@@ -1635,6 +1662,7 @@ endif
 			"$(DEB_INST)$(OCAML_STDLIB_DIR)/llvm-$(LLVM_VERSION)"; \
 		fi; \
 	fi
+endif
 
 # For some reasons, from Ubuntu jammy, python stuff are installed in /local/lib, move it back
 	if test -d $(DEB_INST)/$(LLVM_DIR)/local/lib/; then \

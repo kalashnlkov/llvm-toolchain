@@ -1,6 +1,7 @@
 llvm-toolchain-19 (1:19.1.7-16) UNRELEASED; urgency=medium
 
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
+  * Add a llvm.noclang build profile (not enabled by default).
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:35:24 +0100
 
