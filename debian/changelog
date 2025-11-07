@@ -6,6 +6,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
     testsuite.
   * Bump llvm-spirv build dependency to 21 again.
   * Introduce an OMPD_ARCHS macro and use it.
+  * Add a llvm.noclang build profile (not enabled by default).
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
 

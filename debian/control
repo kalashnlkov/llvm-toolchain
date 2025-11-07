@@ -41,6 +41,7 @@ Vcs-Browser: https://salsa.debian.org/pkg-llvm-team/llvm-toolchain/tree/21
 # ------------- clang -------------
 
 Package: clang-21
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
  ${dep:devlibs-objc},
@@ -63,6 +64,7 @@ Description: C, C++ and Objective-C compiler
  provides most of the support of C++20.
 
 Package: clang-tools-21
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-21 (= ${binary:Version}),
  python3
@@ -79,6 +81,7 @@ Description: clang-based tools for C/C++ developments
  This package contains some clang-based tools like scan-build, etc.
 
 Package: clang-format-21
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  libllvm21 (= ${binary:Version})
@@ -95,6 +98,7 @@ Description: Tool to format C/C++/Obj-C code
  This package also provides vim and emacs plugins.
 
 Package: clang-tidy-21
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  libllvm21 (= ${binary:Version}),
@@ -107,6 +111,7 @@ Description: clang-based C++ linter tool
  for writing new checks.
 
 Package: clangd-21
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends},
  libllvm21 (= ${binary:Version}),
@@ -122,6 +127,7 @@ Description: Language server that provides IDE-like features to editors
  it can work with many editors through a plugin.
 
 Package: clang-21-doc
+Build-Profiles: <!llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: doc
@@ -137,6 +143,7 @@ Description: C, C++ and Objective-C compiler - Documentation
  This package contains the documentation.
 
 Package: libclang1-21
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -158,6 +165,7 @@ Description: C interface to the Clang library
  Clang-based development tools.
 
 Package: libclang-21-dev
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
@@ -175,6 +183,7 @@ Description: Clang library - Development package
  libclang1-21.
 
 Package: libclang-common-21-dev
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Multi-Arch: same
 Section: libdevel
@@ -193,6 +202,7 @@ Description: Clang library - Common development package
 # ------------- compiler-rt -------------
 
 Package: libclang-rt-21-dev
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -208,6 +218,7 @@ Description: Compiler-rt - development package
    * profile - Library which is used to collect coverage information.
 
 Package: libclang-rt-21-dev-wasm32
+Build-Profiles: <!llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: libdevel
@@ -216,6 +227,7 @@ Description: Compiler-rt - wasm32 builtins
  Provides the compiler-rt builtins for WebAssembly 32 bits
 
 Package: libclang-rt-21-dev-wasm64
+Build-Profiles: <!llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: libdevel
@@ -224,6 +236,7 @@ Description: Compiler-rt - wasm64 builtins
  Provides the compiler-rt builtins for WebAssembly 64 bits
 
 Package: libclang-rt-21-dev-win
+Build-Profiles: <!llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: libdevel
@@ -234,6 +247,7 @@ Description: Compiler-rt - Windows builtins
 # ------------- polly -------------
 
 Package: libpolly-21-dev
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -244,6 +258,7 @@ Description: High-level loop and data-locality optimizer
 # ------------- clang libraries -------------
 
 Package: libclang-cpp21
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm21 (= ${binary:Version})
@@ -265,6 +280,7 @@ Description: C++ interface to the Clang library
  Clang-based development tools.
 
 Package: libclang-cpp21-dev
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
@@ -291,6 +307,7 @@ Description: C++ interface to the Clang library
 
 
 Package: libfuzzer-21-dev
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-21 (= ${binary:Version})
@@ -312,6 +329,7 @@ Description: Library for coverage-guided fuzz testing
 
 
 Package: python3-clang-21
+Build-Profiles: <!llvm.noclang>
 Section: python
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, libclang-21-dev
@@ -329,6 +347,7 @@ Description: Clang Python Bindings
  This binding package provides access to the Clang compiler and libraries.
 
 Package: clang-21-examples
+Build-Profiles: <!llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: doc
@@ -461,6 +480,7 @@ Description: Modular compiler and toolchain technologies, tools
  This package provides tools for testing.
 
 Package: libllvm-21-ocaml-dev
+Build-Profiles: <!llvm.noocaml>
 Section: ocaml
 Architecture: amd64 arm64 ppc64el riscv64 s390x
 Suggests: llvm-21-doc
@@ -527,6 +547,7 @@ Description: Modular compiler and toolchain technologies, examples
 # ------------- lld -------------
 
 Package: lld-21
+Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm21 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -536,6 +557,7 @@ Description: LLVM-based linker
  Project.
 
 Package: liblld-21
+Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm21 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -548,6 +570,7 @@ Description: LLVM-based linker, library
  This package contains the LLD runtime library.
 
 Package: liblld-21-dev
+Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, lld-21 (= ${binary:Version}),
@@ -564,6 +587,7 @@ Description: LLVM-based linker, header files
 # ------------- lldb -------------
 
 Package: lldb-21
+Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm21 (= ${binary:Version}),
  python3-lldb-21
@@ -574,6 +598,7 @@ Description: Next generation, high-performance debugger
  Project, such as the Clang expression parser and LLVM disassembler.
 
 Package: liblldb-21
+Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm21 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -586,6 +611,7 @@ Description: Next generation, high-performance debugger, library
  This package contains the LLDB runtime library.
 
 Package: python3-lldb-21
+Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Section: python
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, liblldb-21 (= ${binary:Version})
@@ -601,6 +627,7 @@ Description: Next generation, high-performance debugger, python3 lib
  This binding package provides access to lldb.
 
 Package: liblldb-21-dev
+Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, lldb-21 (= ${binary:Version})
@@ -618,6 +645,7 @@ Description: Next generation, high-performance debugger, header files
 # managed in llvm-defaults
 
 Package: libomp-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
 Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
@@ -632,6 +660,7 @@ Description: LLVM OpenMP runtime - dev package
  while it is executing.
 
 Package: libomp5
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -645,6 +674,7 @@ Description: LLVM OpenMP runtime
  while it is executing.
 
 Package: libomp-21-doc
+Build-Profiles: <!llvm.noclang>
 Section: doc
 Architecture: all
 Multi-Arch: foreign
@@ -662,6 +692,7 @@ Description: LLVM OpenMP runtime - Documentation
 
 
 Package: liboffload-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 loong64 ppc64el
 Depends: liboffload-21 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
@@ -678,6 +709,7 @@ Description: Offload Library - Development Package
  applications that utilize the offload runtime.
 
 Package: liboffload-21
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 loong64 ppc64el
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: liboffload-x.y
@@ -691,6 +723,7 @@ Description: Offload Library
 # ------------- libcxx -------------
 
 Package: libc++1
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Multi-Arch: same
@@ -715,6 +748,7 @@ Description: LLVM C++ Standard library
    * Extensive unit tests.
 
 Package: libc++-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: libc++1 (>= ${binary:Version}), ${misc:Depends},
@@ -737,6 +771,7 @@ Description: LLVM C++ Standard library (development files)
    * Extensive unit tests.
 
 Package: libc++-21-dev-wasm32
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
@@ -762,6 +797,7 @@ Description: LLVM C++ Standard library (WASI)
 # ------------- libcxxabi -------------
 
 Package: libc++abi1
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Multi-Arch: same
@@ -781,6 +817,7 @@ Description: LLVM low level support for a standard C++ library
    * Provide a portable sublayer to ease the porting of libc++
 
 Package: libc++abi-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: libc++abi1 (>= ${binary:Version}), ${misc:Depends}
@@ -798,6 +835,7 @@ Description: LLVM low level support for a standard C++ library (development file
    * Provide a portable sublayer to ease the porting of libc++
 
 Package: libc++abi-21-dev-wasm32
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
@@ -819,6 +857,7 @@ Description: LLVM low level support for a standard C++ library (WASI)
 # ------------- libclc -------------
 
 Package: libclc-21
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: all
 Multi-Arch: foreign
@@ -838,6 +877,7 @@ Description: OpenCL C language implementation - platform support
  platforms.
 
 Package: libclc-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
@@ -856,6 +896,7 @@ Description: OpenCL C language implementation - development files
 # ------------- libunwind -------------
 
 Package: llvm-libunwind1
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 Multi-Arch: same
@@ -874,6 +915,7 @@ Description: production-quality unwinder
  been implemented. Remote unwinding remains as future work.
 
 Package: libunwind-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 Depends:
@@ -894,6 +936,7 @@ Description: production-quality unwinder
 # ------------- mlir -------------
 
 Package: mlir-21-tools
+Build-Profiles: <!llvm.noclang>
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Multi-Level Intermediate Representation tools
@@ -905,6 +948,7 @@ Description: Multi-Level Intermediate Representation tools
  This package provides tools.
 
 Package: libmlir-21
+Build-Profiles: <!llvm.noclang>
 Section: libs
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends},
@@ -920,6 +964,7 @@ Description: Multi-Level Intermediate Representation library
 
 
 Package: libmlir-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf hurd-amd64 hurd-i386 i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends:
@@ -939,6 +984,7 @@ Description: Multi-Level Intermediate Representation library
 # ------------- bolt -------------
 
 Package: bolt-21
+Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}, libbolt-21-dev (= ${binary:Version}),
 Pre-Depends: ${misc:Pre-Depends}
@@ -947,6 +993,7 @@ Description: Post-link optimizer
  execution profile gathered by sampling profiler.
 
 Package: libbolt-21-dev
+Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
 Section: libdevel
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -957,6 +1004,7 @@ Description: Post-link optimizer
 # ------------- flang -------------
 
 Package: flang-21
+Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
 # no 32bit support
 # https://github.com/llvm/llvm-project/issues/59845
 Architecture: amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
@@ -970,6 +1018,7 @@ Description: Fortran compiler
  of examples, some functionalities are still missing.
 
 Package: libflang-21-dev
+Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
 Architecture: amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
@@ -985,6 +1034,7 @@ Description: Flang library - Development package
 # ------------- LLVM libc -------------
 
 Package: libllvmlibc-21-dev
+Build-Profiles: <!llvm.noclang>
 Section: libdevel
 Architecture: amd64 arm64 armhf
 Description: LLVM C Library - dev package
