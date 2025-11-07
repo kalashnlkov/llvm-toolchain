@@ -2,7 +2,8 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
 
   * New upstream release
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
-  * Update watch file.
+  * Update watch file, use with --force-download to fetch the integration
+    testsuite.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 19:28:09 +0100
 
