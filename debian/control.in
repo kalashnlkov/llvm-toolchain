@@ -891,7 +891,6 @@ Package: libmlir-@LLVM_VERSION@t64
 Breaks: libmlir-@LLVM_VERSION@ (<< ${source:Version})
 Section: libs
 Architecture: any
-Multi-Arch: same
 Depends: ${shlibs:Depends},
  ${misc:Depends}
 Provides: ${t64:Provides}, libmlir-x.y
@@ -907,7 +906,6 @@ Description: Multi-Level Intermediate Representation library
 Package: libmlir-@LLVM_VERSION@-dev
 Section: libdevel
 Architecture: any
-Multi-Arch: same
 Depends:
  ${misc:Depends},
  libmlir-@LLVM_VERSION@t64 (= ${binary:Version})
