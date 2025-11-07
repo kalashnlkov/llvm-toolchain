@@ -6,12 +6,12 @@
 /@LLVM_DIR@/lib/libgomp.so.1
 /@LLVM_DIR@/lib/libgomp.so
 
-[!armhf !i386] /@LLVM_DIR@/lib/libompd.so
+[@OMPD_ARCHS@] /@LLVM_DIR@/lib/libompd.so
 
 /@LLVM_DIR@/lib/clang/@LLVM_VERSION@/include/omp*.h
-[!armhf !mips64el] /@LLVM_DIR@/lib/libarcher_static.a
-[!armhf !mips64el] /@LLVM_DIR@/lib/libarcher.so
+[@OMPD_ARCHS@] /@LLVM_DIR@/lib/libarcher_static.a
+[@OMPD_ARCHS@] /@LLVM_DIR@/lib/libarcher.so
 
 @LLVM_DIR@/lib/cmake/openmp/*.cmake
 
-[!armhf !hurd-amd64] @LLVM_DIR@/share/gdb/python/ompd/
+[@OMPD_ARCHS@] @LLVM_DIR@/share/gdb/python/ompd/
