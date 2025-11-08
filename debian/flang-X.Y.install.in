@@ -15,3 +15,5 @@ usr/bin/flang-@LLVM_VERSION@
 usr/bin/flang-new-@LLVM_VERSION@
 usr/bin/tco-@LLVM_VERSION@
 usr/bin/fir-lsp-server-@LLVM_VERSION@
+
+@LLVM_DIR@/lib/clang/@LLVM_VERSION@/lib/*/libflang_rt.runtime.a

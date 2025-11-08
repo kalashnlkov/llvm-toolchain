@@ -140,6 +140,9 @@ packages := $(shell dh_listpackages)
 
 # no 32bit support
 FLANG_ARCHS := amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
+ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
+    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
+endif
 
 # flang has some memory hogs, of up to 6.2gb per process. Limit the parallel jobs
 # based on the available memory
@@ -236,8 +239,8 @@ STAGE_1_LDFLAGS = $(LDFLAGS) $(LDFLAGS_EXTRA)
 # If we build with libc++, we might want to set different arguments for
 # stage 1 & runtimes
 RUNTIMES_CFLAGS = $(STAGE_1_CFLAGS)
-RUNTIMES_CXXFLAGS := $(STAGE_1_CXXFLAGS)
-RUNTIMES_LDFLAGS := $(STAGE_1_LDFLAGS)
+RUNTIMES_CXXFLAGS = $(STAGE_1_CXXFLAGS)
+RUNTIMES_LDFLAGS = $(STAGE_1_LDFLAGS)
 
 # collect all flags for stage 2 toolchain and stand-alone builds
 STAGE_2_CFLAGS = $(CFLAGS) $(CFLAGS_EXTRA) $(CPPFLAGS)
@@ -538,6 +541,7 @@ endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
     PROJECTS += ;flang
+    RUNTIMES += ;flang-rt
 endif
 
 CODECOVERAGE=no
