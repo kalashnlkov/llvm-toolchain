@@ -33,7 +33,7 @@ Build-Depends: debhelper (>= 11.0), cmake, ninja-build,
     libprotobuf-dev [@CLANG_GRPC_ARCHS@] <!stage1>,
     protobuf-compiler [@CLANG_GRPC_ARCHS@] <!stage1>,
 Build-Conflicts: oprofile
-Standards-Version: 4.7.0
+Standards-Version: 4.7.2
 Homepage: https://www.llvm.org/
 Vcs-Git: https://salsa.debian.org/pkg-llvm-team/llvm-toolchain.git -b @BRANCH_NAME@
 Vcs-Browser: https://salsa.debian.org/pkg-llvm-team/llvm-toolchain/tree/@BRANCH_NAME@
