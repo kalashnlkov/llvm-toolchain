@@ -1,5 +1,6 @@
-llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; urgency=medium
+llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; urgency=medium
 
+  [ Matthias Klose ]
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
   * Update watch file, use with --force-download to fetch the integration
     testsuite.
@@ -17,7 +18,10 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * Add the alternate hello b-d for grpc related build dependencies.
   * Add profile to ocaml build dependencies.
 
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
+  [ Sylvestre Ledru ]
+  * grep is interpreting -Bno-symbolic as a context option.
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 21:53:23 +0100
 
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp5) experimental; urgency=medium
 

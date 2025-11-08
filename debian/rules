@@ -737,7 +737,7 @@ endif
 
 # https://bugs.launchpad.net/bugs/2016471
 ifeq (,$(filter-out $(LTO_DISABLE_ARCHS), $(DEB_HOST_ARCH)))
-LLD_SUPPORTS_NO_SYMBOLIC := $(shell ld.lld --help | grep -q -w '-Bno-symbolic' && echo "yes" || echo "no")
+LLD_SUPPORTS_NO_SYMBOLIC := $(shell ld.lld --help | grep -q -w -- '-Bno-symbolic' && echo "yes" || echo "no")
 ifeq ($(LLD_SUPPORTS_NO_SYMBOLIC),yes)
     STAGE_2_CMAKE_EXTRA += -DLIBOMP_LDFLAGS=-Wl,-Bno-symbolic
 endif
