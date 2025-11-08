@@ -305,6 +305,9 @@ ifeq ($(DERIVATIVE),Ubuntu)
 endif
 STAGE_2_CMAKE_EXTRA += -DCLANG_SYSTEMZ_DEFAULT_ARCH=$(ZARCH)
 
+# FIXME: where does this architecture list come from?
+CLANG_GRPC_ARCHS = amd64 arm64 armel armhf i386 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
+
 # clangd remote index support requires GRPC & protobuf.
 # Enable if minimum tested versions are available.
 CLANGD_GRPC_INSTALLED=no
@@ -901,6 +904,7 @@ stamps/preconfigure:
 			-e "s|@ANY_ARCHS@|$(sort $(ANY_ARCHS))|g" \
 			-e "s|@LIBFUZZER_ARCHS@|$(sort $(LIBFUZZER_ARCHS))|g" \
 			-e "s|@BOLT_ARCHS@|$(sort $(BOLT_ARCHS))|g" \
+			-e "s|@CLANG_GRPC_ARCHS@|$(sort $(CLANG_GRPC_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
@@ -1951,6 +1955,7 @@ endif
 	  echo 'BINUTILS_ARCHS      = $(BINUTILS_ARCHS)'; \
 	  echo 'BINUTILS_GOLD_ARCHS = $(BINUTILS_GOLD_ARCHS)'; \
 	  echo 'BOLT_ARCHS          = $(BOLT_ARCHS)'; \
+	  echo 'CLANG_GRPC_ARCHS    = $(CLANG_GRPC_ARCHS)'; \
 	  echo 'CLANG_RT_ARCHS      = $(ANY_ARCHS)'; \
 	  echo 'FLANG_ARCHS         = $(FLANG_ARCHS)'; \
 	  echo 'HWASAN_ARCHS        = $(HWASAN_ARCHS)'; \
