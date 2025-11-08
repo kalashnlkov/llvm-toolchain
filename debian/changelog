@@ -1,5 +1,6 @@
 llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
 
+  [ Matthias Klose ]
   * New upstream release
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
   * Update watch file, use with --force-download to fetch the integration
@@ -20,7 +21,10 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Add the alternate hello b-d for grpc related build dependencies.
   * Add profile to ocaml build dependencies.
 
- -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
+  [ Sylvestre Ledru ]
+  * Rename 160581.diff to flang-runtime.diff
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
 llvm-toolchain-21 (1:21.1.4-8) unstable; urgency=medium
 
