@@ -29,6 +29,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
     of a conditional -
   * Rename ign_fail => ignore_if_fail
   * create a macro check_pkg_version to simplify the code
+  * Remove a 19 artifact
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
