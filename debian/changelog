@@ -10,12 +10,13 @@ llvm-toolchain-18 (1:18.1.8-20) unstable; urgency=medium
     Closes: #1104016.
   * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
     Addresses: #1093961.
+  * Fix a new lintian warning for the source.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
     in glibc-2.42 (termio/termios issues).
 
- -- Matthias Klose <doko@debian.org>  Sat, 08 Nov 2025 05:37:22 +0100
+ -- Matthias Klose <doko@debian.org>  Sat, 08 Nov 2025 06:59:16 +0100
 
 llvm-toolchain-18 (1:18.1.8-18) unstable; urgency=medium
 
