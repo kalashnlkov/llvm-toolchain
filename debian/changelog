@@ -25,6 +25,8 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Rename 160581.diff to flang-runtime.diff
   * Remove duplicae coverity declaration
   * Remove duplicate buster in SPIRV_DISABLE_DISTRO
+  * RUNTIMES = compiler-rt;libcxx;libcxxabi is set identically in both branches
+    of a conditional -
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
