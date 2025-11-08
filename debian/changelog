@@ -9,6 +9,8 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * Introduce an LLVM_SPIRV_ARCHS macro and use it.
   * Don't run the omp autopkg test on i386. Closes: #1118644.
   * d/tests/control.in: Add test dependency on g++-multilib. Closes: #1118643.
+  * d/debian-llvm-testsuite.bats: Skip test
+    "pthread_cancel with libunwind compatibility", the test is wrong.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
 

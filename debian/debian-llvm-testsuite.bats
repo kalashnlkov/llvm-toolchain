@@ -2126,6 +2126,8 @@ EOF
     # This test verifies pthread_cancel works without segfaults with all combinations
     # including libunwind (previously caused segfaults, now should be fixed)
     # See: https://github.com/llvm/llvm-project/issues/46321
+    skip "test is wrong, see https://bugs.debian.org/1118641"
+
     cat > "${BATS_TMPDIR}/pthread_cancel_test.cpp" <<EOF
 #include <pthread.h>
 #include <thread>
