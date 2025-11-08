@@ -16,6 +16,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
     The test "pthread_cancel with libunwind compatibility" is wrong.
   * d/tests/control.in: Add test dependency on binutils-gold. Closes: #1118646.
   * Build and install libflang_rt.runtime. Closes: #1117534.
+    FIXME: Some hardening flags not understood by flang are globally disabled.
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
 
