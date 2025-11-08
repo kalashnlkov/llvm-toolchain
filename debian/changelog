@@ -10,6 +10,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Introduce LLVM_SPIRV_ARCHS and CLANG_GRPC_ARCHS macros and use them.
   * Bump standards version.
   * Also use the grpc bits for clang on i386.
+  * Don't run the omp autopkg test on i386. Closes: #1118644.
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
 

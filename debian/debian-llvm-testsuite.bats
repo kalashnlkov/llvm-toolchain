@@ -11,6 +11,9 @@ setup() {
     DETAILED_VERSION=$(dpkg-parsechangelog | sed -rne "s,^Version: 1:([0-9.]+)(~|-)(.*),\1\2\3,p")
     DEB_HOST_ARCH=$(dpkg-architecture -qDEB_HOST_ARCH)
 
+    # from llvm-X.Y-dev
+    DEBIAN_CONFIG=/usr/lib/llvm-$VERSION/share/debian_config.mk
+
     # Define the package list
     LIST="
 	bolt-${VERSION}_${DETAILED_VERSION}_amd64.deb
@@ -423,6 +426,9 @@ EOF
 }
 
 @test "Test OpenMP support" {
+    if ! grep -q "^OMP_ARCHS *=.* $DEB_HOST_ARCH" $DEBIAN_CONFIG; then
+        skip "omp is not configured on $DEB_HOST_ARCH"
+    fi
     echo '#include "omp.h"
     #include <stdio.h>
     int main(void) {
