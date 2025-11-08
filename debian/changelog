@@ -1,4 +1,4 @@
-llvm-toolchain-18 (1:18.1.8-20) UNRELEASED; urgency=medium
+llvm-toolchain-18 (1:18.1.8-20) unstable; urgency=medium
 
   [ Matthias Klose ]
   * On ppc64el configure --with-long-double-format=ieee for upcoming distros.
@@ -15,7 +15,7 @@ llvm-toolchain-18 (1:18.1.8-20) UNRELEASED; urgency=medium
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
     in glibc-2.42 (termio/termios issues).
 
- -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 17:53:46 +0100
+ -- Matthias Klose <doko@debian.org>  Sat, 08 Nov 2025 05:37:22 +0100
 
 llvm-toolchain-18 (1:18.1.8-18) unstable; urgency=medium
 
