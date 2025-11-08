@@ -432,6 +432,7 @@ else
 	control_vars = '-Vdep:devlibs=libstdc++6-$(GCC_VERSION)-dev'
 endif
 
+LLVM_SPIRV_ARCHS = amd64 arm64 armhf i386 ppc64 ppc64el riscv64 s390x
 ifneq (,$(filter stage1, $(DEB_BUILD_PROFILES)))
 	LLVM_SPIRV_INSTALLED = no
 else
@@ -893,6 +894,7 @@ stamps/preconfigure:
 			-e "s|@BINUTILS_GOLD_ARCHS@|$(sort $(BINUTILS_GOLD_ARCHS))|g" \
 			-e "s|@LLD_ARCHS@|$(sort $(LLD_ARCHS))|g" \
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
+			-e "s|@LLVM_SPIRV_ARCHS@|$(sort $(LLVM_SPIRV_ARCHS))|g" \
 			-e "s|@POLLY_ARCHS@|$(sort $(POLLY_ARCHS))|g" \
 			-e "s|@HWASAN_ARCHS@|$(sort $(HWASAN_ARCHS))|g" \
 			-e "s|@LIBUNWIND_ARCHS@|$(sort $(LIBUNWIND_ARCHS))|g" \
@@ -1955,6 +1957,7 @@ endif
 	  echo 'LIBUNWIND_ARCHS     = $(LIBUNWIND_ARCHS)'; \
 	  echo 'LLD_ARCHS           = $(LLD_ARCHS)'; \
 	  echo 'LLDB_ARCHS          = $(LLDB_ARCHS)'; \
+	  echo 'LLVM_SPIRV_ARCHS    = $(LLVM_SPIRV_ARCHS)'; \
 	  echo 'MULTILIB_ARCHS      = $(MULTILIB_ARCHS)'; \
 	  echo 'OCAML_ARCHS         = $(OCAML_ARCHS)'; \
 	  echo 'OFFLOAD_ARCHS       = $(OFFLOAD_ARCHS)'; \
