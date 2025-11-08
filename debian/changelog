@@ -11,6 +11,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Bump standards version.
   * Also use the grpc bits for clang on i386.
   * Don't run the omp autopkg test on i386. Closes: #1118644.
+  * d/tests/control.in: Add test dependency on g++-multilib. Closes: #1118643.
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
 
