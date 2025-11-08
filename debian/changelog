@@ -11,6 +11,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * d/tests/control.in: Add test dependency on g++-multilib. Closes: #1118643.
   * d/debian-llvm-testsuite.bats: Skip test
     "pthread_cancel with libunwind compatibility", the test is wrong.
+  * d/tests/control.in: Add test dependency on binutils-gold. Closes: #1118646.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
 
