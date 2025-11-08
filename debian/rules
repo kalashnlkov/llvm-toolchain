@@ -306,7 +306,7 @@ endif
 STAGE_2_CMAKE_EXTRA += -DCLANG_SYSTEMZ_DEFAULT_ARCH=$(ZARCH)
 
 # FIXME: where does this architecture list come from?
-CLANG_GRPC_ARCHS =amd64 arm64 armel armhf mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
+CLANG_GRPC_ARCHS =amd64 arm64 armel armhf i386 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
 
 # clangd remote index support requires GRPC & protobuf.
 # Enable if minimum tested versions are available.
