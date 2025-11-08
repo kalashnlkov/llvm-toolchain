@@ -28,10 +28,10 @@ Build-Depends: debhelper (>= 11.0), cmake, ninja-build,
     wasi-libc@BEGIN_OPTIONAL_HELLO@ | hello@END_OPTIONAL_HELLO@,
     mingw-w64-common,
     libcurl4-openssl-dev <!stage1> | libcurl-dev <!stage1>,
-    libgrpc++-dev [@CLANG_GRPC_ARCHS@] <!stage1>,
-    protobuf-compiler-grpc [@CLANG_GRPC_ARCHS@] <!stage1>,
-    libprotobuf-dev [@CLANG_GRPC_ARCHS@] <!stage1>,
-    protobuf-compiler [@CLANG_GRPC_ARCHS@] <!stage1>,
+    libgrpc++-dev [@CLANG_GRPC_ARCHS@] <!stage1>@BEGIN_OPTIONAL_HELLO@ | hello [@LLVM_SPIRV_ARCHS@] <!stage1>@END_OPTIONAL_HELLO@,
+    protobuf-compiler-grpc [@CLANG_GRPC_ARCHS@] <!stage1>@BEGIN_OPTIONAL_HELLO@ | hello [@LLVM_SPIRV_ARCHS@] <!stage1>@END_OPTIONAL_HELLO@,
+    libprotobuf-dev [@CLANG_GRPC_ARCHS@] <!stage1>@BEGIN_OPTIONAL_HELLO@ | hello [@LLVM_SPIRV_ARCHS@] <!stage1>@END_OPTIONAL_HELLO@,
+    protobuf-compiler [@CLANG_GRPC_ARCHS@] <!stage1>@BEGIN_OPTIONAL_HELLO@ | hello [@LLVM_SPIRV_ARCHS@] <!stage1>@END_OPTIONAL_HELLO@,
 Build-Conflicts: oprofile
 Standards-Version: 4.7.2
 Homepage: https://www.llvm.org/
