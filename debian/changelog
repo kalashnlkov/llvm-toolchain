@@ -1,4 +1,4 @@
-llvm-toolchain-17 (1:17.0.6-23) UNRELEASED; urgency=medium
+llvm-toolchain-17 (1:17.0.6-23) unstable; urgency=medium
 
   [ Matthias Klose ]
   * Fix ftbfs with C23. Closes: #1097307, #1098880.
@@ -12,6 +12,7 @@ llvm-toolchain-17 (1:17.0.6-23) UNRELEASED; urgency=medium
     library calls. Closes: #1082770.
   * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
     Addresses: #1093961.
+  * Fix a new lintian warning for the source.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
