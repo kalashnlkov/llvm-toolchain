@@ -1,5 +1,6 @@
 Test-Command: ./debian/debian-llvm-testsuite.bats
 Depends: @, cmake, make, g++, file, dpkg-dev, bats, bats-assert,
+  binutils-gold [@BINUTILS_GOLD_ARCHS@],
   g++-multilib [@MULTILIB_ARCHS@],
 # Comment the dbgsym package because of bug #917528
 # dbgsym packages not being available in testing
