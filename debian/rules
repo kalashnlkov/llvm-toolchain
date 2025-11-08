@@ -82,6 +82,21 @@ else
 	NCPUS := $(shell nproc)
 endif
 
+# Check if a package meets version requirement
+# Usage: $(call check_pkg_version,package-name,operator,version)
+# Operators: ge (>=), gt (>), le (<=), lt (<), eq (=)
+# Returns: yes or no
+define check_pkg_version
+$(shell v=$$(dpkg-query -W -f '$${Version}' $(1) 2>/dev/null); \
+        if [ -z "$$v" ]; then \
+            echo no; \
+        elif dpkg --compare-versions "$$v" $(2) $(3); then \
+            echo yes; \
+        else \
+            echo no; \
+        fi)
+endef
+
 # set this macro to anything else than "yes" to avoid generating alternative
 # build dependencies on hello in the control file.
 BD_ALT_HELLO = yes
@@ -286,7 +301,7 @@ endif
 Z3_FLAG = -DLLVM_ENABLE_Z3_SOLVER=OFF
 # no ocaml support in main for Ubuntu
 ifneq ($(DERIVATIVE),Ubuntu)
-  ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' libz3-dev) gt 4.7.0; echo $$?),0)
+  ifeq ($(call check_pkg_version,libz3-dev,gt,4.7.0),yes)
     ifeq (,$(filter $(DEB_HOST_ARCH),sh4))
       Z3_FLAG = -DLLVM_ENABLE_Z3_SOLVER=ON
     endif
@@ -315,10 +330,10 @@ CLANG_GRPC_ARCHS =amd64 arm64 armel armhf i386 mips64el mipsel ppc64 ppc64el pow
 # Enable if minimum tested versions are available.
 CLANGD_GRPC_INSTALLED=no
 ifeq (,$(filter stage1, $(DEB_BUILD_PROFILES)))
-ifeq ($(shell v=$$(dpkg-query -W -f '$${Version}' libgrpc++-dev 2>/dev/null); if [ -z "$$v" ]; then echo 1; else dpkg --compare-versions $$v gt 1.30.0; echo $$?; fi),0)
-ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' protobuf-compiler-grpc) gt 1.30.0; echo $$?),0)
-ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' libprotobuf-dev) gt 3.12.0; echo $$?),0)
-ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' protobuf-compiler) gt 3.12.0; echo $$?),0)
+ifeq ($(call check_pkg_version,libgrpc++-dev,gt,1.30.0),yes)
+ifeq ($(call check_pkg_version,protobuf-compiler-grpc,gt,1.30.0),yes)
+ifeq ($(call check_pkg_version,libprotobuf-dev,gt,3.12.0),yes)
+ifeq ($(call check_pkg_version,protobuf-compiler,gt,3.12.0),yes)
 CLANGD_GRPC_INSTALLED=yes
 STAGE_2_CMAKE_EXTRA += -DCLANGD_ENABLE_REMOTE=ON
 endif
@@ -428,10 +443,10 @@ ifneq (,$(filter $(DEB_HOST_ARCH),hurd-amd64))
   LIBCXX_USE_COMPILER_RT := OFF
 endif
 
-ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' g++-$(GCC_VERSION)) ge 4.8-20121128-1~ ; echo $$?),0)
+ifeq ($(call check_pkg_version,g++-$(GCC_VERSION),ge,4.8-20121128-1~),yes)
 	control_vars = '-Vdep:devlibs=libstdc++-$(GCC_VERSION)-dev, libgcc-$(GCC_VERSION)-dev' \
 		'-Vdep:devlibs-objc=libobjc-$(GCC_VERSION)-dev'
-else ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' g++-$(GCC_VERSION)) ge 4.7.2-10~ ; echo $$?),0)
+else ifeq ($(call check_pkg_version,g++-$(GCC_VERSION),ge,4.7.2-10~),yes)
 	control_vars = '-Vdep:devlibs=libstdc++6-$(GCC_VERSION)-dev, libgcc-$(GCC_VERSION)-dev' \
 		'-Vdep:devlibs-objc=libobjc-$(GCC_VERSION)-dev'
 else
@@ -1838,7 +1853,7 @@ endif
 # ifeq (${LLD_ENABLE},yes)
 # 	PATH=$(CURDIR)/:$$PATH dh_strip -p liblld-$(LLVM_VERSION) --dbg-package=liblld-$(LLVM_VERSION)-dbg
 # endif
-ifeq ($(shell dpkg --compare-versions $(shell dpkg-query -W -f '$${Version}' binutils) lt 2.31.1-11 ; echo $$?),0)
+ifeq ($(call check_pkg_version,binutils,lt,2.31.1-11),yes)
 	: # building with clang, binutils/strip has hard time stripping some libs because of
 	: # https://sourceware.org/bugzilla/show_bug.cgi?id=23788
 	: # use llvm-strip instead
