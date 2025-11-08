@@ -7,7 +7,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Bump llvm-spirv build dependency to 21 again.
   * Introduce an OMPD_ARCHS macro and use it.
   * Add a llvm.noclang build profile (not enabled by default).
-  * Introduce an LLVM_SPIRV_ARCHS macro and use it.
+  * Introduce LLVM_SPIRV_ARCHS and CLANG_GRPC_ARCHS macros and use them.
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
 
