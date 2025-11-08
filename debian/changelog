@@ -10,6 +10,8 @@ llvm-toolchain-17 (1:17.0.6-23) UNRELEASED; urgency=medium
     Closes: #1104016.
   * Backport a patch fixinga miscompilation of certain floating point
     library calls. Closes: #1082770.
+  * Remove obsolete build dependencies libjsoncpp-dev and pkg-config.
+    Addresses: #1093961.
 
   [ Gianfranco Costamagna ]
   * Cherry-pick PR: #137403, #137440 and #149140 to fix sanitizer build
