@@ -14,6 +14,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * d/tests/control.in: Add test dependency on binutils-gold. Closes: #1118646.
   * Introduce CLANG_GRPC_ARCHS macro and use it.
   * Also use the grpc bits for clang on i386.
+  * Add the alternate hello b-d for grpc related build dependencies.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
 
