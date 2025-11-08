@@ -27,6 +27,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Remove duplicate buster in SPIRV_DISABLE_DISTRO
   * RUNTIMES = compiler-rt;libcxx;libcxxabi is set identically in both branches
     of a conditional -
+  * Rename ign_fail => ignore_if_fail
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
