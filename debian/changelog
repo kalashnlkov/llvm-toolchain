@@ -1,3 +1,9 @@
+llvm-toolchain-17 (1:17.0.6-24) UNRELEASED; urgency=medium
+
+  * Backport powerpc-fix-SIGILL.diff to fix SIGILL on powerpc.
+
+ -- Matthias Klose <doko@debian.org>  Sat, 08 Nov 2025 08:49:46 +0100
+
 llvm-toolchain-17 (1:17.0.6-23) unstable; urgency=medium
 
   [ Matthias Klose ]
