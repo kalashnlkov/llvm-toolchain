@@ -23,6 +23,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
 
   [ Sylvestre Ledru ]
   * Rename 160581.diff to flang-runtime.diff
+  * Remove duplicae coverity declaration
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
