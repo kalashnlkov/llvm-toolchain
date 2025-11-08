@@ -6,6 +6,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp6) UNRELEASED; 
   * Introduce an OMPD_ARCHS macro and use it.
   * Add a llvm.noclang build profile (not enabled by default).
   * Bump llvm-spirv build dependency to 21 again.
+  * Introduce an LLVM_SPIRV_ARCHS macro and use it.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:27:05 +0100
 
