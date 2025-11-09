@@ -1,5 +1,6 @@
 #!/usr/bin/make -f
 
+EMPTY =
 COMMA = ,
 SPACE = $(EMPTY) $(EMPTY)
 
