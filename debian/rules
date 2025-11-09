@@ -167,8 +167,10 @@ packages := $(shell dh_listpackages)
 
 # no 32bit support
 FLANG_ARCHS := amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
+
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
-    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
+# this doesn't work, Ubuntu passes these in both positive and negative form, filter later
+#    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
 endif
 
 # flang has some memory hogs, of up to 6.2gb per process. Limit the parallel jobs
@@ -239,6 +241,26 @@ ifeq ($(shell dpkg-vendor --derives-from Ubuntu && echo yes),yes)
 ifneq (,$(LDFLAGS))
   LDFLAGS := $(filter-out %-Bsymbolic-functions,$(LDFLAGS))
 endif
+endif
+
+# some options are not understood be flang, but which macros are used
+# to pass these to flang? STAGE_1_*, STAGE_2_*, RUNTIMES_* ?
+FLANG_UNKNOWN_OPTS = \
+	-mbackchain \
+	-mno-omit-leaf-frame-pointer \
+	-fstack-protector \
+	-fstack-protector-strong \
+	-fno-stack-protector \
+	-fstack-clash-protection \
+	-fno-stack-clash-protection \
+	-fcf-protection \
+	-fcf-protection=none
+
+ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
+# setting DEB_BUILD_MAINT_OPTIONS doesn't work, Ubuntu passes either the negative or the positive options
+#    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
+  CFLAGS := $(filter-out $(FLANG_UNKNOWN_OPTS), $(CFLAGS))
+  CXXFLAGS := $(filter-out $(FLANG_UNKNOWN_OPTS), $(CXXFLAGS))
 endif
 
 # We use a stage2 build. It means that a first clang is built using gcc,
