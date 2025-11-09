@@ -6,6 +6,7 @@ llvm-toolchain-20 (1:20.1.8-2) UNRELEASED; urgency=medium
   * Re(?)-enable omp on i386.
   * d/control: Only use one build profile per binary package for now. The ORing
     of build profiles seems to be not working.
+  * Rename build profiles from llvm.* to pkg.llvm.*.
 
  -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:38:55 +0100
 
