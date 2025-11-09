@@ -551,7 +551,8 @@ Description: Modular compiler and toolchain technologies, examples
 # ------------- lld -------------
 
 Package: lld-20
-Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -561,7 +562,8 @@ Description: LLVM-based linker
  Project.
 
 Package: liblld-20
-Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -574,7 +576,8 @@ Description: LLVM-based linker, library
  This package contains the LLD runtime library.
 
 Package: liblld-20-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, lld-20 (= ${binary:Version}),
@@ -591,7 +594,8 @@ Description: LLVM-based linker, header files
 # ------------- lldb -------------
 
 Package: lldb-20
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version}),
  python3-lldb-20
@@ -602,7 +606,8 @@ Description: Next generation, high-performance debugger
  Project, such as the Clang expression parser and LLVM disassembler.
 
 Package: liblldb-20
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -615,7 +620,8 @@ Description: Next generation, high-performance debugger, library
  This package contains the LLDB runtime library.
 
 Package: python3-lldb-20
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Section: python
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, liblldb-20 (= ${binary:Version})
@@ -631,7 +637,8 @@ Description: Next generation, high-performance debugger, python3 lib
  This binding package provides access to lldb.
 
 Package: liblldb-20-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, lldb-20 (= ${binary:Version})
@@ -910,7 +917,8 @@ Description: Multi-Level Intermediate Representation library
 # ------------- bolt -------------
 
 Package: bolt-20
-Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}, libbolt-20-dev (= ${binary:Version}),
 Pre-Depends: ${misc:Pre-Depends}
@@ -919,7 +927,8 @@ Description: Post-link optimizer
  execution profile gathered by sampling profiler.
 
 Package: libbolt-20-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
 Section: libdevel
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -930,7 +939,9 @@ Description: Post-link optimizer
 # ------------- flang -------------
 
 Package: flang-20
-Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
+Build-Profiles: <!llvm.noclang>
+# FIXME: the next one doesn't work. why?
+#Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
 # no 32bit support
 # https://github.com/llvm/llvm-project/issues/59845
 Architecture: amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
@@ -944,7 +955,9 @@ Description: Fortran compiler
  of examples, some functionalities are still missing.
 
 Package: libflang-20-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
+Build-Profiles: <!llvm.noclang>
+# FIXME: the next one doesn't work. why?
+#Build-Profiles: <!llvm.noclang> <!llvm.noflang>
 Architecture: amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
