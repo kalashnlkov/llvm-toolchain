@@ -5,7 +5,7 @@ Rules-Requires-Root: no
 Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
 Uploaders: Sylvestre Ledru <sylvestre@debian.org>, Gianfranco Costamagna <locutusofborg@debian.org>
 Build-Depends: debhelper (>= 11.0), cmake, ninja-build,
-    chrpath, texinfo, sharutils, libc++1, libc++abi1, libomp5 [amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64], llvm-libunwind1 [amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64], libllvm21,
+    chrpath, texinfo, sharutils, libc++1, libc++abi1, libomp5 [amd64 arm64 armhf i386 loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64], llvm-libunwind1 [amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64], libllvm21,
     libelf-dev,
     libffi-dev,
     lsb-release, patchutils, diffstat, xz-utils, python3-dev,
@@ -651,7 +651,7 @@ Description: Next generation, high-performance debugger, header files
 Package: libomp-20-dev
 Build-Profiles: <!llvm.noclang>
 Section: libdevel
-Architecture: amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
+Architecture: amd64 arm64 armhf i386 loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
 Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Suggests: libomp-20-doc
 Breaks: libiomp-dev (<< 3.7-1), libomp5 (<< 1:20.1.8-1)
