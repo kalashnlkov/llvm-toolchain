@@ -755,10 +755,10 @@ ifneq (,$(filter $(DISTRO), $(OCAML_RELEASES)))
 	OCAML_STDLIB_DIR    ?= $(shell ocamlc -where)
 	DH_OPTIONS += ocaml
   endif
-  OCAML_BUILD_DEPS = ocaml-base [$(OCAML_ARCHS)] <!llvm.noocaml> | ocaml-nox [$(OCAML_ARCHS)] <!llvm.noocaml>, \
-		ocaml-findlib [$(OCAML_ARCHS)] <!llvm.noocaml>, \
-		libctypes-ocaml-dev [$(OCAML_ARCHS)] <!llvm.noocaml>, \
-		dh-ocaml [$(OCAML_ARCHS)] <!llvm.noocaml>,
+  OCAML_BUILD_DEPS = ocaml-base [$(OCAML_ARCHS)] <!pkg.llvm.noocaml> | ocaml-nox [$(OCAML_ARCHS)] <!pkg.llvm.noocaml>, \
+		ocaml-findlib [$(OCAML_ARCHS)] <!pkg.llvm.noocaml>, \
+		libctypes-ocaml-dev [$(OCAML_ARCHS)] <!pkg.llvm.noocaml>, \
+		dh-ocaml [$(OCAML_ARCHS)] <!pkg.llvm.noocaml>,
   OCAML_IN_RELEASE = yes
 endif
 
