@@ -41,7 +41,7 @@ Vcs-Browser: https://salsa.debian.org/pkg-llvm-team/llvm-toolchain/tree/@BRANCH_
 # ------------- clang -------------
 
 Package: clang-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
  ${dep:devlibs-objc},
@@ -64,7 +64,7 @@ Description: C, C++ and Objective-C compiler
  provides most of the support of C++20.
 
 Package: clang-tools-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-@LLVM_VERSION@ (= ${binary:Version}),
  python3
@@ -81,7 +81,7 @@ Description: clang-based tools for C/C++ developments
  This package contains some clang-based tools like scan-build, etc.
 
 Package: clang-format-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  libllvm@LLVM_VERSION@ (= ${binary:Version})
@@ -98,7 +98,7 @@ Description: Tool to format C/C++/Obj-C code
  This package also provides vim and emacs plugins.
 
 Package: clang-tidy-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, python3,
  libllvm@LLVM_VERSION@ (= ${binary:Version}),
@@ -111,7 +111,7 @@ Description: clang-based C++ linter tool
  for writing new checks.
 
 Package: clangd-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends},
  libllvm@LLVM_VERSION@ (= ${binary:Version}),
@@ -127,7 +127,7 @@ Description: Language server that provides IDE-like features to editors
  it can work with many editors through a plugin.
 
 Package: clang-@LLVM_VERSION@-doc
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: doc
@@ -143,7 +143,7 @@ Description: C, C++ and Objective-C compiler - Documentation
  This package contains the documentation.
 
 Package: libclang1-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -165,7 +165,7 @@ Description: C interface to the Clang library
  Clang-based development tools.
 
 Package: libclang-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
@@ -183,7 +183,7 @@ Description: Clang library - Development package
  libclang1-@LLVM_VERSION@.
 
 Package: libclang-common-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Multi-Arch: same
 Section: libdevel
@@ -202,7 +202,7 @@ Description: Clang library - Common development package
 # ------------- compiler-rt -------------
 
 Package: libclang-rt-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -218,7 +218,7 @@ Description: Compiler-rt - development package
    * profile - Library which is used to collect coverage information.
 
 Package: libclang-rt-@LLVM_VERSION@-dev-wasm32
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: libdevel
@@ -227,7 +227,7 @@ Description: Compiler-rt - wasm32 builtins
  Provides the compiler-rt builtins for WebAssembly 32 bits
 
 Package: libclang-rt-@LLVM_VERSION@-dev-wasm64
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: libdevel
@@ -236,7 +236,7 @@ Description: Compiler-rt - wasm64 builtins
  Provides the compiler-rt builtins for WebAssembly 64 bits
 
 Package: libclang-rt-@LLVM_VERSION@-dev-win
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: libdevel
@@ -247,7 +247,7 @@ Description: Compiler-rt - Windows builtins
 # ------------- polly -------------
 
 Package: libpolly-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -258,7 +258,7 @@ Description: High-level loop and data-locality optimizer
 # ------------- clang libraries -------------
 
 Package: libclang-cpp@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
@@ -280,7 +280,7 @@ Description: C++ interface to the Clang library
  Clang-based development tools.
 
 Package: libclang-cpp@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
@@ -307,7 +307,7 @@ Description: C++ interface to the Clang library
 
 
 Package: libfuzzer-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @LIBFUZZER_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-@LLVM_VERSION@ (= ${binary:Version})
@@ -329,7 +329,7 @@ Description: Library for coverage-guided fuzz testing
 
 
 Package: python3-clang-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: python
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, libclang-@LLVM_VERSION@-dev
@@ -347,7 +347,7 @@ Description: Clang Python Bindings
  This binding package provides access to the Clang compiler and libraries.
 
 Package: clang-@LLVM_VERSION@-examples
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: all
 Multi-Arch: foreign
 Section: doc
@@ -480,7 +480,7 @@ Description: Modular compiler and toolchain technologies, tools
  This package provides tools for testing.
 
 Package: libllvm-@LLVM_VERSION@-ocaml-dev
-Build-Profiles: <!llvm.noocaml>
+Build-Profiles: <!pkg.llvm.noocaml>
 Section: ocaml
 Architecture: @OCAML_ARCHS@
 Suggests: llvm-@LLVM_VERSION@-doc
@@ -547,8 +547,8 @@ Description: Modular compiler and toolchain technologies, examples
 # ------------- lld -------------
 
 Package: lld-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolld>
 Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -558,8 +558,8 @@ Description: LLVM-based linker
  Project.
 
 Package: liblld-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolld>
 Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -572,8 +572,8 @@ Description: LLVM-based linker, library
  This package contains the LLD runtime library.
 
 Package: liblld-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolld>
 Section: libdevel
 Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, lld-@LLVM_VERSION@ (= ${binary:Version}),
@@ -590,8 +590,8 @@ Description: LLVM-based linker, header files
 # ------------- lldb -------------
 
 Package: lldb-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version}),
  python3-lldb-@LLVM_VERSION@
@@ -602,8 +602,8 @@ Description: Next generation, high-performance debugger
  Project, such as the Clang expression parser and LLVM disassembler.
 
 Package: liblldb-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -616,8 +616,8 @@ Description: Next generation, high-performance debugger, library
  This package contains the LLDB runtime library.
 
 Package: python3-lldb-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
 Section: python
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, liblldb-@LLVM_VERSION@ (= ${binary:Version})
@@ -633,8 +633,8 @@ Description: Next generation, high-performance debugger, python3 lib
  This binding package provides access to lldb.
 
 Package: liblldb-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
 Section: libdevel
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, lldb-@LLVM_VERSION@ (= ${binary:Version})
@@ -652,7 +652,7 @@ Description: Next generation, high-performance debugger, header files
 # managed in llvm-defaults
 
 Package: libomp-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @OMP_ARCHS@
 Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
@@ -667,7 +667,7 @@ Description: LLVM OpenMP runtime - dev package
  while it is executing.
 
 Package: libomp5
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @OMP_ARCHS@
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -681,7 +681,7 @@ Description: LLVM OpenMP runtime
  while it is executing.
 
 Package: libomp-@LLVM_VERSION@-doc
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: doc
 Architecture: all
 Multi-Arch: foreign
@@ -699,7 +699,7 @@ Description: LLVM OpenMP runtime - Documentation
 
 
 Package: liboffload-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @OFFLOAD_ARCHS@
 Depends: liboffload-@LLVM_VERSION@ (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
@@ -716,7 +716,7 @@ Description: Offload Library - Development Package
  applications that utilize the offload runtime.
 
 Package: liboffload-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @OFFLOAD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: liboffload-x.y
@@ -730,7 +730,7 @@ Description: Offload Library
 # ------------- libcxx -------------
 
 Package: libc++1
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: @ANY_ARCHS@
 Multi-Arch: same
@@ -755,7 +755,7 @@ Description: LLVM C++ Standard library
    * Extensive unit tests.
 
 Package: libc++-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @ANY_ARCHS@
 Depends: libc++1 (>= ${binary:Version}), ${misc:Depends},
@@ -778,7 +778,7 @@ Description: LLVM C++ Standard library (development files)
    * Extensive unit tests.
 
 Package: libc++-@LLVM_VERSION@-dev-wasm32
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
@@ -804,7 +804,7 @@ Description: LLVM C++ Standard library (WASI)
 # ------------- libcxxabi -------------
 
 Package: libc++abi1
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: @ANY_ARCHS@
 Multi-Arch: same
@@ -824,7 +824,7 @@ Description: LLVM low level support for a standard C++ library
    * Provide a portable sublayer to ease the porting of libc++
 
 Package: libc++abi-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @ANY_ARCHS@
 Depends: libc++abi1 (>= ${binary:Version}), ${misc:Depends}
@@ -842,7 +842,7 @@ Description: LLVM low level support for a standard C++ library (development file
    * Provide a portable sublayer to ease the porting of libc++
 
 Package: libc++abi-@LLVM_VERSION@-dev-wasm32
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
@@ -864,7 +864,7 @@ Description: LLVM low level support for a standard C++ library (WASI)
 # ------------- libclc -------------
 
 Package: libclc-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: all
 Multi-Arch: foreign
@@ -884,7 +884,7 @@ Description: OpenCL C language implementation - platform support
  platforms.
 
 Package: libclc-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
@@ -903,7 +903,7 @@ Description: OpenCL C language implementation - development files
 # ------------- libunwind -------------
 
 Package: llvm-libunwind1
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: @LIBUNWIND_ARCHS@
 Multi-Arch: same
@@ -922,7 +922,7 @@ Description: production-quality unwinder
  been implemented. Remote unwinding remains as future work.
 
 Package: libunwind-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @LIBUNWIND_ARCHS@
 Depends:
@@ -943,7 +943,7 @@ Description: production-quality unwinder
 # ------------- mlir -------------
 
 Package: mlir-@LLVM_VERSION@-tools
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Multi-Level Intermediate Representation tools
@@ -955,7 +955,7 @@ Description: Multi-Level Intermediate Representation tools
  This package provides tools.
 
 Package: libmlir-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libs
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends},
@@ -971,7 +971,7 @@ Description: Multi-Level Intermediate Representation library
 
 
 Package: libmlir-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @ANY_ARCHS@
 Depends:
@@ -991,8 +991,8 @@ Description: Multi-Level Intermediate Representation library
 # ------------- bolt -------------
 
 Package: bolt-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nobolt>
 Architecture: @BOLT_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libbolt-@LLVM_VERSION@-dev (= ${binary:Version}),
 Pre-Depends: ${misc:Pre-Depends}
@@ -1001,8 +1001,8 @@ Description: Post-link optimizer
  execution profile gathered by sampling profiler.
 
 Package: libbolt-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
-#Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
+Build-Profiles: <!pkg.llvm.noclang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nobolt>
 Section: libdevel
 Architecture: @BOLT_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -1013,9 +1013,9 @@ Description: Post-link optimizer
 # ------------- flang -------------
 
 Package: flang-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 # FIXME: the next one doesn't work. why?
-#Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
+#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.noflang>
 # no 32bit support
 # https://github.com/llvm/llvm-project/issues/59845
 Architecture: @FLANG_ARCHS@
@@ -1029,9 +1029,9 @@ Description: Fortran compiler
  of examples, some functionalities are still missing.
 
 Package: libflang-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 # FIXME: the next one doesn't work. why?
-#Build-Profiles: <!llvm.noclang> <!llvm.noflang>
+#Build-Profiles: <!pkg.llvm.noclang> <!pkg.llvm.noflang>
 Architecture: @FLANG_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
@@ -1047,7 +1047,7 @@ Description: Flang library - Development package
 # ------------- LLVM libc -------------
 
 Package: libllvmlibc-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang>
+Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @LIBC_ARCHS@
 Description: LLVM C Library - dev package
