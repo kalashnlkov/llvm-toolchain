@@ -11,9 +11,9 @@ DEB_BUILD_PROFILES := $(DEB_BUILD_PROFILES)
 export DEB_BUILD_PROFILES
 
 # FIXME: disable some PROJECTS according to build profiles
-#ifeq (,$(filter llvm.noclang, $(DEB_BUILD_PROFILES)))
-#  DEB_BUILD_PROFILES += llvm.noclang
-#  $(warning LLVM PROFILES: enabled build profile llvm.noclang)
+#ifeq (,$(filter pkg.llvm.noclang, $(DEB_BUILD_PROFILES)))
+#  DEB_BUILD_PROFILES += pkg.llvm.noclang
+#  $(warning LLVM PROFILES: enabled build profile pkg.llvm.noclang)
 #endif
 
 TARGET_BUILD	:= build-llvm
