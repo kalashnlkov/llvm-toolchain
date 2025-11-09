@@ -255,7 +255,8 @@ FLANG_UNKNOWN_OPTS = \
 	-fstack-clash-protection \
 	-fno-stack-clash-protection \
 	-fcf-protection \
-	-fcf-protection=none
+	-fcf-protection=none \
+	-mbranch-protection=standard
 
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
 # setting DEB_BUILD_MAINT_OPTIONS doesn't work, Ubuntu passes either the negative or the positive options
