@@ -7,3 +7,5 @@
 @LLVM_DIR@/lib/libHLFIR*.a
 @LLVM_DIR@/lib/libFortran*.a
 @LLVM_DIR@/lib/libCUF*.a
+
+@LLVM_DIR@/lib/clang/@LLVM_VERSION@/lib/*/libflang_rt.runtime.a
