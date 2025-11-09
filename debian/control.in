@@ -547,7 +547,8 @@ Description: Modular compiler and toolchain technologies, examples
 # ------------- lld -------------
 
 Package: lld-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -557,7 +558,8 @@ Description: LLVM-based linker
  Project.
 
 Package: liblld-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -570,7 +572,8 @@ Description: LLVM-based linker, library
  This package contains the LLD runtime library.
 
 Package: liblld-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolld>
 Section: libdevel
 Architecture: @LLD_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, lld-@LLVM_VERSION@ (= ${binary:Version}),
@@ -587,7 +590,8 @@ Description: LLVM-based linker, header files
 # ------------- lldb -------------
 
 Package: lldb-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version}),
  python3-lldb-@LLVM_VERSION@
@@ -598,7 +602,8 @@ Description: Next generation, high-performance debugger
  Project, such as the Clang expression parser and LLVM disassembler.
 
 Package: liblldb-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm@LLVM_VERSION@ (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -611,7 +616,8 @@ Description: Next generation, high-performance debugger, library
  This package contains the LLDB runtime library.
 
 Package: python3-lldb-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Section: python
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, liblldb-@LLVM_VERSION@ (= ${binary:Version})
@@ -627,7 +633,8 @@ Description: Next generation, high-performance debugger, python3 lib
  This binding package provides access to lldb.
 
 Package: liblldb-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nolldb>
 Section: libdevel
 Architecture: @LLDB_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, lldb-@LLVM_VERSION@ (= ${binary:Version})
@@ -984,7 +991,8 @@ Description: Multi-Level Intermediate Representation library
 # ------------- bolt -------------
 
 Package: bolt-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
 Architecture: @BOLT_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, libbolt-@LLVM_VERSION@-dev (= ${binary:Version}),
 Pre-Depends: ${misc:Pre-Depends}
@@ -993,7 +1001,8 @@ Description: Post-link optimizer
  execution profile gathered by sampling profiler.
 
 Package: libbolt-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
+Build-Profiles: <!llvm.noclang>
+#Build-Profiles: <!llvm.noclang> + <!llvm.nobolt>
 Section: libdevel
 Architecture: @BOLT_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -1004,7 +1013,9 @@ Description: Post-link optimizer
 # ------------- flang -------------
 
 Package: flang-@LLVM_VERSION@
-Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
+Build-Profiles: <!llvm.noclang>
+# FIXME: the next one doesn't work. why?
+#Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
 # no 32bit support
 # https://github.com/llvm/llvm-project/issues/59845
 Architecture: @FLANG_ARCHS@
@@ -1018,7 +1029,9 @@ Description: Fortran compiler
  of examples, some functionalities are still missing.
 
 Package: libflang-@LLVM_VERSION@-dev
-Build-Profiles: <!llvm.noclang> + <!llvm.noflang>
+Build-Profiles: <!llvm.noclang>
+# FIXME: the next one doesn't work. why?
+#Build-Profiles: <!llvm.noclang> <!llvm.noflang>
 Architecture: @FLANG_ARCHS@
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
