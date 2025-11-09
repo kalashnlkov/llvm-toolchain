@@ -647,7 +647,7 @@ Description: Next generation, high-performance debugger, header files
 Package: libomp-21-dev
 Build-Profiles: <!llvm.noclang>
 Section: libdevel
-Architecture: amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
+Architecture: amd64 arm64 armhf i386 loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
 Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Suggests: libomp-21-doc
 Breaks: libomp-dev (<< 3.7-1), libomp5 (<< 1:21.1.4-6)
@@ -661,7 +661,7 @@ Description: LLVM OpenMP runtime - dev package
 
 Package: libomp5
 Build-Profiles: <!llvm.noclang>
-Architecture: amd64 arm64 armhf loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
+Architecture: amd64 arm64 armhf i386 loong64 mips64el ppc64 ppc64el riscv64 hurd-amd64
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: libomp-x.y
