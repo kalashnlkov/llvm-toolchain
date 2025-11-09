@@ -302,7 +302,7 @@ Description: C++ interface to the Clang library
  locations with elements within the AST, and other facilities that support
  Clang-based development tools.
  .
- This package contains symlinks without a version number, which needed by
+ This package contains symlinks without a version number, which are needed by
  linker at build time.
 
 

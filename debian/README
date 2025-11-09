@@ -98,24 +98,6 @@ version (example: 8), then, change branch (example: 9) and
 $ git merge origin/8
 to retrieve the changes
 
-
-Change in major upstream version
-================================
-TODO update with the git commands
-
-$ svn copy snapshot VERSION
-$ svn commit -m "VERSION branched" VERSION
-$ cd VERSION
-$ sed -i -e '0,/llvm-toolchain-snapshot/s/llvm-toolchain-snapshot/llvm-toolchain-VERSION/' debian/changelog debian/control
-$ svn commit -m "snapshot => VERSION"
-$ cd ../snapshot
-$ emacs debian/prepare-new-release.sh
-# Change the version
-$ bash debian/prepare-new-release.sh
-$ svn commit -m "new snapshot release"
-
-Now, try build build it.
-
 ABI Stability
 =============
 Prior to LLVM 21, in debian the various libc++ packages included

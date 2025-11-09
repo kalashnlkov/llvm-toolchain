@@ -1,5 +1,6 @@
 llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
 
+  [ Matthias Klose ]
   * New upstream release
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
   * Update watch file, use with --force-download to fetch the integration
@@ -21,7 +22,24 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Add profile to ocaml build dependencies.
   * Re(?)-enable omp on i386.
 
- -- Matthias Klose <doko@debian.org>  Fri, 07 Nov 2025 15:58:17 +0100
+  [ Sylvestre Ledru ]
+  * Rename 160581.diff to flang-runtime.diff
+  * Remove duplicae coverity declaration
+  * Remove duplicate buster in SPIRV_DISABLE_DISTRO
+  * RUNTIMES = compiler-rt;libcxx;libcxxabi is set identically in both branches
+    of a conditional -
+  * Rename ign_fail => ignore_if_fail
+  * create a macro check_pkg_version to simplify the code
+  * Remove a 19 artifact
+  * Use a macro to dedup remove_rpath code
+  * Fix typo in control
+  * Rename ign_fail => ignore_if_fail
+  * README: remove the svn doc
+  * Missing Shebang in unpack.sh
+  * Remove dup declarations in llvm-X.Y
+    obj2yaml, yaml2obj, verify-uselistorder & sanstats
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
 llvm-toolchain-21 (1:21.1.4-8) unstable; urgency=medium
 

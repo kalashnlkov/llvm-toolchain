@@ -72,10 +72,6 @@
 @LLVM_DIR@/bin/opt*
 @LLVM_DIR@/bin/bugpoint*
 @LLVM_DIR@/bin/llc*
-@LLVM_DIR@/bin/obj2yaml
-@LLVM_DIR@/bin/yaml2obj
-@LLVM_DIR@/bin/verify-uselistorder
-@LLVM_DIR@/bin/sanstats
 @LLVM_DIR@/bin/dsymutil
 @LLVM_DIR@/bin/llvm-debuginfod-find
 @LLVM_DIR@/bin/llvm-debuginfod
