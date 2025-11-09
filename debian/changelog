@@ -4,6 +4,8 @@ llvm-toolchain-19 (1:19.1.7-16) UNRELEASED; urgency=medium
   * Add a llvm.noclang build profile (not enabled by default).
   * liboffload-19: Remove M-A: same attribute.
   * Re(?)-enable omp on i386.
+  * d/control: Only use one build profile per binary package for now. The ORing
+    of build profiles seems to be not working.
 
  -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:35:24 +0100
 
