@@ -18,6 +18,8 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * Add the alternate hello b-d for grpc related build dependencies.
   * Add profile to ocaml build dependencies.
   * Re(?)-enable omp on i386.
+  * d/control: Only use one build profile per binary package for now. The ORing
+    of build profiles seems to be not working.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
