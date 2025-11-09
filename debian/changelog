@@ -24,6 +24,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * d/control: Only use one build profile per binary package for now. The ORing
     of build profiles seems to be not working.
   * Rename build profiles from llvm.* to pkg.llvm.*.
+  * Fix some lintian warnings, override some more.
 
   [ Sylvestre Ledru ]
   * Rename 160581.diff to flang-runtime.diff
