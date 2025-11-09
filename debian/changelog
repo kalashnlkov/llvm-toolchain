@@ -1,6 +1,5 @@
 llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
 
-<<<<<<<
   [ Matthias Klose ]
   * New upstream release
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
@@ -43,46 +42,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
   * Missing Shebang in unpack.sh
   * Remove dup declarations in llvm-X.Y
     obj2yaml, yaml2obj, verify-uselistorder & sanstats
-=======
-  [ Matthias Klose ]
-  * New upstream release
-  * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
-  * Update watch file, use with --force-download to fetch the integration
-    testsuite.
-  * Bump llvm-spirv build dependency to 21 again.
-  * Introduce an OMPD_ARCHS macro and use it.
-  * Add a llvm.noclang build profile (not enabled by default).
-  * Introduce LLVM_SPIRV_ARCHS and CLANG_GRPC_ARCHS macros and use them.
-  * Bump standards version.
-  * Also use the grpc bits for clang on i386.
-  * Don't run the omp autopkg test on i386. Closes: #1118644.
-  * d/tests/control.in: Add test dependency on g++-multilib. Closes: #1118643.
-  * d/debian-llvm-testsuite.bats: Skip test. Closes: #1118641.
-    The test "pthread_cancel with libunwind compatibility" is wrong.
-  * d/tests/control.in: Add test dependency on binutils-gold. Closes: #1118646.
-  * Build and install libflang_rt.runtime. Closes: #1117534.
-    FIXME: Some hardening flags not understood by flang are globally disabled.
-  * Add the alternate hello b-d for grpc related build dependencies.
-  * Add profile to ocaml build dependencies.
-
-  [ Sylvestre Ledru ]
-  * Rename 160581.diff to flang-runtime.diff
-  * Remove duplicae coverity declaration
-  * Remove duplicate buster in SPIRV_DISABLE_DISTRO
-  * RUNTIMES = compiler-rt;libcxx;libcxxabi is set identically in both branches
-    of a conditional -
-  * Rename ign_fail => ignore_if_fail
-  * create a macro check_pkg_version to simplify the code
-  * Remove a 19 artifact
-  * Use a macro to dedup remove_rpath code
-  * Fix typo in control
-  * Rename ign_fail => ignore_if_fail
-  * README: remove the svn doc
-  * Missing Shebang in unpack.sh
-  * Remove dup declarations in llvm-X.Y
-    obj2yaml, yaml2obj, verify-uselistorder & sanstats
   * Remove old TODO
->>>>>>>
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 22:35:19 +0100
 
