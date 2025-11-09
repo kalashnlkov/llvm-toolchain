@@ -244,25 +244,16 @@ ifneq (,$(LDFLAGS))
 endif
 endif
 
-# some options are not understood be flang, but which macros are used
-# to pass these to flang? STAGE_1_*, STAGE_2_*, RUNTIMES_* ?
-FLANG_UNKNOWN_OPTS = \
-	-mbackchain \
-	-mno-omit-leaf-frame-pointer \
-	-fstack-protector \
-	-fstack-protector-strong \
-	-fno-stack-protector \
-	-fstack-clash-protection \
-	-fno-stack-clash-protection \
-	-fcf-protection \
-	-fcf-protection=none \
-	-mbranch-protection=standard
+# Filter out flags that Flang doesn't understand (hardening and warning flags)
+define filter_flang_flags
+$(filter-out -fstack-% -fcf-protection% -mbranch-protection% -mno-omit-% -mbackchain -W% -Werror%,$(1))
+endef
 
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
 # setting DEB_BUILD_MAINT_OPTIONS doesn't work, Ubuntu passes either the negative or the positive options
 #    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
-  CFLAGS := $(filter-out $(FLANG_UNKNOWN_OPTS), $(CFLAGS))
-  CXXFLAGS := $(filter-out $(FLANG_UNKNOWN_OPTS), $(CXXFLAGS))
+  CFLAGS := $(call filter_flang_flags,$(CFLAGS))
+  CXXFLAGS := $(call filter_flang_flags,$(CXXFLAGS))
 endif
 
 # We use a stage2 build. It means that a first clang is built using gcc,
@@ -292,14 +283,14 @@ STAGE_1_LDFLAGS = $(LDFLAGS) $(LDFLAGS_EXTRA)
 RUNTIMES_CFLAGS = $(STAGE_1_CFLAGS)
 RUNTIMES_CXXFLAGS = $(STAGE_1_CXXFLAGS)
 RUNTIMES_LDFLAGS = $(STAGE_1_LDFLAGS)
-RUNTIMES_FORTRAN_FLAGS = $(filter-out $(FLANG_UNKNOWN_OPTS),$(STAGE_1_CFLAGS))
+RUNTIMES_FORTRAN_FLAGS = $(call filter_flang_flags,$(STAGE_1_CFLAGS))
 
 # collect all flags for stage 2 toolchain and stand-alone builds
 STAGE_2_CFLAGS = $(CFLAGS) $(CFLAGS_EXTRA) $(CPPFLAGS)
 STAGE_2_CXXFLAGS = $(CXXFLAGS) $(CXXFLAGS_EXTRA) $(CPPFLAGS)
 STAGE_2_LDFLAGS = $(LDFLAGS) $(LDFLAGS_EXTRA)
-STAGE_2_FORTRAN_FLAGS = $(filter-out $(FLANG_UNKNOWN_OPTS),$(STAGE_2_CFLAGS))
-STAGE_2_FORTRAN_OPT_FLAGS = $(filter-out $(FLANG_UNKNOWN_OPTS),$(opt_flags))
+STAGE_2_FORTRAN_FLAGS = $(call filter_flang_flags,$(STAGE_2_CFLAGS))
+STAGE_2_FORTRAN_OPT_FLAGS = $(call filter_flang_flags,$(opt_flags))
 
 # collect additional cmake options for toolchain build configuration
 STAGE_1_CMAKE_EXTRA =
