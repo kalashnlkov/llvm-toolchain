@@ -25,8 +25,18 @@ source: source-is-missing [clang/test/Driver/Inputs/dummy-elf.o]
 source: source-is-missing [*exe]
 source: source-is-missing [*dll]
 
+# testsuites only
+source: source-contains-prebuilt-windows-binary
+source: elf-error
+
 # By design
 source: invalid-arch-string-in-source-relation riscv64*
 
 # we are a compiler, it is a test, it is expected
 source: binary-with-bad-dynamic-table [llvm/test/tools/llvm-xray/X86/Inputs/elf64-objcopied-instrmap.bin]
+
+# needed for the common libraries
+source: weak-library-dev-dependency
+
+# lintian should not warn
+source: debian-rules-calls-nproc

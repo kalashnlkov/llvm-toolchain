@@ -21,6 +21,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * d/control: Only use one build profile per binary package for now. The ORing
     of build profiles seems to be not working.
   * Rename build profiles from llvm.* to pkg.llvm.*.
+  * Fix some lintian warnings, override some more.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.

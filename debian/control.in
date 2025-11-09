@@ -53,8 +53,8 @@ Provides: c-compiler, objc-compiler, c++-compiler, objc++-compiler
 Recommends: llvm-@LLVM_VERSION@-dev, python3, clang-tools-@LLVM_VERSION@
 # libomp-@LLVM_VERSION@-dev
 Suggests: clang-@LLVM_VERSION@-doc, wasi-libc
-Breaks: clang-22 (<< 1:22~++20250731080150+be449d6b6587-1~exp2)
-Replaces: clang-22 (<< 1:22~++20250731080150+be449d6b6587-1~exp2)
+Breaks: clang-tools-22 (<< 1:22~++20250731080150+be449d6b6587-1~exp2)
+Replaces: clang-tools-22 (<< 1:22~++20250731080150+be449d6b6587-1~exp2)
 Description: C, C++ and Objective-C compiler
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the
@@ -712,8 +712,8 @@ Description: Offload Library - Development Package
  specific computational tasks from the CPU to alternative hardware accelerators
  such as GPUs or FPGAs.
  .
- This development package includes headers and other resources needed for building
- applications that utilize the offload runtime.
+ This development package includes headers and other resources needed for
+ building applications that utilize the offload runtime.
 
 Package: liboffload-@LLVM_VERSION@
 Build-Profiles: <!pkg.llvm.noclang>
@@ -1048,8 +1048,9 @@ Description: Flang library - Development package
 
 Package: libllvmlibc-@LLVM_VERSION@-dev
 Build-Profiles: <!pkg.llvm.noclang>
-Section: libdevel
 Architecture: @LIBC_ARCHS@
+Section: libdevel
+Depends: ${misc:Depends},
 Description: LLVM C Library - dev package
  Implementation of the C standard library targeting C17 and above.
  .

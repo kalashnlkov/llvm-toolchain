@@ -1,0 +1,1 @@
+liboffload-@LLVM_VERSION@-dev: no-code-sections
