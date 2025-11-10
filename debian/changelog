@@ -17,7 +17,6 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
     The test "pthread_cancel with libunwind compatibility" is wrong.
   * d/tests/control.in: Add test dependency on binutils-gold. Closes: #1118646.
   * Build and install libflang_rt.runtime. Closes: #1117534.
-    FIXME: Some hardening flags not understood by flang are globally disabled.
   * Add the alternate hello b-d for grpc related build dependencies.
   * Add profile to ocaml build dependencies.
   * Re(?)-enable omp on i386.
@@ -25,6 +24,7 @@ llvm-toolchain-21 (1:21.1.5-1) UNRELEASED; urgency=medium
     of build profiles seems to be not working.
   * Rename build profiles from llvm.* to pkg.llvm.*.
   * Fix some lintian warnings, override some more.
+  * Filter hardening flags from FFLAGS, not understood by flang.
 
   [ Sylvestre Ledru ]
   * Rename 160581.diff to flang-runtime.diff

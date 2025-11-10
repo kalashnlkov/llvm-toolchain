@@ -250,10 +250,10 @@ $(filter-out -fstack-% -fcf-protection% -mbranch-protection% -mno-omit-% -mbackc
 endef
 
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
-# setting DEB_BUILD_MAINT_OPTIONS doesn't work, Ubuntu passes either the negative or the positive options
+# setting DEB_BUILD_MAINT_OPTIONS doesn't work well, it would apply to all flags,
+# Ubuntu also passes either the negative or the positive options
 #    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
-  CFLAGS := $(call filter_flang_flags,$(CFLAGS))
-  CXXFLAGS := $(call filter_flang_flags,$(CXXFLAGS))
+  FFLAGS := $(filter-out $(FLANG_UNKNOWN_OPTS), $(FFLAGS))
 endif
 
 # We use a stage2 build. It means that a first clang is built using gcc,
