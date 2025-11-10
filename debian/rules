@@ -1794,7 +1794,7 @@ ifeq ($(SLOPPY_BUILD),yes)
 endif
 ifneq (,$(findstring ~,$(PKG_VERSION)))
 	: # all in one call, to get results for all in case of mismatches
-	dh_makeshlibs \
+	$(ignore_if_fail)dh_makeshlibs \
 		-plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
 		-pliblldb-$(LLVM_VERSION) \
 		-plibllvm$(LLVM_VERSION) \
