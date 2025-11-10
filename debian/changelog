@@ -7,8 +7,10 @@ llvm-toolchain-19 (1:19.1.7-16) UNRELEASED; urgency=medium
   * d/control: Only use one build profile per binary package for now. The ORing
     of build profiles seems to be not working.
   * Rename build profiles from llvm.* to pkg.llvm.*.
+  * CVE-2024-7883, issue using Arm Cortex-M Security Extensions (CMSE).
+    Closes: #1104015.
 
- -- Matthias Klose <doko@debian.org>  Wed, 05 Nov 2025 13:35:24 +0100
+ -- Matthias Klose <doko@debian.org>  Mon, 10 Nov 2025 16:48:50 +0100
 
 llvm-toolchain-19 (1:19.1.7-15) experimental; urgency=medium
 
