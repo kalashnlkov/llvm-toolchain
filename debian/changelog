@@ -1,3 +1,9 @@
+llvm-toolchain-21 (1:21.1.5-2) unstable; urgency=medium
+
+  * Workaround the replaces/breaks on apt.llvm.org (upstream 167538)
+
+ -- Sylvestre Ledru <sylvestre@debian.org>  Tue, 11 Nov 2025 18:43:40 +0100
+
 llvm-toolchain-21 (1:21.1.5-1) unstable; urgency=medium
 
   [ Matthias Klose ]
