@@ -1,5 +1,6 @@
 #!/usr/bin/make -f
 
+EMPTY =
 COMMA = ,
 SPACE = $(EMPTY) $(EMPTY)
 
@@ -744,7 +745,7 @@ ifneq (,$(filter $(DISTRO), $(OCAML_RELEASES)))
   # Enable OCAML for this arch.
 	OCAML_ENABLE = yes
 	OCAML_STDLIB_DIR    ?= $(shell ocamlc -where)
-	DH_OPTIONS += ocaml
+	DH_OPTIONS := $(DH_OPTIONS),ocaml
   endif
   OCAML_BUILD_DEPS = ocaml-base [$(OCAML_ARCHS)] <!pkg.llvm.noocaml> | ocaml-nox [$(OCAML_ARCHS)] <!pkg.llvm.noocaml>, \
 		ocaml-findlib [$(OCAML_ARCHS)] <!pkg.llvm.noocaml>, \
@@ -813,7 +814,7 @@ endif
 ENABLED_STAGE2_CMAKE_BUILD_TARGETS = check-all;check-llvm;check-clang;check-clang-tools;check-lld;check-libcxx;check-libcxxabi;check-mlir;check-libc;check-sanitizer;llvm-config;test-suite
 
 %:
-	dh $@ --with $(if $(strip $(DH_OPTIONS)),$(subst $(SPACE),$(COMMA),$(strip $(DH_OPTIONS))))
+	dh $@ $(if $(DH_OPTIONS),--with $(DH_OPTIONS))
 
 # For some reasons, some spaces are added, removing them
 PROJECTS_LIST := $(shell echo "$(PROJECTS)"|sed -e "s| ||g")
