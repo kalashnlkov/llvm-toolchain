@@ -107,7 +107,7 @@ else ifeq ($(DERIVATIVE),Debian)
   endif
 endif
 # set these two when building without the common packages
-SKIP_COMMON_PACKAGES = yes
+SKIP_COMMON_PACKAGES = no
 NEW_LLVM_VERSION = 21
 
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
