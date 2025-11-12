@@ -1597,11 +1597,11 @@ endif
 	mv $(DEB_INST)/$(LLVM_DIR)/bin/clang-$(LLVM_VERSION) \
 	   $(DEB_INST)/$(LLVM_DIR)/bin/clang
 
-# Probably useless
-	rm -f $(DEB_INST)/$(LLVM_DIR)/lib/python*/*-packages/six.py
-	rm -f $(DEB_INST)/$(LLVM_DIR)/local/lib/python*/*-packages/six.py
-	rm -rf $(DEB_INST)/$(LLVM_DIR)/build/utils/lit/lit/__pycache__/ \
-	$(DEB_INST)/$(LLVM_DIR)/build/utils/lit/lit/*/__pycache__/
+# Python code removals
+	rm -vf $(DEB_INST)/$(LLVM_DIR)/lib/python*/*-packages/six.py
+	rm -vf $(DEB_INST)/$(LLVM_DIR)/local/lib/python*/*-packages/six.py
+	find $(DEB_INST)/$(LLVM_DIR) -type d -name __pycache__ | xargs -r rm -vrf
+	find $(DEB_INST)/$(LLVM_DIR) -type f -name '*.pyc' | xargs -r rm -vf
 
 	# workaround issue https://github.com/llvm/llvm-project/issues/57101
 	find debian/tmp -iname 'libbolt_rt*.a' -path '*/build-llvm/*' -delete
