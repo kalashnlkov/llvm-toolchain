@@ -1050,7 +1050,7 @@ Description: Flang library - Development package
 
 Package: libllvmlibc-@LLVM_VERSION@-dev
 Build-Profiles: <!pkg.llvm.noclang>
-Architecture: @LIBC_ARCHS@
+Architecture: @LLVM_LIBC_ARCHS@
 Section: libdevel
 Depends: ${misc:Depends},
 Description: LLVM C Library - dev package

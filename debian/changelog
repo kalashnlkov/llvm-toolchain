@@ -1,6 +1,8 @@
 llvm-toolchain-21 (1:21.1.5-3) UNRELEASED; urgency=medium
 
   * Only run the flang autopkg tests where flang is available.
+  * Rename the LIBC_ARCHS macro to LLVM_LIBC_ARCHS, and only run the
+    libllvmlibc autopkg tests where the package is available.
 
  -- Matthias Klose <doko@debian.org>  Wed, 12 Nov 2025 18:50:14 +0100
 
