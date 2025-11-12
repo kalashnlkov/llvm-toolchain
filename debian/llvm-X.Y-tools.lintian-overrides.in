@@ -1,2 +1,2 @@
 # known ...
-llvm-@LLVM_VERSION@: no-manual-page
+llvm-@LLVM_VERSION@-tools: no-manual-page

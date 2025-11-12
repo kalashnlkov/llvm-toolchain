@@ -1778,6 +1778,7 @@ ifneq (,$(filter python3-clang-$(LLVM_VERSION), $(packages)))
 	-cat debian/python3-clang-$(LLVM_VERSION).substvars
 	-find debian/python3-clang-$(LLVM_VERSION)
 endif
+	dh_python3 -v -p clang-$(LLVM_VERSION)-tools
 
 
 # for apt.llvm.org and prerelease versions, we are depending on the
