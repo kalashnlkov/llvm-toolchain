@@ -6,6 +6,7 @@ llvm-toolchain-21 (1:21.1.5-3) UNRELEASED; urgency=medium
   * Skip the "Test pthread_cancel with libunwind compatibility" autopkg test.
     Is this supposed to work at all?  See #1118641.
   * Fix removing *.pyc files and __pycache__ dirs during installation.
+  * Fix some lintian warnings, override some more.
 
  -- Matthias Klose <doko@debian.org>  Wed, 12 Nov 2025 18:50:14 +0100
 
