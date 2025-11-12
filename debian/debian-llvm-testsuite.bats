@@ -1643,6 +1643,9 @@ EOF
 # ===================== flang
 
 @test "Test flang Fortran compilation" {
+    if ! grep -q "^FLANG_ARCHS *=.* $DEB_HOST_ARCH" $DEBIAN_CONFIG; then
+        skip "flang is not configured on $DEB_HOST_ARCH"
+    fi
     echo 'program math
   implicit none
   real :: x, y
@@ -1658,8 +1661,8 @@ end program math' > foo.f90
 }
 
 @test "Test flang shared library functionality" {
-    if ! dpkg -l | grep -q "flang-$VERSION"; then
-        skip "flang-$VERSION not installed"
+    if ! grep -q "^FLANG_ARCHS *=.* $DEB_HOST_ARCH" $DEBIAN_CONFIG; then
+        skip "flang is not configured on $DEB_HOST_ARCH"
     fi
 
     echo 'module hello_world
