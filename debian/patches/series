@@ -140,3 +140,6 @@ disable-omptest.diff
 
 # only apply this patch for Ubuntu 25.10 or newer
 #ubuntu-clang-use-RVA23U64-profile.patch
+
+unbreak-mingw-cross-compilation.diff
+

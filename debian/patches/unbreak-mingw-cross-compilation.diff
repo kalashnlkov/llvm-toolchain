@@ -1,0 +1,17 @@
+diff --git a/compiler-rt/lib/builtins/emutls.c b/compiler-rt/lib/builtins/emutls.c
+index 390ffb25f6cf..922706676e6f 100644
+--- a/compiler-rt/lib/builtins/emutls.c
++++ b/compiler-rt/lib/builtins/emutls.c
+@@ -131,6 +131,11 @@ static __inline void emutls_unlock(void) { pthread_mutex_unlock(&emutls_mutex);
+
+ #else // _WIN32
+
++// Define minimum Windows version for InitOnceExecuteOnce (Windows Vista/Server 2008)
++#ifndef _WIN32_WINNT
++#define _WIN32_WINNT 0x0600
++#endif
++
+ #include <assert.h>
+ #include <malloc.h>
+ #include <stdio.h>
+
