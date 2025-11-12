@@ -27,6 +27,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * Only run the flang autopkg tests where flang is available.
   * Rename the LIBC_ARCHS macro to LLVM_LIBC_ARCHS, and only run the
     libllvmlibc autopkg tests where the package is available.
+  * Fix removing *.pyc files and __pycache__ dirs during installation.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
