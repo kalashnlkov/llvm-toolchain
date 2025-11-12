@@ -139,7 +139,6 @@ lower-flang-py-dep.diff
 revert-issue-139220.diff
 unbreak-arhmf.patch
 ubuntu-resolute.patch
-flang-runtime.diff
 
 # only apply this patch for Ubuntu 25.10 or newer
 #ubuntu-clang-use-RVA23U64-profile.patch
