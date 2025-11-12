@@ -1510,6 +1510,9 @@ EOF
 }
 
 @test "Test static linking with LLVM libc (libllvmlibc)" {
+    if ! grep -q "^LLVM_LIBC_ARCHS *=.* $DEB_HOST_ARCH" $DEBIAN_CONFIG; then
+        skip "llvmlibc is not configured on $DEB_HOST_ARCH"
+    fi
 
     cat > "${BATS_TMPDIR}/main.c" <<EOF
 #include <math.h>

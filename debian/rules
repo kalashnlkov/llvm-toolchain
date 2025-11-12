@@ -511,14 +511,14 @@ ifneq (,$(filter $(DEB_HOST_ARCH),$(BOLT_ARCHS)))
 endif
 
 # Architectures where libc is enabled
-LIBC_ARCHS := amd64 arm64 armhf
+LLVM_LIBC_ARCHS = amd64 arm64 armhf
 
 ifneq (,$(filter libllvmlibc-$(LLVM_VERSION)-dev, $(packages)))
     LLVM_LIBC_ENABLE=yes
     LLVM_LIBC_DISABLE_DISTRO := bionic focal bullseye
     ifeq (,$(filter $(DISTRO), $(LLVM_LIBC_DISABLE_DISTRO)))
         # Enable libc only for architectures listed in LIBC_ARCHS
-        ifneq (,$(filter $(DEB_HOST_ARCH), $(LIBC_ARCHS)))
+        ifneq (,$(filter $(DEB_HOST_ARCH), $(LLVM_LIBC_ARCHS)))
             RUNTIMES += ;libc
             # also disable llvm-gpu-loader
             # for causing https://github.com/llvm/llvm-project/issues/132890
@@ -894,7 +894,7 @@ stamps/preconfigure:
 			-e "s|@OMPD_ARCHS@|$(OMPD_ARCHS)|g" \
 			-e "s|@OFFLOAD_ARCHS@|$(OFFLOAD_ARCHS)|g" \
 			-e "s|@FLANG_ARCHS@|$(FLANG_ARCHS)|g" \
-			-e "s|@LIBC_ARCHS@|$(LIBC_ARCHS)|g" \
+			-e "s|@LLVM_LIBC_ARCHS@|$(LLVM_LIBC_ARCHS)|g" \
 			-e "s|@BINUTILS_GOLD_ARCHS@|$(sort $(BINUTILS_GOLD_ARCHS))|g" \
 			-e "s|@LLD_ARCHS@|$(sort $(LLD_ARCHS))|g" \
 			-e "s|@LLD_BUILD_ARCHS@|$(sort $(LLD_BUILD_ARCHS))|g" \
@@ -1964,6 +1964,7 @@ endif
 	  echo 'LIBUNWIND_ARCHS     = $(LIBUNWIND_ARCHS)'; \
 	  echo 'LLD_ARCHS           = $(LLD_ARCHS)'; \
 	  echo 'LLDB_ARCHS          = $(LLDB_ARCHS)'; \
+	  echo 'LLVM_LIBC_ARCHS     = $(LLVM_LIBC_ARCHS)'; \
 	  echo 'LLVM_SPIRV_ARCHS    = $(LLVM_SPIRV_ARCHS)'; \
 	  echo 'MULTILIB_ARCHS      = $(MULTILIB_ARCHS)'; \
 	  echo 'OCAML_ARCHS         = $(OCAML_ARCHS)'; \
