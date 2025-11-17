@@ -938,11 +938,9 @@ stamps/preconfigure:
 	# workaround the breaks/replaces/conflicts introduced with the libc++ move
 	# we update the version to make it work with apt.llvm.org
 	# Yeah, this is ugly but I don't know how to do better
-	if test "$(LLVM_VERSION)" = "19"; then \
+	if test "$(LLVM_VERSION)" = "22"; then \
 		if echo $(LLVM_VERSION_SNAPSHOT)| grep -q "~++"; then \
-		sed -i -e "s|(<< 1:19.1.0~++rc3-1~exp2)|(<< 1:19.1.0~++20240910033111)|g" debian/control; \
-		sed -i -e "s|(<< 1:19.1.0~++rc4-5)|(<< 1:19.1.0~++20240917071600)|g" debian/control; \
-		sed -i -e "s|(<< 1:19.1.0-4)|(<< 1:19.1.0~++20240917071600)|g" debian/control; \
+		sed -i -e "s|(<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)|(<< 1:22~++20251113081817)|g" debian/control; \
 		fi; \
 	fi
 
