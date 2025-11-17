@@ -970,7 +970,6 @@ stamps/preconfigure:
 	if test "$(LLVM_VERSION)" = "21"; then \
 		if echo $(LLVM_VERSION_SNAPSHOT)| grep -q "~++"; then \
 		sed -i -e "s| (<< 1:21.1.4-6)|(<< 1:21.1.6~++20251111103412)|g" debian/control; \
-		sed -i -e "s| (<< 1:21.1.4-6)|(<< 1:21.1.6~++20251111103412)|g" debian/control; \
 		fi; \
 	fi
 
