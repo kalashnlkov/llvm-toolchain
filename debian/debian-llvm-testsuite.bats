@@ -2135,11 +2135,10 @@ EOF
 }
 
 @test "Test pthread_cancel with libunwind compatibility" {
-    # This test verifies pthread_cancel works without segfaults with all combinations
-    # including libunwind (previously caused segfaults, now should be fixed)
+    # This test verifies pthread_cancel works,
+    # previously libunwind would be implicitely linked and cause
+    # segfaults
     # See: https://github.com/llvm/llvm-project/issues/46321
-
-    skip "skip unconditionally, is that supposed to work at all?"
 
     cat > "${BATS_TMPDIR}/pthread_cancel_test.cpp" <<EOF
 #include <pthread.h>
@@ -2186,20 +2185,6 @@ EOF
 
     run timeout 5s "${BATS_TMPDIR}/pthread_test4"
     assert_success "Execution with libstdc++ and compiler-rt should not segfault"
-
-    # Test with libc++, compiler-rt and libunwind - should work (bug fixed)
-    run clang++-$VERSION -stdlib=libc++ -unwindlib=libunwind --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test5" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
-    assert_success "Compilation with libc++, compiler-rt and libunwind failed"
-    
-    run timeout 5s "${BATS_TMPDIR}/pthread_test5"
-    assert_success "Execution with libc++, compiler-rt and libunwind should not segfault"
-
-    # Test with libstdc++, compiler-rt and libunwind - should work (bug fixed)
-    run clang++-$VERSION -unwindlib=libunwind --rtlib=compiler-rt -o "${BATS_TMPDIR}/pthread_test6" "${BATS_TMPDIR}/pthread_cancel_test.cpp"
-    assert_success "Compilation with libstdc++, compiler-rt and libunwind failed"
-    
-    run timeout 5s "${BATS_TMPDIR}/pthread_test6"
-    assert_success "Execution with libstdc++, compiler-rt and libunwind should not segfault"
 }
 
 teardown() {
