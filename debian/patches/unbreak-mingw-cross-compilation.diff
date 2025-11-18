@@ -1,18 +1,25 @@
-Index: llvm-toolchain-snapshot_22~++20251113025106+56eef98a9397/compiler-rt/lib/builtins/emutls.c
+Index: llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/builtins/emutls.c
 ===================================================================
---- llvm-toolchain-snapshot_22~++20251113025106+56eef98a9397.orig/compiler-rt/lib/builtins/emutls.c
-+++ llvm-toolchain-snapshot_22~++20251113025106+56eef98a9397/compiler-rt/lib/builtins/emutls.c
-@@ -131,6 +131,14 @@ static __inline void emutls_unlock(void)
+--- llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01.orig/compiler-rt/lib/builtins/emutls.c
++++ llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/builtins/emutls.c
+@@ -131,6 +131,21 @@ static __inline void emutls_unlock(void)
  
  #else // _WIN32
  
-+// Define minimum Windows version for InitOnceExecuteOnce (Windows Vista/Server 2008)
-+#ifndef WINVER
-+#define WINVER 0x0600
-+#endif
-+#ifndef _WIN32_WINNT
-+#define _WIN32_WINNT 0x0600
-+#endif
++// TODO: There must be a better way to do this
++// copie from compiler-rt/lib/sanitizer_common/sanitizer_win_immortalize.h
++#  ifndef _WINDOWS_
++typedef void* PVOID;
++typedef int BOOL;
++typedef union _RTL_RUN_ONCE {
++  PVOID ptr;
++} INIT_ONCE, *PINIT_ONCE;
++
++extern "C" {
++__declspec(dllimport) int WINAPI InitOnceExecuteOnce(
++    PINIT_ONCE, BOOL(WINAPI*)(PINIT_ONCE, PVOID, PVOID*), void*, void*);
++}
++#  endif
 +
  #include <assert.h>
  #include <malloc.h>
