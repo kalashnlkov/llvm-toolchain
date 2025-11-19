@@ -2,25 +2,34 @@ Index: llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/
 ===================================================================
 --- llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01.orig/compiler-rt/lib/builtins/emutls.c
 +++ llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/builtins/emutls.c
-@@ -131,6 +131,21 @@ static __inline void emutls_unlock(void)
- 
- #else // _WIN32
- 
-+// TODO: There must be a better way to do this
-+// copie from compiler-rt/lib/sanitizer_common/sanitizer_win_immortalize.h
-+#  ifndef _WINDOWS_
-+typedef void* PVOID;
-+typedef int BOOL;
-+typedef union _RTL_RUN_ONCE {
-+  PVOID ptr;
-+} INIT_ONCE, *PINIT_ONCE;
-+
-+extern "C" {
-+__declspec(dllimport) int WINAPI InitOnceExecuteOnce(
-+    PINIT_ONCE, BOOL(WINAPI*)(PINIT_ONCE, PVOID, PVOID*), void*, void*);
-+}
-+#  endif
-+
- #include <assert.h>
- #include <malloc.h>
+@@ -136,6 +136,30 @@ static __inline void emutls_unlock(void)
  #include <stdio.h>
+ #include <windows.h>
+ 
++// Fallback definitions for older MinGW headers (before version 5.0)
++// that don't have INIT_ONCE support
++#include <_mingw.h>
++#if defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR)
++  // Very old MinGW32 without version macros
++  #ifndef WINAPI
++    #if defined(_M_IX86) || defined(__i386__)
++      #define WINAPI __stdcall
++    #else
++      #define WINAPI
++    #endif
++  #endif
++  #ifndef INIT_ONCE
++    typedef void* PVOID;
++    typedef int BOOL;
++    typedef struct _RTL_RUN_ONCE {
++      PVOID Ptr;
++    } INIT_ONCE, *PINIT_ONCE;
++
++    __declspec(dllimport) BOOL WINAPI InitOnceExecuteOnce(
++        PINIT_ONCE, BOOL(WINAPI*)(PINIT_ONCE, PVOID, PVOID*), PVOID, PVOID*);
++  #endif
++#endif
++
+ static LPCRITICAL_SECTION emutls_mutex;
+ static DWORD emutls_tls_index = TLS_OUT_OF_INDEXES;
+ 
