@@ -12,6 +12,9 @@ llvm-toolchain-21 (1:21.1.5-2) UNRELEASED; urgency=medium
   * Fix removing *.pyc files and __pycache__ dirs during installation.
   * Fix some lintian warnings, override some more.
 
+  [ Scott Talbert ]
+  * Fix crash when building GHC 9.10 on armhf
+
  -- Sylvestre Ledru <sylvestre@debian.org>  Thu, 13 Nov 2025 03:00:21 +0100
 
 llvm-toolchain-21 (1:21.1.5-1) unstable; urgency=medium
