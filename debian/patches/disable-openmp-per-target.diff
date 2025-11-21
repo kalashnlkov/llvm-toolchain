@@ -1,7 +1,7 @@
-Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/CMakeLists.txt
+Index: llvm-toolchain-snapshot_22~++20251121090217+45081fb706a6/openmp/CMakeLists.txt
 ===================================================================
---- llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc.orig/openmp/CMakeLists.txt
-+++ llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/CMakeLists.txt
+--- llvm-toolchain-snapshot_22~++20251121090217+45081fb706a6.orig/openmp/CMakeLists.txt
++++ llvm-toolchain-snapshot_22~++20251121090217+45081fb706a6/openmp/CMakeLists.txt
 @@ -62,13 +62,13 @@ else()
    set(OPENMP_ENABLE_WERROR ${LLVM_ENABLE_WERROR})
  
@@ -20,4 +20,4 @@ Index: llvm-toolchain-snapshot_22~++20250908105315+a205695de4dc/openmp/CMakeList
 +#  endif()
  
    if (NOT MSVC)
-     set(OPENMP_TEST_C_COMPILER ${LLVM_RUNTIME_OUTPUT_INTDIR}/clang)
+     set(OPENMP_TEST_C_COMPILER ${LLVM_TOOLS_BINARY_DIR}/clang)
