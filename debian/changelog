@@ -29,6 +29,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
     libllvmlibc autopkg tests where the package is available.
   * Fix removing *.pyc files and __pycache__ dirs during installation.
   * Fix some lintian warnings, override some more.
+  * Copy libc++1, libc++abi1 and libomp5 symbols files from 21.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
