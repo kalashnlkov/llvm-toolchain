@@ -1,4 +1,4 @@
-llvm-toolchain-19 (1:19.1.7-16) UNRELEASED; urgency=medium
+llvm-toolchain-19 (1:19.1.7-16) unstable; urgency=medium
 
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
   * Add a llvm.noclang build profile (not enabled by default).
@@ -10,7 +10,7 @@ llvm-toolchain-19 (1:19.1.7-16) UNRELEASED; urgency=medium
   * CVE-2024-7883, issue using Arm Cortex-M Security Extensions (CMSE).
     Closes: #1104015.
 
- -- Matthias Klose <doko@debian.org>  Mon, 10 Nov 2025 16:48:50 +0100
+ -- Matthias Klose <doko@debian.org>  Fri, 21 Nov 2025 18:18:41 +0100
 
 llvm-toolchain-19 (1:19.1.7-15) experimental; urgency=medium
 
