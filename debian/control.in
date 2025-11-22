@@ -761,7 +761,7 @@ Package: libc++-@LLVM_VERSION@-dev
 Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @ANY_ARCHS@
-Depends: libc++1 (= ${binary:Version}), ${misc:Depends},
+Depends: libc++1 (>= ${binary:Version}), ${misc:Depends},
  libc++abi-@LLVM_VERSION@-dev (= ${binary:Version})
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
