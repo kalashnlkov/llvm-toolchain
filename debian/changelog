@@ -1,3 +1,9 @@
+llvm-toolchain-19 (1:19.1.7-17) unstable; urgency=medium
+
+  * Adjust breaks/replaces for clang-scan-deps move. Closes: #1121175.
+
+ -- Matthias Klose <doko@debian.org>  Sat, 22 Nov 2025 17:36:53 +0100
+
 llvm-toolchain-19 (1:19.1.7-16) unstable; urgency=medium
 
   * d/rules: Mark usage of SLOPPY_BUILD to ease searching in the build log.
