@@ -98,6 +98,19 @@ $(shell v=$$(dpkg-query -W -f '$${Version}' $(1) 2>/dev/null); \
         fi)
 endef
 
+# Remove RPATH/RUNPATH from files matching a pattern
+# Usage: $(call remove_rpath,file-pattern)
+# Example: $(call remove_rpath,$(DEB_INST)/$(LLVM_DIR)/bin/*)
+define remove_rpath
+	for i in \
+	  `chrpath -k $(1) 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$$$1}'`; \
+	do \
+	  [ -h $$$$i ] && continue; \
+	  chrpath -d $$$$i; \
+	  echo "removed RPATH/RUNPATH: $$$$i"; \
+	done
+-endef
+
 # set this macro to anything else than "yes" to avoid generating alternative
 # build dependencies on hello in the control file.
 BD_ALT_HELLO = yes
@@ -1536,24 +1549,12 @@ endif
 	cp $(TARGET_BUILD_STAGE2)/bin/clang-query $(DEB_INST)/$(LLVM_DIR)/bin
 
 	# Only run on executable, not script
-	for i in \
-	  `chrpath -k $(DEB_INST)/$(LLVM_DIR)/bin/* 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
-	do \
-	  [ -h $$i ] && continue; \
-	  chrpath -d $$i; \
-	  echo "removed RPATH/RUNPATH: $$i"; \
-	done
+	$(call remove_rpath,$(DEB_INST)/$(LLVM_DIR)/bin/*)
 
 ifeq (,$(filter $(DEB_HOST_ARCH), powerpc))
 ifneq (,$(filter $(DEB_HOST_ARCH_OS),linux))
 	# To fix custom-library-search-path
-	for i in \
-	  `chrpath -k $(DEB_INST)/$(LLVM_DIR)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so 2>/dev/null | awk -F: '/R(UN)?PATH=/ {print $$1}'`; \
-	do \
-	  [ -h $$i ] && continue; \
-	  chrpath -d $$i; \
-	  echo "removed RPATH/RUNPATH: $$i"; \
-	done
+	$(call remove_rpath,$(DEB_INST)/$(LLVM_DIR)/lib/clang/$(LLVM_VERSION)*/lib/linux/*.so)
 endif
 endif
 
