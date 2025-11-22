@@ -160,7 +160,7 @@ endif
 SLOPPY_BUILD =
 ifeq (,$(filter $(DEB_HOST_ARCH), amd64XXX arm64XXX))
 	SLOPPY_BUILD = yes
-	ign_fail = -
+	ignore_if_fail = -
 endif
 
 # this contains all packages to be built. Note that for at least the clean target,
