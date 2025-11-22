@@ -1806,29 +1806,29 @@ ifeq ($(SLOPPY_BUILD),yes)
 endif
 ifneq (,$(findstring ~,$(PKG_VERSION)))
 	: # all in one call, to get results for all in case of mismatches
-	$(ign_fail)dh_makeshlibs \
+	$(ignore_if_fail)dh_makeshlibs \
 		-plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
 		-pliblldb-$(LLVM_VERSION) \
 		-plibllvm$(LLVM_VERSION) \
 		$(if $(filter yes, $(SKIP_COMMON_PACKAGES)),,-plibomp$(SONAME_OPENMP))
 else
-	$(ign_fail)dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
+	$(ignore_if_fail)dh_makeshlibs -plibclang$(SONAME_EXT)-$(LLVM_VERSION) \
 		'-Vlibclang$(SONAME_EXT)-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
-	$(ign_fail)dh_makeshlibs -pliblldb-$(LLVM_VERSION) \
+	$(ignore_if_fail)dh_makeshlibs -pliblldb-$(LLVM_VERSION) \
 		'-Vliblldb-$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
-	$(ign_fail)dh_makeshlibs -plibllvm$(LLVM_VERSION) \
+	$(ignore_if_fail)dh_makeshlibs -plibllvm$(LLVM_VERSION) \
 		'-Vlibllvm$(LLVM_VERSION) (>= $(LLVM_RELEASE))'
   ifneq ($(SKIP_COMMON_PACKAGES),yes)
-	$(ign_fail)dh_makeshlibs -plibomp$(SONAME_OPENMP) \
+	$(ignore_if_fail)dh_makeshlibs -plibomp$(SONAME_OPENMP) \
 		'-Vlibomp$(SONAME_OPENMP) (>= $(LLVM_RELEASE))'
   endif
 
   ifneq ($(SKIP_COMMON_PACKAGES),yes)
 	: # ignore errors for these new packages for now
-	$(ign_fail)dh_makeshlibs -pllvm-libunwind1 -plibc++abi1 -plibc++1
+	$(ignore_if_fail)dh_makeshlibs -pllvm-libunwind1 -plibc++abi1 -plibc++1
   endif
 endif
-	$(ign_fail)dh_makeshlibs --remaining-packages -V
+	$(ignore_if_fail)dh_makeshlibs --remaining-packages -V
 
 override_dh_shlibdeps:
 ifeq ($(SKIP_COMMON_PACKAGES),yes)
@@ -1846,7 +1846,7 @@ ifeq ($(SLOPPY_BUILD),yes)
 	@echo 'FIXME: SLOPPY_BUILD defined, check results of dh_shlibdeps'
 endif
 # Ignore asan libraries. They would trigger dependencies to multiarch libraries
-	$(ign_fail)dh_shlibdeps -l$(DEB_INST)/$(LLVM_DIR)/lib/ \
+	$(ignore_if_fail)dh_shlibdeps -l$(DEB_INST)/$(LLVM_DIR)/lib/ \
 		-Xlibclang_rt.asan -Xlibclang_rt.asan -Xlibclang_rt.asan-*.so -Xlibclang_rt.asan-*.so
 
 override_dh_installman:

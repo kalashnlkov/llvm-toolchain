@@ -36,6 +36,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * grep is interpreting -Bno-symbolic as a context option.
   * Workaround the replaces/breaks on apt.llvm.org (upstream 167538)
   * flang: also ignore -fstack-protector-strong (happens on focal)
+  * Rename ign_fail => ignore_if_fail
 
  -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 22 Nov 2025 13:11:43 +0100
 
