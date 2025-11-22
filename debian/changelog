@@ -30,12 +30,13 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * Fix removing *.pyc files and __pycache__ dirs during installation.
   * Fix some lintian warnings, override some more.
   * Copy libc++1, libc++abi1 and libomp5 symbols files from 21.
+  * Build and install libflang_rt.runtime. Addresses: #1117534.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
   * Workaround the replaces/breaks on apt.llvm.org (upstream 167538)
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 08 Nov 2025 21:53:23 +0100
+ -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 22 Nov 2025 13:11:43 +0100
 
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp5) experimental; urgency=medium
 

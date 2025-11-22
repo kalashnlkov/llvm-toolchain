@@ -8,3 +8,5 @@
 @LLVM_DIR@/lib/libFortran*.a
 @LLVM_DIR@/lib/libCUF*.a
 @LLVM_DIR@/lib/libMIFDialect.a
+
+@LLVM_DIR@/lib/clang/@LLVM_VERSION@/lib/*/libflang_rt.runtime.a

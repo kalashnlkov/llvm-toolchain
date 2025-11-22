@@ -142,6 +142,11 @@ packages := $(shell dh_listpackages)
 # no 32bit support
 FLANG_ARCHS := amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
 
+ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
+# this doesn't work, Ubuntu passes these in both positive and negative form, filter later
+#    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
+endif
+
 # flang has some memory hogs, of up to 6.2gb per process. Limit the parallel jobs
 # based on the available memory
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
@@ -212,6 +217,17 @@ ifneq (,$(LDFLAGS))
 endif
 endif
 
+# Filter out flags that Flang doesn't understand (hardening and warning flags)
+define filter_flang_flags
+$(filter-out -fstack-% -fno-stack-protector -fno-stack-clash-protection -fcf-protection% -mbranch-protection% -mno-omit-% -mbackchain -W% -Werror%,$(1))
+endef
+
+ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
+# setting DEB_BUILD_MAINT_OPTIONS doesn't work, Ubuntu passes either the negative or the positive options
+#    export DEB_BUILD_MAINT_OPTIONS += hardening=-stackprotector,-stackclash,-branch
+  FFLAGS := $(filter-out $(FLANG_UNKNOWN_OPTS), $(FFLAGS))
+endif
+
 # We use a stage2 build. It means that a first clang is built using gcc,
 # a second clang is built with the first
 # And the various components are built using the second clang.
@@ -237,8 +253,8 @@ STAGE_1_LDFLAGS = $(LDFLAGS) $(LDFLAGS_EXTRA)
 # If we build with libc++, we might want to set different arguments for
 # stage 1 & runtimes
 RUNTIMES_CFLAGS = $(STAGE_1_CFLAGS)
-RUNTIMES_CXXFLAGS := $(STAGE_1_CXXFLAGS)
-RUNTIMES_LDFLAGS := $(STAGE_1_LDFLAGS)
+RUNTIMES_CXXFLAGS = $(STAGE_1_CXXFLAGS)
+RUNTIMES_LDFLAGS = $(STAGE_1_LDFLAGS)
 
 # collect all flags for stage 2 toolchain and stand-alone builds
 STAGE_2_CFLAGS = $(CFLAGS) $(CFLAGS_EXTRA) $(CPPFLAGS)
@@ -539,6 +555,7 @@ endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH), $(FLANG_ARCHS)))
     PROJECTS += ;flang
+    RUNTIMES += ;flang-rt
 endif
 
 CODECOVERAGE=no
