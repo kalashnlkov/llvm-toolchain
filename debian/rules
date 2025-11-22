@@ -1019,7 +1019,7 @@ stamps/preconfigure:
 		sed -i -e "s|#grpc\ ||g" debian/libclang-$(LLVM_VERSION)-dev.install; \
 	fi
 
-	python3 debian/remove-unbuilt \
+	python3 debian/remove-unbuilt.py \
 		$(if $(filter yes, $(SKIP_COMMON_PACKAGES)),--skip-common-packages) \
 		$(if $(filter yes, $(OCAML_IN_RELEASE)),,--skip-ocaml-packages) \
 		debian/control debian/packages.common debian/packages.ocaml > debian/control.new
