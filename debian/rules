@@ -109,7 +109,7 @@ define remove_rpath
 	  chrpath -d $$$$i; \
 	  echo "removed RPATH/RUNPATH: $$$$i"; \
 	done
--endef
+endef
 
 # set this macro to anything else than "yes" to avoid generating alternative
 # build dependencies on hello in the control file.
