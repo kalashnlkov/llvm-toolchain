@@ -468,9 +468,7 @@ ifneq (,$(filter $(DEB_HOST_ARCH),hurd-i386))
 endif
 
 ifneq (,$(filter $(DEB_HOST_ARCH),hurd-amd64))
-  STAGE_ALL_CMAKE_EXTRA += -DCOMPILER_RT_BUILD_BUILTINS=OFF
-  COMPILER_RT_USE_BUILTINS_LIBRARY := OFF
-  LIBCXX_USE_COMPILER_RT := OFF
+  STAGE_ALL_CMAKE_EXTRA += -DCOMPILER_RT_BUILD_ORC=OFF
 endif
 
 ifeq ($(call check_pkg_version,g++-$(GCC_VERSION),ge,4.8-20121128-1~),yes)
