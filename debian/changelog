@@ -1,3 +1,9 @@
+llvm-toolchain-21 (1:21.1.6-2) UNRELEASED; urgency=medium
+
+  * Enable compiler-rt and disable liborc on hurd-amd64.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 23 Nov 2025 14:28:16 +0100
+
 llvm-toolchain-21 (1:21.1.6-1) unstable; urgency=medium
 
   * LLVM 21.1.6 release.
