@@ -1,3 +1,9 @@
+llvm-toolchain-19 (1:19.1.7-18) unstable; urgency=medium
+
+  * Fix typo in last upload. Closes: #1121224.
+
+ -- Matthias Klose <doko@debian.org>  Sun, 23 Nov 2025 09:58:14 +0100
+
 llvm-toolchain-19 (1:19.1.7-17) unstable; urgency=medium
 
   * Adjust breaks/replaces for clang-scan-deps move. Closes: #1121175.
