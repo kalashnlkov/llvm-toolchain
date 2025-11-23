@@ -1,7 +1,8 @@
-llvm-toolchain-21 (1:21.1.6-2) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.6-2) unstable; urgency=medium
 
   [ Samuel Thibault ]
   * Enable compiler-rt and disable liborc on hurd-amd64.
+    (Closes: #1121222)
 
   [ Sylvestre Ledru ]
   * Enable sse2 back on i386 (closes: #1116636)
