@@ -32,6 +32,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * Copy libc++1, libc++abi1 and libomp5 symbols files from 21.
   * Build and install libflang_rt.runtime. Addresses: #1117534.
   * Fix liborc install on hurd-amd64.
+  * Also call dh_python for the llvm-X.Y-tools package.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
