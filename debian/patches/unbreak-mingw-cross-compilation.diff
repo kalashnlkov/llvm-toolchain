@@ -18,7 +18,6 @@ Index: llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/
 +      #define WINAPI
 +    #endif
 +  #endif
-+  #ifndef INIT_ONCE
 +    typedef void* PVOID;
 +    typedef int BOOL;
 +    typedef struct _RTL_RUN_ONCE {
@@ -27,7 +26,6 @@ Index: llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/
 +
 +    __declspec(dllimport) BOOL WINAPI InitOnceExecuteOnce(
 +        PINIT_ONCE, BOOL(WINAPI*)(PINIT_ONCE, PVOID, PVOID*), PVOID, PVOID*);
-+  #endif
 +#endif
 +
  static LPCRITICAL_SECTION emutls_mutex;
