@@ -2,6 +2,8 @@ llvm-toolchain-21 (1:21.1.6-3) UNRELEASED; urgency=medium
 
   * Fix liborc install on hurd-amd64.
   * Also call dh_python for the llvm-X.Y-tools package.
+  * libunwind-X.Y-dev: Stop providing libunwind-dev. As updated in the
+    package description, the unwinder is incompatible with glibc.
 
  -- Matthias Klose <doko@debian.org>  Tue, 25 Nov 2025 11:22:04 +0100
 
