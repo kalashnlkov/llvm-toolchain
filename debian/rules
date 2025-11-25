@@ -968,7 +968,7 @@ stamps/preconfigure:
 	# Yeah, this is ugly but I don't know how to do better
 	if test "$(LLVM_VERSION)" = "22"; then \
 		if echo $(LLVM_VERSION_SNAPSHOT)| grep -q "~++"; then \
-		sed -i -e "s|(<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)|(<< 1:22~++20251113081817)|g" debian/control; \
+			sed -i -e "s|(<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)|(<< 1:22~++20251113081817)|g" debian/control; \
 		fi; \
 	fi
 
