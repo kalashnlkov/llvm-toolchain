@@ -53,8 +53,8 @@ Provides: c-compiler, objc-compiler, c++-compiler, objc++-compiler
 Recommends: llvm-@LLVM_VERSION@-dev, python3, clang-tools-@LLVM_VERSION@
 # libomp-@LLVM_VERSION@-dev
 Suggests: clang-@LLVM_VERSION@-doc, wasi-libc
-Breaks: clang-tools-22 (<< 1:22~++20250731080150+be449d6b6587-1~exp2)
-Replaces: clang-tools-22 (<< 1:22~++20250731080150+be449d6b6587-1~exp2)
+Breaks: clang-tools-22 (<< 1:22~++20251124083138+173600880b8f-1~exp1)
+Replaces: clang-tools-22 (<< 1:22~++20251124083138+173600880b8f-1~exp1)
 Description: C, C++ and Objective-C compiler
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the
@@ -68,8 +68,8 @@ Build-Profiles: <!pkg.llvm.noclang>
 Architecture: @ANY_ARCHS@
 Depends: ${shlibs:Depends}, ${misc:Depends}, clang-@LLVM_VERSION@ (= ${binary:Version}),
  python3
-Breaks: clang-@LLVM_VERSION@ (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)
-Replaces: clang-@LLVM_VERSION@ (<< 1:22~++20251023025710+3f47a7be1ae6-1~exp4)
+Breaks: clang-@LLVM_VERSION@ (<< 1:22~++20251124083138+173600880b8f-1~exp1)
+Replaces: clang-@LLVM_VERSION@ (<< 1:22~++20251124083138+173600880b8f-1~exp1)
 Description: clang-based tools for C/C++ developments
  Clang project is a C, C++, Objective C and Objective C++ front-end
  based on the LLVM compiler. Its goal is to offer a replacement to the
