@@ -5,6 +5,5 @@
 @LLVM_DIR@/lib/clang/@LLVM_VERSION@*/lib/*/*clang_rt*
 @LLVM_DIR@/lib/clang/@LLVM_VERSION@*/README.txt
 @LLVM_DIR@/lib/clang/@LLVM_VERSION@*/include/fuzzer/
-@LLVM_DIR@/lib/clang/@LLVM_VERSION@*/include/orc/c_api.h
-# See compiler-rt/cmake/Modules/AllSupportedArchDefs.cmake / ALL_ORC_SUPPORTED_ARCH
-[amd64 arm64 armhf armel i386 loong64 ppc64 ppc64el x32] @LLVM_DIR@/lib/clang/@LLVM_VERSION@*/lib/linux/liborc_rt*
+[@RT_ORC_ARCHS@] @LLVM_DIR@/lib/clang/@LLVM_VERSION@*/include/orc/c_api.h
+[@RT_ORC_ARCHS@] @LLVM_DIR@/lib/clang/@LLVM_VERSION@*/lib/linux/liborc_rt*

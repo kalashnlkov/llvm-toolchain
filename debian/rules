@@ -648,6 +648,10 @@ else
   RUNTIMES += ;offload
 endif
 
+# macros for various compiler_rt/runtime library features
+# according to compiler-rt/cmake/Modules/AllSupportedArchDefs.cmake
+RT_ORC_ARCHS = amd64 arm64 armhf armel i386 loong64 ppc64 ppc64el x32
+
 # Do not install objects
 STAGE_ALL_CMAKE_EXTRA += -DMLIR_INSTALL_AGGREGATE_OBJECTS=OFF
 
@@ -933,6 +937,7 @@ stamps/preconfigure:
 			-e "s|@LIBFUZZER_ARCHS@|$(sort $(LIBFUZZER_ARCHS))|g" \
 			-e "s|@BOLT_ARCHS@|$(sort $(BOLT_ARCHS))|g" \
 			-e "s|@CLANG_GRPC_ARCHS@|$(sort $(CLANG_GRPC_ARCHS))|g" \
+			-e "s|@RT_ORC_ARCHS@|$(sort $(RT_ORC_ARCHS))|g" \
 			-e "s|@BRANCH_NAME@|$(BRANCH_NAME)|g" \
 			-e "s|@OCAML_STDLIB_DIR@|$(OCAML_STDLIB_DIR)|g" \
 			-e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
@@ -1985,6 +1990,7 @@ endif
 	  echo 'OMP_ARCHS           = $(OMP_ARCHS)'; \
 	  echo 'OMPD_ARCHS           = $(OMPD_ARCHS)'; \
 	  echo 'POLLY_ARCHS         = $(POLLY_ARCHS)'; \
+	  echo 'RT_ORC_ARCHS         = $(RT_ORC_ARCHS)'; \
 	) > debian/llvm-$(LLVM_VERSION)-dev/$(LLVM_DIR)/share/debian_config.mk
 
 
