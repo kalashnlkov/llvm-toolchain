@@ -10,6 +10,8 @@ llvm-toolchain-20 (1:20.1.8-2) UNRELEASED; urgency=medium
   * Rename build profiles from llvm.* to pkg.llvm.*.
   * libc++-20-dev: Relax dependency on libc++1.
   * Adjust breaks/replaces for clang-scan-deps move. Addresses: #1121175.
+  * Clarify the libunwind package descriptions, that it is not compatible
+    with glibc.
 
   [ Sylvestre Ledru ]
   * SKIP_COMMON_PACKAGES = no because, otherwise, it creates a dep on llvm 21

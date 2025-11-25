@@ -915,9 +915,10 @@ Provides: libunwind-x.y
 Conflicts: libunwind-x.y
 Breaks: libunwind-20
 Replaces: libunwind-x.y, libunwind-20
-Description: production-quality unwinder
- libunwind is a production-quality unwinder, with platform support for DWARF
- unwind info, SjLj, and ARM EHABI.
+Description: LLVM unwinder, not compatible with glibc
+ llvm-libunwind is the LLVM unwinder, with platform support for DWARF
+ unwind info, SjLj, and ARM EHABI. Using it for packaging work inside
+ Debian is not recommended, incompatible with glibc.
  .
  The low level libunwind API was designed to work either in-process (aka local)
  or to operate on another process (aka remote), but only the local path has
@@ -934,9 +935,10 @@ Provides: libunwind-x.y-dev
 Conflicts: libunwind-dev, libunwind-x.y-dev
 Breaks: llvm-libunwind1 (<< 1:20.1.8-1)
 Replaces: libunwind-dev, libunwind-x.y-dev, llvm-libunwind1 (<< 1:20.1.8-1)
-Description: production-quality unwinder
- libunwind is a production-quality unwinder, with platform support for DWARF
- unwind info, SjLj, and ARM EHABI.
+Description: LLVM unwinder, not compatible with glibc
+ llvm-libunwind is the LLVM unwinder, with platform support for DWARF
+ unwind info, SjLj, and ARM EHABI.  Using it for packaging work inside
+ Debian is not recommended, incompatible with glibc.
  .
  The low level libunwind API was designed to work either in-process (aka local)
  or to operate on another process (aka remote), but only the local path has
