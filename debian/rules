@@ -1795,7 +1795,11 @@ ifneq (,$(filter python3-clang-$(LLVM_VERSION), $(packages)))
 	-cat debian/python3-clang-$(LLVM_VERSION).substvars
 	-find debian/python3-clang-$(LLVM_VERSION)
 endif
+ifneq (,$(filter clang-$(LLVM_VERSION)-tools, $(packages)))
 	dh_python3 -v -p clang-$(LLVM_VERSION)-tools
+endif
+	dh_python3 -v -p llvm-$(LLVM_VERSION)-tools \
+		/$(LLVM_DIR)/build/utils/lit/lit
 
 # for apt.llvm.org and prerelease versions, we are depending on the
 # upstream version. After release, assume that the ABIs don't change
