@@ -1,9 +1,9 @@
 @LLVM_DIR@/include/mlir-c/
 @LLVM_DIR@/include/mlir/
-@LLVM_DIR@/lib/cmake/mlir/
+@LLVM_LIBDIR@/cmake/mlir/
 
-@LLVM_DIR@/lib/libMLIR.so
-@LLVM_DIR@/lib/libMLIR*.a
-@LLVM_DIR@/lib/libmlir*.so
-#@LLVM_DIR@/lib/libmlir_*.a
-@LLVM_DIR@/lib/libMLIRExecutionEngineShared.so
+@LLVM_LIBDIR@/libMLIR.so
+@LLVM_LIBDIR@/libMLIR*.a
+@LLVM_LIBDIR@/libmlir*.so
+#@LLVM_LIBDIR@/libmlir_*.a
+@LLVM_LIBDIR@/libMLIRExecutionEngineShared.so

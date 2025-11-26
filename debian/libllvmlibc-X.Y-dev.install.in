@@ -1,1 +1,1 @@
-@LLVM_DIR@/lib/libllvmlibc.a
+@LLVM_LIBDIR@/libllvmlibc.a

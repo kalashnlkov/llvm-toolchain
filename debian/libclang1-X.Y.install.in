@@ -1,1 +1,1 @@
-@LLVM_DIR@/lib/libclang-@LLVM_VERSION@.so.2* /usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_LIBDIR@/libclang-@LLVM_VERSION@.so.2* /usr/lib/@DEB_HOST_MULTIARCH@/

@@ -1,7 +1,7 @@
-@LLVM_DIR@/lib/libc++.so            usr/lib/@DEB_HOST_MULTIARCH@/
-@LLVM_DIR@/lib/libc++.a             usr/lib/@DEB_HOST_MULTIARCH@/
-@LLVM_DIR@/lib/libc++.modules.json  usr/lib/@DEB_HOST_MULTIARCH@/
-@LLVM_DIR@/lib/libc++experimental.a usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_LIBDIR@/libc++.so            usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_LIBDIR@/libc++.a             usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_LIBDIR@/libc++.modules.json  usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_LIBDIR@/libc++experimental.a usr/lib/@DEB_HOST_MULTIARCH@/
 @LLVM_DIR@/include/c++/
 @LLVM_DIR@/include/c++/v1/
 

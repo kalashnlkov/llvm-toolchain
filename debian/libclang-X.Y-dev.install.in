@@ -3,12 +3,12 @@
 @LLVM_DIR@/include/clang
 @LLVM_DIR@/include/clang-c
 @LLVM_DIR@/include/clang-tidy
-@LLVM_DIR@/lib/libclang*a
-@LLVM_DIR@/lib/libclang.so
-@LLVM_DIR@/lib/libclang-@LLVM_VERSION@*.so
-@LLVM_DIR@/lib/libfindAllSymbols.a
+@LLVM_LIBDIR@/libclang*a
+@LLVM_LIBDIR@/libclang.so
+@LLVM_LIBDIR@/libclang-@LLVM_VERSION@*.so
+@LLVM_LIBDIR@/libfindAllSymbols.a
 
 # clangd grpc architectures
-#grpc [@CLANG_GRPC_ARCHS@] @LLVM_DIR@/lib/libclangdRemoteIndexProto.a
-#grpc [@CLANG_GRPC_ARCHS@] @LLVM_DIR@/lib/libclangdRemoteIndexServiceProto.a
-#grpc [@CLANG_GRPC_ARCHS@] @LLVM_DIR@/lib/libclangdMonitoringServiceProto.a
+#grpc [@CLANG_GRPC_ARCHS@] @LLVM_LIBDIR@/libclangdRemoteIndexProto.a
+#grpc [@CLANG_GRPC_ARCHS@] @LLVM_LIBDIR@/libclangdRemoteIndexServiceProto.a
+#grpc [@CLANG_GRPC_ARCHS@] @LLVM_LIBDIR@/libclangdMonitoringServiceProto.a

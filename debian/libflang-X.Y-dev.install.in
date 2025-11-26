@@ -1,11 +1,11 @@
-@LLVM_DIR@/lib/cmake/flang/
+@LLVM_LIBDIR@/cmake/flang/
 @LLVM_DIR@/include/flang/
-@LLVM_DIR@/lib/libflang*.a
-@LLVM_DIR@/lib/libflangFrontendTool.a
-@LLVM_DIR@/lib/libFlangOpenMPTransforms.a
-@LLVM_DIR@/lib/libFIR*.a
-@LLVM_DIR@/lib/libHLFIR*.a
-@LLVM_DIR@/lib/libFortran*.a
-@LLVM_DIR@/lib/libCUF*.a
+@LLVM_LIBDIR@/libflang*.a
+@LLVM_LIBDIR@/libflangFrontendTool.a
+@LLVM_LIBDIR@/libFlangOpenMPTransforms.a
+@LLVM_LIBDIR@/libFIR*.a
+@LLVM_LIBDIR@/libHLFIR*.a
+@LLVM_LIBDIR@/libFortran*.a
+@LLVM_LIBDIR@/libCUF*.a
 
-@LLVM_DIR@/lib/clang/@LLVM_VERSION@/lib/*/libflang_rt.runtime.a
+@LLVM_LIBDIR@/clang/@LLVM_VERSION@/lib/*/libflang_rt.runtime.a

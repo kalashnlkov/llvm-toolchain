@@ -1,4 +1,4 @@
-libclang-rt-@LLVM_VERSION@-dev-wasm32: arch-independent-package-contains-binary-or-object *@LLVM_DIR@/lib/*
-libclang-rt-@LLVM_VERSION@-dev-wasm32: arch-dependent-file-not-in-arch-specific-directory *@LLVM_DIR@/lib/*
+libclang-rt-@LLVM_VERSION@-dev-wasm32: arch-independent-package-contains-binary-or-object *@LLVM_LIBDIR@/*
+libclang-rt-@LLVM_VERSION@-dev-wasm32: arch-dependent-file-not-in-arch-specific-directory *@LLVM_LIBDIR@/*
 # wasm code
-libclang-rt-@LLVM_VERSION@-dev-wasm32: no-code-sections *@LLVM_DIR@/lib/clang/@LLVM_VERSION@*/lib/wasi/libclang_rt.builtins-wasm32.a*
+libclang-rt-@LLVM_VERSION@-dev-wasm32: no-code-sections *@LLVM_LIBDIR@/clang/@LLVM_VERSION@*/lib/wasi/libclang_rt.builtins-wasm32.a*

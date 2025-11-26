@@ -1,4 +1,4 @@
-/@LLVM_DIR@/lib
+/@LLVM_LIBDIR@
 /@LLVM_DIR@/build
 /@LLVM_DIR@/include
 usr/share/doc/llvm-@LLVM_VERSION@-dev

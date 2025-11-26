@@ -5,7 +5,7 @@
 @LLVM_DIR@/bin/clang-cl
 
 #usr/share/man/man1/clang.1     usr/share/man/man1/
-@LLVM_DIR@/lib/cmake/clang/*.cmake
+@LLVM_LIBDIR@/cmake/clang/*.cmake
 @LLVM_DIR@/share/clang/bash-autocomplete.sh
 
 usr/bin/clang-@LLVM_VERSION@
