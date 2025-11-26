@@ -1,16 +1,16 @@
 #!/usr/bin/dh-exec
 
-@LLVM_DIR@/lib/libLLVM*.a
-#@LLVM_DIR@/lib/libllvm*.a
-@LLVM_DIR@/lib/libLLVM.so
-@LLVM_DIR@/lib/libLLVM-@LLVM_VERSION@*.so
-@LLVM_DIR@/lib/libLTO.so
-@LLVM_DIR@/lib/libRemarks.*
+@LLVM_LIBDIR@/libLLVM*.a
+#@LLVM_LIBDIR@/libllvm*.a
+@LLVM_LIBDIR@/libLLVM.so
+@LLVM_LIBDIR@/libLLVM-@LLVM_VERSION@*.so
+@LLVM_LIBDIR@/libLTO.so
+@LLVM_LIBDIR@/libRemarks.*
 @LLVM_DIR@/include/llvm/      usr/include/llvm-@LLVM_VERSION@/
 @LLVM_DIR@/include/llvm-c/	usr/include/llvm-c-@LLVM_VERSION@/
 # Explicit debian/tmp since there are multiple declarations
-debian/tmp/@LLVM_DIR@/lib/cmake/llvm/*.cmake
-debian/tmp/@LLVM_DIR@/lib/cmake/llvm/llvm-driver-template.cpp.in
+debian/tmp/@LLVM_LIBDIR@/cmake/llvm/*.cmake
+debian/tmp/@LLVM_LIBDIR@/cmake/llvm/llvm-driver-template.cpp.in
 
 llvm/utils/vim/indent/llvm-@LLVM_VERSION@.vim		        usr/share/vim/addons/indent/
 

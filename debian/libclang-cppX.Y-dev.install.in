@@ -1,1 +1,1 @@
-@LLVM_DIR@/lib/libclang-cpp.so
+@LLVM_LIBDIR@/libclang-cpp.so

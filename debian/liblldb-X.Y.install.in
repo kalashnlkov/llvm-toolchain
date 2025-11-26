@@ -1,3 +1,3 @@
-@LLVM_DIR@/lib/liblldb-@LLVM_VERSION@.so.1 /usr/lib/@DEB_HOST_MULTIARCH@/
+@LLVM_LIBDIR@/liblldb-@LLVM_VERSION@.so.1 /usr/lib/@DEB_HOST_MULTIARCH@/
 
-@LLVM_DIR@/lib/liblldbIntelFeatures.so.*
+@LLVM_LIBDIR@/liblldbIntelFeatures.so.*

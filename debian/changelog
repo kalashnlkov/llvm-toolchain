@@ -35,6 +35,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * Also call dh_python for the llvm-X.Y-tools package.
   * libunwind-X.Y-dev: Stop providing libunwind-dev. As updated in the
     package description, the unwinder is incompatible with glibc.
+  * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_LIBDIR.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
@@ -42,7 +43,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * flang: also ignore -fstack-protector-strong (happens on focal)
   * Rename ign_fail => ignore_if_fail
 
- -- Sylvestre Ledru <sylvestre@debian.org>  Sat, 22 Nov 2025 13:11:43 +0100
+ -- Sylvestre Ledru <sylvestre@debian.org>  Wed, 26 Nov 2025 05:43:01 +0100
 
 llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp5) experimental; urgency=medium
 

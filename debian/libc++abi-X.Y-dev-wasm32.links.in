@@ -1,1 +1,1 @@
-@LLVM_DIR@/lib/wasm32-wasi/libc++abi.a /usr/lib/wasm32-wasi/libc++abi.a
+@LLVM_LIBDIR@/wasm32-wasi/libc++abi.a /usr/lib/wasm32-wasi/libc++abi.a
