@@ -1,8 +1,8 @@
-Index: llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/builtins/emutls.c
+Index: llvm-toolchain-snapshot_22~++20251126124606+04bddda08ab2/compiler-rt/lib/builtins/emutls.c
 ===================================================================
---- llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01.orig/compiler-rt/lib/builtins/emutls.c
-+++ llvm-toolchain-snapshot_22~++20251118070803+5af03989cc01/compiler-rt/lib/builtins/emutls.c
-@@ -136,6 +136,30 @@ static __inline void emutls_unlock(void)
+--- llvm-toolchain-snapshot_22~++20251126124606+04bddda08ab2.orig/compiler-rt/lib/builtins/emutls.c
++++ llvm-toolchain-snapshot_22~++20251126124606+04bddda08ab2/compiler-rt/lib/builtins/emutls.c
+@@ -136,6 +136,28 @@ static __inline void emutls_unlock(void)
  #include <stdio.h>
  #include <windows.h>
  
