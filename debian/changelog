@@ -36,6 +36,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * libunwind-X.Y-dev: Stop providing libunwind-dev. As updated in the
     package description, the unwinder is incompatible with glibc.
   * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_LIBDIR.
+  * Fix one more libclang1 lintian override.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
