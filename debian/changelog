@@ -6,6 +6,7 @@ llvm-toolchain-21 (1:21.1.6-3) UNRELEASED; urgency=medium
     package description, the unwinder is incompatible with glibc.
   * d/rules, d/*.{install,links,lintian-overrides}.in: Use a macro LLVM_LIBDIR.
   * Fix one more libclang1 lintian override.
+  * Fix one more libc++-21-dev-wasm32 lintian override.
 
  -- Matthias Klose <doko@debian.org>  Sat, 29 Nov 2025 08:23:42 +0100
 
