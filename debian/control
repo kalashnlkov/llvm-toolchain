@@ -551,8 +551,7 @@ Description: Modular compiler and toolchain technologies, examples
 # ------------- lld -------------
 
 Package: lld-20
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolld>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolld>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -562,8 +561,7 @@ Description: LLVM-based linker
  Project.
 
 Package: liblld-20
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolld>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolld>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -576,8 +574,7 @@ Description: LLVM-based linker, library
  This package contains the LLD runtime library.
 
 Package: liblld-20-dev
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolld>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolld>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k mips64el mipsel ppc64 ppc64el riscv64 s390x sparc sparc64 x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, lld-20 (= ${binary:Version}),
@@ -594,8 +591,7 @@ Description: LLVM-based linker, header files
 # ------------- lldb -------------
 
 Package: lldb-20
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolldb>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version}),
  python3-lldb-20
@@ -606,8 +602,7 @@ Description: Next generation, high-performance debugger
  Project, such as the Clang expression parser and LLVM disassembler.
 
 Package: liblldb-20
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolldb>
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, libllvm20 (= ${binary:Version})
 Pre-Depends: ${misc:Pre-Depends}
@@ -620,8 +615,7 @@ Description: Next generation, high-performance debugger, library
  This package contains the LLDB runtime library.
 
 Package: python3-lldb-20
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolldb>
 Section: python
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, liblldb-20 (= ${binary:Version})
@@ -637,8 +631,7 @@ Description: Next generation, high-performance debugger, python3 lib
  This binding package provides access to lldb.
 
 Package: liblldb-20-dev
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nolldb>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nolldb>
 Section: libdevel
 Architecture: amd64 arm64 armel armhf i386 loong64 m68k ppc64el riscv64 s390x x32
 Depends: ${shlibs:Depends}, ${misc:Depends}, lldb-20 (= ${binary:Version})
@@ -915,9 +908,10 @@ Provides: libunwind-x.y
 Conflicts: libunwind-x.y
 Breaks: libunwind-20
 Replaces: libunwind-x.y, libunwind-20
-Description: production-quality unwinder
- libunwind is a production-quality unwinder, with platform support for DWARF
- unwind info, SjLj, and ARM EHABI.
+Description: LLVM unwinder, not compatible with glibc
+ llvm-libunwind is the LLVM unwinder, with platform support for DWARF
+ unwind info, SjLj, and ARM EHABI. Using it for packaging work inside
+ Debian is not recommended, incompatible with glibc.
  .
  The low level libunwind API was designed to work either in-process (aka local)
  or to operate on another process (aka remote), but only the local path has
@@ -934,9 +928,10 @@ Provides: libunwind-x.y-dev
 Conflicts: libunwind-dev, libunwind-x.y-dev
 Breaks: llvm-libunwind1 (<< 1:20.1.8-1)
 Replaces: libunwind-dev, libunwind-x.y-dev, llvm-libunwind1 (<< 1:20.1.8-1)
-Description: production-quality unwinder
- libunwind is a production-quality unwinder, with platform support for DWARF
- unwind info, SjLj, and ARM EHABI.
+Description: LLVM unwinder, not compatible with glibc
+ llvm-libunwind is the LLVM unwinder, with platform support for DWARF
+ unwind info, SjLj, and ARM EHABI.  Using it for packaging work inside
+ Debian is not recommended, incompatible with glibc.
  .
  The low level libunwind API was designed to work either in-process (aka local)
  or to operate on another process (aka remote), but only the local path has
@@ -993,8 +988,7 @@ Description: Multi-Level Intermediate Representation library
 # ------------- bolt -------------
 
 Package: bolt-20
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nobolt>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nobolt>
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}, libbolt-20-dev (= ${binary:Version}),
 Pre-Depends: ${misc:Pre-Depends}
@@ -1003,8 +997,7 @@ Description: Post-link optimizer
  execution profile gathered by sampling profiler.
 
 Package: libbolt-20-dev
-Build-Profiles: <!pkg.llvm.noclang>
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.nobolt>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.nobolt>
 Section: libdevel
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -1015,9 +1008,7 @@ Description: Post-link optimizer
 # ------------- flang -------------
 
 Package: flang-20
-Build-Profiles: <!pkg.llvm.noclang>
-# FIXME: the next one doesn't work. why?
-#Build-Profiles: <!pkg.llvm.noclang> + <!pkg.llvm.noflang>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.noflang>
 # no 32bit support
 # https://github.com/llvm/llvm-project/issues/59845
 Architecture: amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
@@ -1031,9 +1022,7 @@ Description: Fortran compiler
  of examples, some functionalities are still missing.
 
 Package: libflang-20-dev
-Build-Profiles: <!pkg.llvm.noclang>
-# FIXME: the next one doesn't work. why?
-#Build-Profiles: <!pkg.llvm.noclang> <!pkg.llvm.noflang>
+Build-Profiles: <!pkg.llvm.noclang !pkg.llvm.noflang>
 Architecture: amd64 arm64 ppc64el ppc64 sparc64 riscv64 loong64
 Section: libdevel
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${dep:devlibs},
