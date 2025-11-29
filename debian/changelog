@@ -39,6 +39,7 @@ llvm-toolchain-snapshot (1:22~++20251023025710+3f47a7be1ae6-1~exp7) UNRELEASED; 
   * Fix one more libclang1 lintian override.
   * Fix one more libc++-22-dev-wasm32 lintian override.
   * Update symbols files from the buildd logs, including i386.
+  * Fix syntax for OR-ed build profiles.
 
   [ Sylvestre Ledru ]
   * grep is interpreting -Bno-symbolic as a context option.
