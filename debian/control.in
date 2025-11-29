@@ -668,10 +668,10 @@ Section: libdevel
 Architecture: @OMP_ARCHS@
 Depends: libomp5 (>= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Suggests: libomp-@LLVM_VERSION@-doc
-Breaks: libomp-dev (<< 3.7-1), libomp5 (<< 1:19.1.7-11)
+Breaks: libomp-dev (<< 3.7-1), libomp5 (<< 1:19.1.7-11), libomp5-19 (<< 1:19.1.7-11)
 Provides: libomp-x.y-dev
 Conflicts: libomp-x.y-dev
-Replaces: libomp-x.y-dev, libomp5 (<< 1:19.1.7-11)
+Replaces: libomp-x.y-dev, libomp5 (<< 1:19.1.7-11), libomp5-19 (<< 1:19.1.7-11)
 Description: LLVM OpenMP runtime - dev package
  The runtime is the part of the OpenMP implementation that your code is
  linked against, and that manages the multiple threads in an OpenMP program
@@ -774,8 +774,8 @@ Depends: libc++1 (>= ${binary:Version}), ${misc:Depends},
  libc++abi-@LLVM_VERSION@-dev (= ${binary:Version})
 Provides: libc++-x.y-dev
 Conflicts: libc++-x.y-dev
-Breaks: libc++1 (<< 1:19.1.7-11)
-Replaces: libc++-x.y-dev, libc++1 (<< 1:19.1.7-11)
+Breaks: libc++1 (<< 1:19.1.7-11), libc++1-19 (<< 1:19.1.7-11)
+Replaces: libc++-x.y-dev, libc++1 (<< 1:19.1.7-11), libc++1-19 (<< 1:19.1.7-11)
 Description: LLVM C++ Standard library (development files)
  libc++ is another implementation of the C++ standard library
  .
@@ -840,10 +840,10 @@ Build-Profiles: <!pkg.llvm.noclang>
 Section: libdevel
 Architecture: @ANY_ARCHS@
 Depends: libc++abi1 (>= ${binary:Version}), ${misc:Depends}
-Breaks: libc++abi-dev (<= 44), libc++abi1 (<< 1:19.1.7-11)
+Breaks: libc++abi-dev (<= 44), libc++abi1 (<< 1:19.1.7-11), libc++abi1-19 (<< 1:19.1.7-11)
 Provides: libc++abi-x.y-dev
 Conflicts: libc++abi-x.y-dev
-Replaces: libc++abi-x.y-dev, libc++abi1 (<< 1:19.1.7-11)
+Replaces: libc++abi-x.y-dev, libc++abi1 (<< 1:19.1.7-11), libc++abi1-19 (<< 1:19.1.7-11)
 Description: LLVM low level support for a standard C++ library (development files)
  libc++abi is another implementation of low level support for a standard C++
  library.
@@ -943,8 +943,9 @@ Depends:
  llvm-libunwind1 (>= ${binary:Version})
 Provides: libunwind-x.y-dev
 Conflicts: libunwind-dev, libunwind-x.y-dev
-Breaks: llvm-libunwind1 (<< 1:19.1.7-11)
-Replaces: libunwind-dev, libunwind-x.y-dev, llvm-libunwind1 (<< 1:19.1.7-11)
+Breaks: llvm-libunwind1 (<< 1:19.1.7-11), libunwind-19 (<< 1:19.1.7-11)
+Replaces: libunwind-dev, libunwind-x.y-dev,
+ llvm-libunwind1 (<< 1:19.1.7-11), libunwind-19 (<< 1:19.1.7-11)
 Description: LLVM unwinder, not compatible with glibc
  llvm-libunwind is the LLVM unwinder, with platform support for DWARF
  unwind info, SjLj, and ARM EHABI.  Using it for packaging work inside
