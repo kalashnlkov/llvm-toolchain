@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 1:21.1.5 amd64 arm64 armhf loong64 ppc64 ppc64el riscv64
+# SymbolsHelper-Confirmed: 1:21.1.5 amd64 arm64 armhf i386 loong64 ppc64 ppc64el riscv64
 libomp.so.5 #PACKAGE# #MINVER#
  (symver)GOMP_1.0 0.20131209
  (symver)GOMP_2.0 0.20131209
@@ -142,6 +142,7 @@ libomp.so.5 #PACKAGE# #MINVER#
  (symver|arch=ppc64)OMP_4.0 1:21
  (symver|arch=ppc64)OMP_4.5 1:21
  (symver|arch=ppc64)OMP_5.0 1:21
+ (arch=ppc64)VERSION@VERSION 1:21.1.5
  ___kmp_allocate@VERSION 1:21.1
  ___kmp_free@VERSION 1:21.1
  __kmp_acquire_drdpa_lock@VERSION 1:21.1
@@ -168,36 +169,36 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmp_wait_64@VERSION 1:21.1
  __kmpc_aligned_alloc@VERSION 1:21.1
  __kmpc_alloc@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_10@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_10@VERSION 1:21.1.5
  __kmpc_atomic_16@VERSION 1:21.1
  __kmpc_atomic_1@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_20@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_20@VERSION 1:21.1.5
  __kmpc_atomic_2@VERSION 1:21.1
  __kmpc_atomic_32@VERSION 1:21.1
  __kmpc_atomic_4@VERSION 1:21.1
  __kmpc_atomic_8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_bool_1_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_1_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_2_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_2_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_4_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_4_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_8_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_bool_8_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx10_add@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_1_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_1_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_2_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_2_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_4_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_4_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_8_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_bool_8_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_add@VERSION 1:21.1.5
  __kmpc_atomic_cmplx10_add_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx10_div@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_div@VERSION 1:21.1.5
  __kmpc_atomic_cmplx10_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx10_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx10_div_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx10_mul@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_mul@VERSION 1:21.1.5
  __kmpc_atomic_cmplx10_mul_cpt@VERSION 1:21.1
  __kmpc_atomic_cmplx10_rd@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx10_sub@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_sub@VERSION 1:21.1.5
  __kmpc_atomic_cmplx10_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx10_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx10_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx10_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx10_swp@VERSION 1:21.1.5
  __kmpc_atomic_cmplx10_wr@VERSION 1:21.1
  __kmpc_atomic_cmplx4_add@VERSION 1:21.1
  __kmpc_atomic_cmplx4_add_cmplx8@VERSION 1:21.1
@@ -205,8 +206,8 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_cmplx4_div@VERSION 1:21.1
  __kmpc_atomic_cmplx4_div_cmplx8@VERSION 1:21.1
  __kmpc_atomic_cmplx4_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx4_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx4_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx4_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx4_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_cmplx4_mul@VERSION 1:21.1
  __kmpc_atomic_cmplx4_mul_cmplx8@VERSION 1:21.1
  __kmpc_atomic_cmplx4_mul_cpt@VERSION 1:21.1
@@ -214,24 +215,24 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_cmplx4_sub@VERSION 1:21.1
  __kmpc_atomic_cmplx4_sub_cmplx8@VERSION 1:21.1
  __kmpc_atomic_cmplx4_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx4_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx4_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx4_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx4_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx4_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx4_swp@VERSION 1:21.1.5
  __kmpc_atomic_cmplx4_wr@VERSION 1:21.1
  __kmpc_atomic_cmplx8_add@VERSION 1:21.1
  __kmpc_atomic_cmplx8_add_cpt@VERSION 1:21.1
  __kmpc_atomic_cmplx8_div@VERSION 1:21.1
  __kmpc_atomic_cmplx8_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx8_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx8_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx8_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx8_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_cmplx8_mul@VERSION 1:21.1
  __kmpc_atomic_cmplx8_mul_cpt@VERSION 1:21.1
  __kmpc_atomic_cmplx8_rd@VERSION 1:21.1
  __kmpc_atomic_cmplx8_sub@VERSION 1:21.1
  __kmpc_atomic_cmplx8_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_cmplx8_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx8_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_cmplx8_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx8_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx8_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_cmplx8_swp@VERSION 1:21.1.5
  __kmpc_atomic_cmplx8_wr@VERSION 1:21.1
  __kmpc_atomic_end@VERSION 1:21.1
  __kmpc_atomic_fixed1_add@VERSION 1:21.1
@@ -242,9 +243,9 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed1_andl_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed1_div@VERSION 1:21.1
  __kmpc_atomic_fixed1_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_div_cpt_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed1_div_float8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed1_eqv@VERSION 1:21.1
  __kmpc_atomic_fixed1_eqv_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed1_max@VERSION 1:21.1
@@ -263,28 +264,28 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed1_rd@VERSION 1:21.1
  __kmpc_atomic_fixed1_shl@VERSION 1:21.1
  __kmpc_atomic_fixed1_shl_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1_shl_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed1_shl_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_shl_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_shl_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed1_shr@VERSION 1:21.1
  __kmpc_atomic_fixed1_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed1_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed1_sub@VERSION 1:21.1
  __kmpc_atomic_fixed1_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed1_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed1_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1_swp@VERSION 1:21.1.5
  __kmpc_atomic_fixed1_wr@VERSION 1:21.1
  __kmpc_atomic_fixed1_xor@VERSION 1:21.1
  __kmpc_atomic_fixed1_xor_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed1u_div@VERSION 1:21.1
  __kmpc_atomic_fixed1u_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1u_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed1u_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1u_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1u_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed1u_shr@VERSION 1:21.1
  __kmpc_atomic_fixed1u_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed1u_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed1u_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1u_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed1u_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed2_add@VERSION 1:21.1
  __kmpc_atomic_fixed2_add_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed2_andb@VERSION 1:21.1
@@ -293,9 +294,9 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed2_andl_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed2_div@VERSION 1:21.1
  __kmpc_atomic_fixed2_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_div_cpt_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed2_div_float8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed2_eqv@VERSION 1:21.1
  __kmpc_atomic_fixed2_eqv_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed2_max@VERSION 1:21.1
@@ -314,28 +315,28 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed2_rd@VERSION 1:21.1
  __kmpc_atomic_fixed2_shl@VERSION 1:21.1
  __kmpc_atomic_fixed2_shl_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2_shl_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed2_shl_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_shl_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_shl_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed2_shr@VERSION 1:21.1
  __kmpc_atomic_fixed2_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed2_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed2_sub@VERSION 1:21.1
  __kmpc_atomic_fixed2_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed2_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed2_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2_swp@VERSION 1:21.1.5
  __kmpc_atomic_fixed2_wr@VERSION 1:21.1
  __kmpc_atomic_fixed2_xor@VERSION 1:21.1
  __kmpc_atomic_fixed2_xor_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed2u_div@VERSION 1:21.1
  __kmpc_atomic_fixed2u_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2u_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed2u_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2u_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2u_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed2u_shr@VERSION 1:21.1
  __kmpc_atomic_fixed2u_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed2u_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed2u_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2u_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed2u_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed4_add@VERSION 1:21.1
  __kmpc_atomic_fixed4_add_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed4_andb@VERSION 1:21.1
@@ -344,9 +345,9 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed4_andl_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed4_div@VERSION 1:21.1
  __kmpc_atomic_fixed4_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_div_cpt_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed4_div_float8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed4_eqv@VERSION 1:21.1
  __kmpc_atomic_fixed4_eqv_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed4_max@VERSION 1:21.1
@@ -365,28 +366,28 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed4_rd@VERSION 1:21.1
  __kmpc_atomic_fixed4_shl@VERSION 1:21.1
  __kmpc_atomic_fixed4_shl_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4_shl_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed4_shl_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_shl_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_shl_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed4_shr@VERSION 1:21.1
  __kmpc_atomic_fixed4_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed4_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed4_sub@VERSION 1:21.1
  __kmpc_atomic_fixed4_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed4_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed4_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4_swp@VERSION 1:21.1.5
  __kmpc_atomic_fixed4_wr@VERSION 1:21.1
  __kmpc_atomic_fixed4_xor@VERSION 1:21.1
  __kmpc_atomic_fixed4_xor_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed4u_div@VERSION 1:21.1
  __kmpc_atomic_fixed4u_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4u_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed4u_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4u_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4u_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed4u_shr@VERSION 1:21.1
  __kmpc_atomic_fixed4u_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed4u_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed4u_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4u_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed4u_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed8_add@VERSION 1:21.1
  __kmpc_atomic_fixed8_add_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed8_andb@VERSION 1:21.1
@@ -395,9 +396,9 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed8_andl_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed8_div@VERSION 1:21.1
  __kmpc_atomic_fixed8_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_div_cpt_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed8_div_float8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed8_eqv@VERSION 1:21.1
  __kmpc_atomic_fixed8_eqv_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed8_max@VERSION 1:21.1
@@ -416,55 +417,55 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_fixed8_rd@VERSION 1:21.1
  __kmpc_atomic_fixed8_shl@VERSION 1:21.1
  __kmpc_atomic_fixed8_shl_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8_shl_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed8_shl_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_shl_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_shl_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed8_shr@VERSION 1:21.1
  __kmpc_atomic_fixed8_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed8_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_shr_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed8_sub@VERSION 1:21.1
  __kmpc_atomic_fixed8_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed8_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed8_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8_swp@VERSION 1:21.1.5
  __kmpc_atomic_fixed8_wr@VERSION 1:21.1
  __kmpc_atomic_fixed8_xor@VERSION 1:21.1
  __kmpc_atomic_fixed8_xor_cpt@VERSION 1:21.1
  __kmpc_atomic_fixed8u_div@VERSION 1:21.1
  __kmpc_atomic_fixed8u_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8u_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed8u_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8u_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8u_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_fixed8u_shr@VERSION 1:21.1
  __kmpc_atomic_fixed8u_shr_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_fixed8u_shr_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_fixed8u_shr_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float10_add@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8u_shr_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_fixed8u_shr_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_add@VERSION 1:21.1.5
  __kmpc_atomic_float10_add_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float10_div@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_div@VERSION 1:21.1.5
  __kmpc_atomic_float10_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float10_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float10_div_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float10_max@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_max@VERSION 1:21.1.5
  __kmpc_atomic_float10_max_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float10_min@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_min@VERSION 1:21.1.5
  __kmpc_atomic_float10_min_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float10_mul@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_mul@VERSION 1:21.1.5
  __kmpc_atomic_float10_mul_cpt@VERSION 1:21.1
  __kmpc_atomic_float10_rd@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float10_sub@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_sub@VERSION 1:21.1.5
  __kmpc_atomic_float10_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float10_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float10_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float10_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float10_swp@VERSION 1:21.1.5
  __kmpc_atomic_float10_wr@VERSION 1:21.1
  __kmpc_atomic_float4_add@VERSION 1:21.1
  __kmpc_atomic_float4_add_cpt@VERSION 1:21.1
  __kmpc_atomic_float4_add_float8@VERSION 1:21.1
  __kmpc_atomic_float4_div@VERSION 1:21.1
  __kmpc_atomic_float4_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float4_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float4_div_cpt_rev@VERSION 1:21.1.5
  __kmpc_atomic_float4_div_float8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float4_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float4_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_float4_max@VERSION 1:21.1
  __kmpc_atomic_float4_max_cpt@VERSION 1:21.1
  __kmpc_atomic_float4_min@VERSION 1:21.1
@@ -475,17 +476,17 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_float4_rd@VERSION 1:21.1
  __kmpc_atomic_float4_sub@VERSION 1:21.1
  __kmpc_atomic_float4_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float4_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float4_sub_cpt_rev@VERSION 1:21.1.5
  __kmpc_atomic_float4_sub_float8@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float4_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float4_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float4_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float4_swp@VERSION 1:21.1.5
  __kmpc_atomic_float4_wr@VERSION 1:21.1
  __kmpc_atomic_float8_add@VERSION 1:21.1
  __kmpc_atomic_float8_add_cpt@VERSION 1:21.1
  __kmpc_atomic_float8_div@VERSION 1:21.1
  __kmpc_atomic_float8_div_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float8_div_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float8_div_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float8_div_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float8_div_rev@VERSION 1:21.1.5
  __kmpc_atomic_float8_max@VERSION 1:21.1
  __kmpc_atomic_float8_max_cpt@VERSION 1:21.1
  __kmpc_atomic_float8_min@VERSION 1:21.1
@@ -495,19 +496,19 @@ libomp.so.5 #PACKAGE# #MINVER#
  __kmpc_atomic_float8_rd@VERSION 1:21.1
  __kmpc_atomic_float8_sub@VERSION 1:21.1
  __kmpc_atomic_float8_sub_cpt@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_float8_sub_cpt_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float8_sub_rev@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_float8_swp@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float8_sub_cpt_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float8_sub_rev@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_float8_swp@VERSION 1:21.1.5
  __kmpc_atomic_float8_wr@VERSION 1:21.1
  __kmpc_atomic_start@VERSION 1:21.1
- (arch=amd64)__kmpc_atomic_val_1_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_1_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_2_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_2_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_4_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_4_cas_cpt@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_8_cas@VERSION 1:21.1.5
- (arch=amd64)__kmpc_atomic_val_8_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_1_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_1_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_2_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_2_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_4_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_4_cas_cpt@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_8_cas@VERSION 1:21.1.5
+ (arch=amd64 i386)__kmpc_atomic_val_8_cas_cpt@VERSION 1:21.1.5
  __kmpc_barrier@VERSION 1:21.1
  __kmpc_barrier_master@VERSION 1:21.1
  __kmpc_barrier_master_nowait@VERSION 1:21.1
