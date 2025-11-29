@@ -1,3 +1,9 @@
+llvm-toolchain-19 (1:19.1.7-19) UNRELEASED; urgency=medium
+
+  * Fix syntax for OR-ed build profiles.
+
+ -- Matthias Klose <doko@debian.org>  Sat, 29 Nov 2025 14:40:51 +0100
+
 llvm-toolchain-19 (1:19.1.7-19) unstable; urgency=medium
 
   * Clarify the libunwind package descriptions, that it is not compatible
