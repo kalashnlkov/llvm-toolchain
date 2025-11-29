@@ -1,2 +1,3 @@
 libclang-rt-@LLVM_VERSION@-dev: arch-dependent-file-not-in-arch-specific-directory *@LLVM_DIR@/lib/*
 libclang-rt-@LLVM_VERSION@-dev: no-code-sections *@LLVM_DIR@/lib/clang/@LLVM_VERSION@*/lib/linux/libclang_rt.asan_static-i386.a*
+libclang-rt-@LLVM_VERSION@-dev: binary-from-other-architecture
