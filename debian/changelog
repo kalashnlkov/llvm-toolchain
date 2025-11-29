@@ -4,6 +4,7 @@ llvm-toolchain-19 (1:19.1.7-19) UNRELEASED; urgency=medium
     with glibc.
   * Add more breaks/replaces for the common runtime libraries. Closes: #1121561.
   * Fix some lintian warnings.
+  * Add myself as uploader to fix the lintian warning.
 
  -- Matthias Klose <doko@debian.org>  Sat, 29 Nov 2025 08:13:12 +0100
 
