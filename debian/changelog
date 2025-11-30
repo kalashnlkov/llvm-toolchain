@@ -1,4 +1,4 @@
-llvm-toolchain-21 (1:21.1.6-3) UNRELEASED; urgency=medium
+llvm-toolchain-21 (1:21.1.6-3) unstable; urgency=medium
 
   * Fix liborc install on hurd-amd64.
   * Also call dh_python for the llvm-X.Y-tools package.
@@ -10,7 +10,7 @@ llvm-toolchain-21 (1:21.1.6-3) UNRELEASED; urgency=medium
   * Update symbols files from the buildd logs, including i386.
   * Fix syntax for OR-ed build profiles.
 
- -- Matthias Klose <doko@debian.org>  Sat, 29 Nov 2025 08:23:42 +0100
+ -- Matthias Klose <doko@debian.org>  Sun, 30 Nov 2025 08:20:46 +0100
 
 llvm-toolchain-21 (1:21.1.6-2) unstable; urgency=medium
 
